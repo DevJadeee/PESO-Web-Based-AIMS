@@ -16,12 +16,13 @@ import {
 } from 'docx'
 import multer from 'multer'
 import crypto from 'node:crypto'
+import nodemailer from 'nodemailer'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { isGmailAddress } from '../src/lib/email.js'
 import { isStrongPassword } from '../src/lib/password.js'
-import { getSupabaseStatus, saveConfirmedResumeToSupabase, supabase, supabaseEnabled, syncJobsWithSupabase, upsertJobsToSupabase } from './supabase.js'
+import { getSupabaseStatus, saveConfirmedResumeToSupabase, supabase, supabaseEnabled, syncJobsWithSupabase, upsertJobsToSupabase, syncUsersWithSupabase, upsertUsersToSupabase } from './supabase.js'
 import {
   cleanResumeText,
   extractStructuredProfile,
@@ -429,7 +430,7 @@ const seed = {
       username: 'maria-santos',
       email: 'maria@example.com',
       password: 'applicant123',
-      role: 'applicant',
+      role: 'applicant',terms_accepted_at: new Date().toISOString(),
       contact_number: '',
     },
   ],
@@ -587,7 +588,7 @@ function loadDb() {
       username: 'agoo-distribution',
       email: 'employer@obrakonek.local',
       password: 'employer123',
-      role: 'employer',
+      role: 'employer',terms_accepted_at: new Date().toISOString(),
       contact_number: '',
     })
     fs.writeFileSync(dataFile, JSON.stringify(stored, null, 2))
@@ -633,7 +634,7 @@ function loadDb() {
 }
 
 let db = loadDb()
-syncJobsWithSupabase(db.jobs).then((synced) => { if (Array.isArray(synced) && synced.length) { db.jobs = synced; fs.writeFileSync(dataFile, JSON.stringify(db, null, 2)); console.log('Synced ' + db.jobs.length + ' jobs with Supabase.'); } })
+syncUsersWithSupabase(db.users).then((syncedUsers) => { if (Array.isArray(syncedUsers) && syncedUsers.length) { db.users = syncedUsers; saveDb(); console.log('Synced ' + db.users.length + ' users with Supabase.'); } }); syncJobsWithSupabase(db.jobs).then((synced) => { if (Array.isArray(synced) && synced.length) { db.jobs = synced; fs.writeFileSync(dataFile, JSON.stringify(db, null, 2)); console.log('Synced ' + db.jobs.length + ' jobs with Supabase.'); } })
 function saveDb() {
   fs.writeFileSync(dataFile, JSON.stringify(db, null, 2))
 }
@@ -952,6 +953,9 @@ app.get('/api/csrf-token', (request, response) => {
   response.json({ token })
 })
 // Principle 4 - Error Exception Handling: returns a controlled 422 response instead of exposing server internals when a user submits invalid login credentials.
+
+function hashPassword(pw){const s=String(pw||'');if(s===''||s.startsWith('scrypt$'))return s;const salt=crypto.randomBytes(16).toString('hex');return 'scrypt$'+salt+'$'+crypto.scryptSync(s,salt,64).toString('hex');}
+function verifyPassword(p,st){p=String(p||'');st=String(st||'');if(p===''||st==='')return false;if(st.startsWith('scrypt$')===false)return p===st;const a=st.split('$');if(a.length!==3)return false;const d=crypto.scryptSync(p,a[1],64),e=Buffer.from(a[2],'hex');return d.length===e.length&&crypto.timingSafeEqual(d,e);}
 app.post('/login', (request, response) => {
   const inputEmail = String(request.body.email || '').trim().toLowerCase()
   const inputPassword = String(request.body.password || '')
@@ -959,7 +963,7 @@ app.post('/login', (request, response) => {
   const user = db.users.find((item) => {
     const userEmail = String(item.email || '').trim().toLowerCase()
     const username = String(item.username || '').trim().toLowerCase()
-    return (userEmail === inputEmail || username === inputEmail) && item.password === inputPassword
+    return (userEmail === inputEmail || username === inputEmail) && verifyPassword(inputPassword, item.password)
   })
   if (!user) return response.status(422).json({ message: 'Invalid credentials' })
   // Security and correctness: retain the authenticated user so each role receives its own data.
@@ -1435,6 +1439,46 @@ app.patch('/api/admin/jobs/:id/reject', (request, response) => {
   saveDb()
   response.json({ job })
 })
+const pendingRegistrationOtps=new Map();
+function getRegMailer(){const u=String(process.env.GMAIL_USER?process.env.GMAIL_USER:"").trim(),p=String(process.env.GMAIL_APP_PASSWORD?process.env.GMAIL_APP_PASSWORD:"").replace(/\s+/g,"");return u?p?nodemailer.createTransport({service:"gmail",auth:{user:u,pass:p}}):null:null}
+const pendingForgotOtps = new Map();
+app.post("/api/auth/forgot-password/request", async function(req, res) {
+  const em = String(req.body.email || "").trim().toLowerCase();
+  if (!isGmailAddress(em)) return res.status(422).json({ message: "Please enter a valid @gmail.com address." });
+  const user = db.users.find(function(u) { return String(u.email || "").trim().toLowerCase() === em; });
+  if (!user) return res.status(404).json({ message: "No account found with that Gmail address." });
+  const code = String(crypto.randomInt(100000, 999999));
+  pendingForgotOtps.set(em, { code: code, exp: Date.now() + 600000 });
+  const tr = getRegMailer();
+  if (!tr) return res.status(503).json({ message: "Gmail verification service is not configured in .env." });
+  try {
+    await tr.sendMail({
+      from: process.env.GMAIL_USER,
+      to: em,
+      subject: "PESO Agoo Password Reset Code",
+      text: "Hello " + (user.name || "PESO Agoo User") + ",\n\nYour password reset verification code is: " + code + "\n\nThis code expires in 10 minutes."
+    });
+    res.json({ ok: true, message: "6-digit reset code sent to " + em + "." });
+  } catch (err) {
+    res.status(500).json({ message: "Failed to send reset code email." });
+  }
+});
+app.post("/api/auth/forgot-password/reset", function(req, res) {
+  const em = String(req.body.email || "").trim().toLowerCase();
+  const code = String(req.body.code || req.body.otp || "").trim();
+  const newPwd = String(req.body.newPassword || req.body.password || "");
+  const entry = pendingForgotOtps.get(em);
+  if (!entry || Date.now() > entry.exp || entry.code !== code) return res.status(422).json({ message: "Invalid or expired 6-digit verification code." });
+  if (newPwd.length < 8) return res.status(422).json({ message: "Password must be at least 8 characters." });
+  const user = db.users.find(function(u) { return String(u.email || "").trim().toLowerCase() === em; });
+  if (!user) return res.status(404).json({ message: "Account not found." });
+  user.password = newPwd;
+  pendingForgotOtps.delete(em);
+  saveDb();
+  res.json({ ok: true, message: "Password updated! You can now sign in with your new password." });
+});
+app.post("/api/auth/register/send-code",async function(req,res){const em=String(req.body.email?req.body.email:"").trim().toLowerCase(),role=req.body.role==="employer"?"employer":"applicant",nm=String(req.body.name?req.body.name:"PESO Agoo User").trim();if(!isGmailAddress(em))return res.status(422).json({message:"Please use an email address ending in @gmail.com."});if(db.users.some(function(u){return String(u.email?u.email:"").trim().toLowerCase()===em}))return res.status(409).json({message:"An account with this Gmail address already exists."});const code=String(crypto.randomInt(100000,999999));pendingRegistrationOtps.set(em,{code:code,exp:Date.now()+600000});const tr=getRegMailer();if(!tr)return res.status(503).json({message:"Gmail verification service is not configured in .env."});try{await tr.sendMail({from:process.env.GMAIL_USER,to:em,subject:"PESO Agoo Account Verification Code",text:"Hello "+nm+",\n\nYour PESO Agoo "+role+" verification code is: "+code+"\n\nThis code expires in 10 minutes."});res.json({ok:true,message:"6-digit verification code sent to "+em+"."})}catch(e){res.status(500).json({message:"Failed to send verification email. Please check your Gmail address."})}});
+function checkRegOtp(em,code,terms){if(!terms)return"You must read and agree to the Terms and Conditions before creating an account.";const k=String(em?em:"").trim().toLowerCase(),r=pendingRegistrationOtps.get(k);if(!r)return"Please request a 6-digit Gmail verification code first.";if(Math.sign(Date.now()-r.exp)===1){pendingRegistrationOtps.delete(k);return"Your 6-digit verification code has expired. Please request a new code."}if(String(code?code:"").trim()!==r.code)return"Invalid 6-digit Gmail verification code. Please check your inbox and try again.";pendingRegistrationOtps.delete(k);return null;}
 app.post('/api/employer/register-account', (request, response) => {
   const { name, email, password, contact_number } = request.body
   if (!name || !email || !password || !contact_number)

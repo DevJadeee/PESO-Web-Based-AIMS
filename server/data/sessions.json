@@ -324,5 +324,63 @@
     "password": "Jadesample@1234",
     "role": "applicant",
     "contact_number": ""
+  },
+  "1b2c10912ea683e233b7526186fdf4584fe0401c238393d2": {
+    "status": "active",
+    "id": 1,
+    "name": "Administrator",
+    "username": "admin",
+    "email": "admin@pesoagoo.gov.ph",
+    "password": "password123",
+    "role": "super_admin",
+    "contact_number": ""
+  },
+  "f2ab99c17663aa5c877e2ce4a7ca226aca32468ccd33f2e8": {
+    "status": "active",
+    "id": 1,
+    "name": "Administrator",
+    "username": "admin",
+    "email": "admin@pesoagoo.gov.ph",
+    "password": "password123",
+    "role": "super_admin",
+    "contact_number": ""
+  },
+  "72b88a38c2aeade5fbd56a23d5424b22c42de4f5d0c939b4": {
+    "status": "active",
+    "id": 1,
+    "name": "Administrator",
+    "username": "admin",
+    "email": "admin@pesoagoo.gov.ph",
+    "password": "scrypt$c3a79c9fd86f4eb10535e91cbdf6b596$a6091eb1f5f13fa1dc05eb677aa4d87b022c06f67429dd619c86261c0f6cf7f1255fb1a98ac0380386818391598308f57b38e819d6a0806faa868ee931461c4f",
+    "role": "super_admin",
+    "contact_number": "",
+    "created_at": "2026-11-30T09:29:12.099+00:00"
+  },
+  "5af90d22c5e1d8fef7074515faef195b06b35e13658d2a5e": {
+    "status": "active",
+    "id": 1,
+    "name": "Administrator",
+    "username": "admin",
+    "email": "admin@pesoagoo.gov.ph",
+    "password": "scrypt$c3a79c9fd86f4eb10535e91cbdf6b596$a6091eb1f5f13fa1dc05eb677aa4d87b022c06f67429dd619c86261c0f6cf7f1255fb1a98ac0380386818391598308f57b38e819d6a0806faa868ee931461c4f",
+    "role": "super_admin",
+    "contact_number": "",
+    "created_at": "2026-11-30T09:29:12.099+00:00"
+  },
+  "a77d537bd0e9fef774db0741a3d592f39b8e4bd36ea78653": {
+    "status": "approved",
+    "id": 18,
+    "name": "Jade Sample Company",
+    "contact_first_name": "Jade",
+    "contact_middle_name": "Sample",
+    "contact_last_name": "Company",
+    "contact_suffix": "",
+    "contact_person_name": "Jade Sample Company",
+    "username": "jadecompany",
+    "email": "jadecompany@gmail.com",
+    "password": "scrypt$6206f63b8ad3757be3e80d743d9e5dfc$ce1ebcfe7e5982d6c8e9b6dbc3a5fb0e2c9d83401fbaaa39d9bd553d7c5b2022fd245fb4de76e923b69264de747538d2c29c906e027031b0cbb643014474fb24",
+    "role": "employer",
+    "contact_number": "0912345678",
+    "created_at": "2026-11-30T09:29:12.1+00:00"
   }
 }

@@ -42,6 +42,8 @@ export const api = {
     })
   },
   logout: () => request('/logout', { method: 'POST' }),
+  sendRegistrationCode:(p)=>request("/api/auth/register/send-code",{method:"POST",body:JSON.stringify(p)}),requestPasswordReset: (email) => request('/api/auth/forgot-password/request', { method: 'POST', body: JSON.stringify({ email }) }),
+  confirmPasswordReset: (payload) => request('/api/auth/forgot-password/reset', { method: 'POST', body: JSON.stringify(payload) }),
   submitApplication: (payload) => request('/applicant/register', { method: 'POST', body: payload }),
   applicant: {
     dashboard: () => request('/api/applicant/dashboard'),

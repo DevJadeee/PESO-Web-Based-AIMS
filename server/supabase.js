@@ -1,3 +1,4 @@
+import crypto from 'node:crypto'
 import { createClient } from '@supabase/supabase-js'
 import { getProfileSkills } from './resumeProfile.js'
 
@@ -172,4 +173,52 @@ export async function upsertJobsToSupabase(jobs) {
   if (!list.length) return
   const { error } = await supabase.from('jobs').upsert(list, { onConflict: 'id' })
   if (error) console.warn('Supabase jobs upsert warning:', error.message)
+}
+
+
+export async function syncUsersWithSupabase(localUsers = []) {
+  if (!supabase) return localUsers
+  try {
+    const { data, error } = await supabase.from('users').select('*').order('id', { ascending: true })
+    if (error) { console.warn('Supabase users fetch skipped:', error.message); return localUsers }
+    if (Array.isArray(data) && data.length > 0) {
+      const byEmail = new Map(localUsers.map(u => [String(u.email || '').trim().toLowerCase(), u]))
+      for (const row of data) {
+        const em = String(row.email || '').trim().toLowerCase()
+        if (!em) continue
+        const existing = byEmail.get(em)
+        if (existing) Object.assign(existing, row)
+        else localUsers.push(row)
+      }
+      if(data.some(function(r){return r.password&&r.password.startsWith('scrypt$')===false;})){localUsers.forEach(function(u){if(u&&u.password)u.password=hashPassword(u.password);});await upsertUsersToSupabase(localUsers);}
+      return localUsers
+    }
+    if (Array.isArray(localUsers) && localUsers.length > 0) await upsertUsersToSupabase(localUsers)
+    return localUsers
+  } catch (err) { console.warn('Supabase users sync warning:', err.message); return localUsers }
+}
+
+export function hashPassword(pw) {
+  const s = String(pw || "");
+  if (s === "" || s.startsWith("scrypt$")) return s;
+  const salt = crypto.randomBytes(16).toString("hex");
+  return "scrypt$" + salt + "$" + crypto.scryptSync(s, salt, 64).toString("hex");
+}
+export async function upsertUsersToSupabase(users) {
+  if (!supabase) return
+  const list = (Array.isArray(users) ? users : [users]).filter(u => u && u.email).map(u => ({
+    id: Number(u.id),
+    name: u.name || "",
+    username: u.username || u.email,
+    email: String(u.email).trim().toLowerCase(),
+    password: hashPassword(u.password),
+    role: u.role || "applicant",
+    status: u.status || "active",
+    contact_number: u.contact_number || "",
+    created_at: u.created_at || new Date().toISOString()
+  }))
+  if (!list.length) return
+  const deduped = Array.from(new Map(list.map(function(u){return[u.email,u]})).values())
+  const { error } = await supabase.from("users").upsert(deduped, { onConflict: "email" })
+  if (error) console.warn("Supabase users upsert warning:", error.message)
 }

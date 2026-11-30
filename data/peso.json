@@ -6,9 +6,10 @@
       "name": "Administrator",
       "username": "admin",
       "email": "admin@pesoagoo.gov.ph",
-      "password": "password123",
+      "password": "scrypt$c3a79c9fd86f4eb10535e91cbdf6b596$a6091eb1f5f13fa1dc05eb677aa4d87b022c06f67429dd619c86261c0f6cf7f1255fb1a98ac0380386818391598308f57b38e819d6a0806faa868ee931461c4f",
       "role": "super_admin",
-      "contact_number": ""
+      "contact_number": "",
+      "created_at": "2026-11-30T09:29:12.099+00:00"
     },
     {
       "status": "approved",
@@ -16,9 +17,10 @@
       "name": "Agoo Distribution Center",
       "username": "agoo-distribution",
       "email": "employer@obrakonek.local",
-      "password": "employer123",
+      "password": "scrypt$01bb76b2997eff29fea59d11708f7276$d2eb963e0acc406c27482d873d7c8f632ff634aa22d138b47a4d5685a4ab27b06cd818d3965087aa6208d5bf00fc5bd9dc9724fa64d4ca7c6a70a5bd4dce1342",
       "role": "employer",
-      "contact_number": ""
+      "contact_number": "",
+      "created_at": "2026-11-30T09:29:12.099+00:00"
     },
     {
       "status": "active",
@@ -26,9 +28,10 @@
       "name": "Maria Santos",
       "username": "maria-santos",
       "email": "maria@example.com",
-      "password": "applicant123",
+      "password": "scrypt$a1554fef8c2a6da9241a59bbd5e228bd$9f437e827e53ec3964aefd98d3aa0f4ff8d6fe17df563f7172b6aeeddef22b097aed5e2a07640603aacb2af17354c7525eca9e85caf2836170f630e47a39a0ac",
       "role": "applicant",
-      "contact_number": ""
+      "contact_number": "",
+      "created_at": "2026-11-30T09:29:12.099+00:00"
     },
     {
       "status": "active",
@@ -36,9 +39,10 @@
       "name": "John Michael Dela Cruz",
       "username": "john",
       "email": "john@example.com",
-      "password": "applicant123",
+      "password": "scrypt$274e5bcd06817e5ce9539485d431e912$67b6423eb7de20a7ceaf95f7cde83568734d3aa68738a7688ca207d1aa0dc11276da2dc297c081250ea0446a2b67117e61077089a84d390b0cfc602ec534aa96",
       "role": "applicant",
-      "contact_number": "09181234567"
+      "contact_number": "09181234567",
+      "created_at": "2026-11-30T09:29:12.099+00:00"
     },
     {
       "status": "active",
@@ -46,9 +50,10 @@
       "name": "Angela Mae Flores",
       "username": "angela",
       "email": "angela@example.com",
-      "password": "applicant123",
+      "password": "scrypt$b73ebb8be995262b04135de4d74f64c8$ae1ae7225c81b0e8ac510a73a5508f65564acfe341e50304ed3861326736a83cdb80e90dc9259b5d8146c36ca2b9cb8a3e120d5388ffe6c126b0118c96bdf9c6",
       "role": "applicant",
-      "contact_number": "09191234567"
+      "contact_number": "09191234567",
+      "created_at": "2026-11-30T09:29:12.1+00:00"
     },
     {
       "status": "active",
@@ -56,9 +61,10 @@
       "name": "Ronaldo Garcia",
       "username": "ronaldo",
       "email": "ronaldo@example.com",
-      "password": "applicant123",
+      "password": "scrypt$34ef0c4f9c4e920fa208a99b16079f46$46bc5e022feb91efe28d96bfa453734e4a1182aa8c2dc3a9df17f65cce6239d1e05773da2e84f071d8e34477be72b5881711f7903f0ef065f5871f607472e1db",
       "role": "applicant",
-      "contact_number": "09201234567"
+      "contact_number": "09201234567",
+      "created_at": "2026-11-30T09:29:12.1+00:00"
     },
     {
       "status": "active",
@@ -66,9 +72,10 @@
       "name": "Test Applicant",
       "username": "test",
       "email": "test@example.com",
-      "password": "applicant123",
+      "password": "scrypt$27dcf1967233a7a6b252694a37ffc194$a4344646a36c4f2136c8abced0bc961a596da04fa5391b8cddcbb94fcacf8d5e84e70924c91609a3b6d9fb785ab686f90f0e195997d5196a7593a4aa57ce8e73",
       "role": "applicant",
-      "contact_number": "09171234567"
+      "contact_number": "09171234567",
+      "created_at": "2026-11-30T09:29:12.1+00:00"
     },
     {
       "status": "active",
@@ -76,9 +83,10 @@
       "name": "Applicant Sample",
       "username": "sample",
       "email": "sample@example.com",
-      "password": "applicant123",
+      "password": "scrypt$91ee0c961c7be12a0261a0b6a38f5cdd$86dd84313e83d21bc6f00610489351ded8aaed79ed20faa0c303b97cdc4532cbf545c7c9b7205dbd274effe69751175bd677bdd2de9290c09c829d1782738b85",
       "role": "applicant",
-      "contact_number": "09171234567"
+      "contact_number": "09171234567",
+      "created_at": "2026-11-30T09:29:12.1+00:00"
     },
     {
       "status": "active",
@@ -86,9 +94,10 @@
       "name": "Hermogenez Terminez",
       "username": "esabelme01",
       "email": "esabelme01@gmail.com",
-      "password": "applicant123",
+      "password": "scrypt$8f9bc7190fd1f6ca8635275b3e2ce0f7$34e4acc1c723d829b7e1f826ef5bba38a10e8f28b993a115471d796fb94584fd58e2475cf065fcd7b3a570885030728c395b08a319b4182a7d63f74100ddfcc3",
       "role": "applicant",
-      "contact_number": "09917651147"
+      "contact_number": "09917651147",
+      "created_at": "2026-11-30T09:29:12.1+00:00"
     },
     {
       "status": "active",
@@ -96,9 +105,10 @@
       "name": "Juan Dela Cruz (Test)",
       "username": "juantest",
       "email": "juantest@example.com",
-      "password": "applicant123",
+      "password": "scrypt$38bb3ef804ad55a5bf36578902a87618$dbf4e6b977ce9efe6c609533753fb0af61ec90bcc9cd2d095ae38f8b50ca0bddc5a5ba070424728ced29c33120d03451934a76eaeb019a5a76c8b9670a0ffd61",
       "role": "applicant",
-      "contact_number": "09991234567"
+      "contact_number": "09991234567",
+      "created_at": "2026-11-30T09:29:12.1+00:00"
     },
     {
       "status": "active",
@@ -106,9 +116,10 @@
       "name": "Test User",
       "username": "testuser_verify",
       "email": "testuser_verify@example.com",
-      "password": "password123",
+      "password": "scrypt$1b282ab825437701ca02be11e5ecf40e$8d0100f85e0c8196081db3f16ce226945f4e10750fc5b40248126132c959469bdc927e2d4204afbf05634250737f71939d91006c1675324fd979866964690146",
       "role": "applicant",
-      "contact_number": ""
+      "contact_number": "",
+      "created_at": "2026-11-30T09:29:12.1+00:00"
     },
     {
       "status": "approved",
@@ -116,9 +127,10 @@
       "name": "Agoo Tech Ventures",
       "username": "hr",
       "email": "hr@agootech.local",
-      "password": "password123",
+      "password": "scrypt$8dcb441959a77351419338ea0c3d396d$b262f9115cf14a57cb12231e5c72dfbc3e68b0718abbd0ae9f527f28f429b7a94d87e68493f2142200dceeb07243cdf5eb3973708883f471c126af1b3393749f",
       "role": "employer",
-      "contact_number": "09170001122"
+      "contact_number": "09170001122",
+      "created_at": "2026-11-30T09:29:12.1+00:00"
     },
     {
       "status": "active",
@@ -126,9 +138,10 @@
       "name": "Hermogenez Rivera",
       "username": "terminez",
       "email": "terminez@gmail.com",
-      "password": "00000000",
+      "password": "scrypt$6249db7b8823592f77b13ed03d9dc619$93d7a524239442227a5c14c8e600cdb96817192e3954c723864c5b41bb478c0e5aa18193ab33ea708f2a32fde4bf0c1068ed57fe937041966ee510d77012a488",
       "role": "applicant",
-      "contact_number": ""
+      "contact_number": "",
+      "created_at": "2026-11-30T09:29:12.1+00:00"
     },
     {
       "status": "approved",
@@ -136,9 +149,10 @@
       "name": "Soapforyou",
       "username": "hehehehe",
       "email": "hehehehe@gmail.com",
-      "password": "30303030",
+      "password": "scrypt$4d9cbe323046855f294e568fea683ed2$1fe03c84b99966a0887e7cb2845ae0517590ffd81860efe738f51ba69ae1a5f7d7bcee9c8081bd04affb1992a7140f8ed081eba73a8fd0a219f2446f0cd2cccc",
       "role": "employer",
-      "contact_number": "09917651147"
+      "contact_number": "09917651147",
+      "created_at": "2026-11-30T09:29:12.1+00:00"
     },
     {
       "status": "active",
@@ -150,7 +164,7 @@
       "suffix": "",
       "username": "Samboy",
       "email": "Samboy@gmail.com",
-      "password": "Samboy_@1234",
+      "password": "scrypt$49317bd8c1211bbe0e32ddc4f0638bc6$2a121e9d720b68b2926c7e658c6cc4d5cfc8a07c13866e0759431f316bfba0d0f35d57a1d75c9a40139f61b51d99cd3ce16b685e84e41d0a4e96e939f9bfb057",
       "role": "applicant",
       "contact_number": ""
     },
@@ -160,9 +174,10 @@
       "name": "Samboy Ramos Terminez",
       "username": "samboy",
       "email": "samboy@gmail.com",
-      "password": "applicant123",
+      "password": "scrypt$f4e5455ae12788409e4afb8b814dd485$754e5c3d55c7ab05f31f4d854950fd1480316c43cb3863de144d1f3fea44f1314bdcba255b909d7496688e5de75eb9bc8ca95630e1888b0fcdf069c182be0ead",
       "role": "applicant",
-      "contact_number": "09917651147"
+      "contact_number": "09917651147",
+      "created_at": "2026-11-30T09:29:12.1+00:00"
     },
     {
       "status": "active",
@@ -174,9 +189,10 @@
       "suffix": "",
       "username": "jadesample",
       "email": "jadesample@gmail.com",
-      "password": "Jadesample@1234",
+      "password": "scrypt$dafa8573b70f67cbad53bb42f4ebb697$e28d03ff301ff133cb1b57fb9a3b3d429117175af982e0884e828a557bb7ae372c9931d5a60a34e5119c2ab3706a2bb92ebf546aaa66666fbaa51fd7ffa45078",
       "role": "applicant",
-      "contact_number": ""
+      "contact_number": "",
+      "created_at": "2026-11-30T09:29:12.1+00:00"
     },
     {
       "status": "approved",
@@ -189,9 +205,25 @@
       "contact_person_name": "Jade Sample Company",
       "username": "jadecompany",
       "email": "jadecompany@gmail.com",
-      "password": "Jadecompany@123",
+      "password": "scrypt$6206f63b8ad3757be3e80d743d9e5dfc$ce1ebcfe7e5982d6c8e9b6dbc3a5fb0e2c9d83401fbaaa39d9bd553d7c5b2022fd245fb4de76e923b69264de747538d2c29c906e027031b0cbb643014474fb24",
       "role": "employer",
-      "contact_number": "0912345678"
+      "contact_number": "0912345678",
+      "created_at": "2026-11-30T09:29:12.1+00:00"
+    },
+    {
+      "status": "active",
+      "id": 19,
+      "name": "Jade Patrick Ramos",
+      "first_name": "Jade Patrick",
+      "middle_name": "",
+      "last_name": "Ramos",
+      "suffix": "",
+      "username": "pesoagoosystem",
+      "email": "pesoagoosystem@gmail.com",
+      "password": "PESOSystem@26",
+      "role": "applicant",
+      "contact_number": "",
+      "created_at": "2026-11-30T09:29:12.1+00:00"
     }
   ],
   "programs": [
@@ -1360,114 +1392,17 @@
       "last_name": "Sample",
       "suffix": "",
       "email": "jadesample@gmail.com",
-      "skills": [
-        "Designer",
-        "Artist",
-        "Developer",
-        "Good in MS Applications",
-        "Good",
-        "Flexible",
-        "Friendly",
-        "All the time"
-      ],
-      "education": "Bachelor of Science in Computer Science - DMMMSU - SLUC - 2027\nTNHS - ICT - 2019",
-      "experience": "– APRIL 2026 - DEVELOPER - APRIL 2020 - • Designing web applications\n• N/A\nFINCA – Engr. services\n– APRIL 2026 - OJT MUNICIPALITY OF TUBAO - JUNE 2020 - • Designer\nLGU TUBAO",
-      "certifications": [
-        "THESIS – IT!"
-      ],
-      "projects": [
-        "Capstone / Project - BasuraTrack, Developer, Tracking community waste",
-        "Additional Info - N/A"
-      ],
+      "skills": [],
+      "education": "",
+      "experience": "",
+      "certifications": [],
+      "projects": [],
       "qualifications": "",
-      "course_or_major": "Bachelor of Science in Computer Science",
-      "description": "We want to finish this proposed system before the final defense.\nPUBLIC EMPLOYMENT SERVICE OFFICE (PESO) — AGOO, LA UNION\n\nPRESCRIBED APPLICANT RESUME FORMAT (EDITABLE TEMPLATE)\n\nJADE PATRICK A. RAMOS\n\nWeb Developer • Agoo, La Union\n\nPERSONAL INFORMATION\n\nComplete Address\n\nPurok 6, Francia West, Tubao, La Union\n\nContact Number\n\n0912345678\n\nE-mail Address\n\njadesample@gmail.com\n\nCAREER OBJECTIVE\n\nWe want to finish this proposed system before the final defense.\n\nEDUCATION\n\n2027\n\nBachelor of Science in Computer Science\n\nDMMMSU - SLUC\n\n2019\n\nICT\n\nTNHS\n\nWORK EXPERIENCE\n\nAPRIL 2020 – APRIL 2026\n\nDEVELOPER\n\nFINCA – Engr. services\n\n• Designing web applications\n\n• N/A\n\nJUNE 2020 – APRIL 2026\n\nOJT MUNICIPALITY OF TUBAO\n\nLGU TUBAO\n\n• Designer\n\nSKILLS\n\nTechnical Skills\n\nDesigner, Artist, Developer, Good in MS Applications\n\nCore Competencies\n\nGood, Flexible, Friendly, All the time\n\nTRAININGS AND CERTIFICATIONS\n\nAugust 2026\n\nTHESIS – IT!\n\nUniversity of the Philippines\n\nPROJECTS OR OTHER QUALIFICATIONS\n\nCapstone / Project\n\nBasuraTrack, Developer, Tracking community waste\n\nAdditional Info\n\nN/A",
+      "course_or_major": "",
+      "description": "",
       "contact_number": "0912345678",
       "address": "Purok 6, Francia West, Tubao, La Union",
-      "resume_profile": {
-        "personalInformation": {
-          "fullName": "JADE PATRICK A. RAMOS",
-          "emailAddress": "Address",
-          "contactNumber": "0912345678",
-          "address": "Purok 6, Francia West, Tubao, La Union"
-        },
-        "careerObjective": "We want to finish this proposed system before the final defense.",
-        "education": [
-          {
-            "school": "DMMMSU - SLUC",
-            "degreeOrCourse": "Bachelor of Science in Computer Science",
-            "educationalLevel": "",
-            "yearOrDate": "2027",
-            "details": ""
-          },
-          {
-            "school": "ICT",
-            "degreeOrCourse": "TNHS",
-            "educationalLevel": "",
-            "yearOrDate": "2019",
-            "details": ""
-          }
-        ],
-        "workExperience": [
-          {
-            "company": "DEVELOPER",
-            "position": "– APRIL 2026",
-            "duration": "APRIL 2020",
-            "jobDescription": "• Designing web applications\n• N/A\nFINCA – Engr. services"
-          },
-          {
-            "company": "OJT MUNICIPALITY OF TUBAO",
-            "position": "– APRIL 2026",
-            "duration": "JUNE 2020",
-            "jobDescription": "• Designer\nLGU TUBAO"
-          }
-        ],
-        "skills": {
-          "technicalSkills": [
-            "Designer",
-            "Artist",
-            "Developer",
-            "Good in MS Applications"
-          ],
-          "otherRelevantSkills": [
-            "Good",
-            "Flexible",
-            "Friendly",
-            "All the time"
-          ],
-          "listedSkills": []
-        },
-        "trainingsAndCertifications": [
-          {
-            "trainingName": "THESIS – IT!",
-            "certification": "",
-            "issuingOrganization": "University of the Philippines",
-            "date": "August 2026",
-            "details": ""
-          }
-        ],
-        "projectsOrOtherQualifications": [
-          {
-            "projectName": "Capstone / Project",
-            "projectDescription": "BasuraTrack, Developer, Tracking community waste",
-            "relevantQualifications": ""
-          },
-          {
-            "projectName": "Additional Info",
-            "projectDescription": "N/A",
-            "relevantQualifications": ""
-          }
-        ],
-        "sections": {
-          "personalInformation": "JADE PATRICK A. RAMOS\nWeb Developer • Agoo, La Union\nComplete Address\nPurok 6, Francia West, Tubao, La Union\nContact Number\n0912345678\nE-mail Address\njadesample@gmail.com",
-          "careerObjective": "We want to finish this proposed system before the final defense.",
-          "education": "2027\nBachelor of Science in Computer Science\nDMMMSU - SLUC\n2019\nICT\nTNHS",
-          "workExperience": "APRIL 2020 – APRIL 2026\nDEVELOPER\nFINCA – Engr. services\n• Designing web applications\n• N/A\nJUNE 2020 – APRIL 2026\nOJT MUNICIPALITY OF TUBAO\nLGU TUBAO\n• Designer",
-          "skills": "Technical Skills\nDesigner, Artist, Developer, Good in MS Applications\nCore Competencies\nGood, Flexible, Friendly, All the time",
-          "trainingsAndCertifications": "August 2026\nTHESIS – IT!\nUniversity of the Philippines",
-          "projectsOrOtherQualifications": "Capstone / Project\nBasuraTrack, Developer, Tracking community waste\nAdditional Info\nN/A"
-        }
-      },
+      "resume_profile": null,
       "headline": "",
       "career_summary": "",
       "availability": "Immediately available",
@@ -1503,6 +1438,26 @@
         "preferredLocation": "all"
       },
       "preferred_work_location": "Remote"
+    },
+    {
+      "id": 6,
+      "name": "JADE PATRICK A. RAMOS",
+      "first_name": "Jade Patrick",
+      "middle_name": "",
+      "last_name": "Ramos",
+      "suffix": "",
+      "email": "pesoagoosystem@gmail.com",
+      "skills": [],
+      "education": "",
+      "experience": "",
+      "certifications": [],
+      "projects": [],
+      "description": "",
+      "course_or_major": "",
+      "qualifications": "",
+      "contact_number": "0912345678",
+      "address": "Purok 6, Francia West, Tubao, La Union",
+      "resume_profile": null
     }
   ],
   "resumes": [
@@ -1516,114 +1471,6 @@
         "leadership"
       ],
       "raw_text": "Johnathan Doe Seattle, WA 98101 | (555) 019-8372 | johnathan.fake.doe@email.com | linkedin.com/in/johndoe-fictional PROFESSIONAL SUMMARY Results-driven Senior Marketing Manager with 8 years of experience in the B2B SaaS industry. Proven track record of scaling digital marketing campaigns and increasing inbound lead generation by over 40%. Adept at leveraging data analytics and cross-channel optimization to drive operational efficiency, reduce customer acquisition costs, and accelerate revenue growth. CORE COMPETENCIES Technical Skills: Search Engine Optimization (SEO), Pay-Per-Click (PPC) Advertising, A/B Testing, Conversion Rate Optimization (CRO), Lead Nurturing Soft Skills: Cross-functional Leadership, Strategic Planning, Vendor Negotiation, Data Storytelling Tools & Software: Salesforce, HubSpot, Google Analytics 4, Tableau, Jira, WordPress PROFESSIONAL EXPERIENCE Senior Marketing Manager Apex Cloud Solutions | Seattle, WA | January 2023 – Present Spearheaded a comprehensive SEO overhaul that increased organic website traffic by 120% within the first six months. Managed a $1.5M annual digital advertising budget across Google, LinkedIn, and Meta, reducing Cost Per Acquisition (CPA) by 22%. Directed a team of 4 marketing specialists to execute 30+ multichannel campaigns, generating $4.2M in marketing-sourced pipeline revenue. Collaborated with the product and sales teams to launch 3 major feature updates, resulting in a 15% increase in cross-sell opportunities among existing enterprise clients. Digital Marketing Specialist Globex Corporation | Austin, TX | June 2019 – December 2022 Launched and optimized targeted email marketing workflows for over 50,000 active subscribers, achieving a consistent 28% open rate and 6% click-through rate. Executed A/B tests on primary landing pages, which improved overall lead conversion rates from 2.5% to 4.1%. Analyzed user behavior data using Google Analytics to identify drop-off points in the customer journey, successfully decreasing bounce rates by 18%. Managed social media calendar and content creation, growing the company's LinkedIn follower base from 2,000 to over 15,000 organic followers. Marketing Coordinator Stark Enterprises | Austin, TX | July 2018 – May 2019 Assisted in the planning and execution of 3 industry trade shows, coordinating logistics for booth setup and promotional materials. Drafted weekly blog posts and press releases, generating an average of 5,000 unique page views per month. Maintained the CRM database, cleaning up over 10,000 outdated contact records to improve email deliverability. EDUCATION Bachelor of Science in Business Administration, Marketing University of Texas at Austin, Austin, TX | May 2018 Honors: Cum Laude, Dean's List (2016-2018) Relevant Coursework: Consumer Behavior, Marketing Analytics, Digital Strategy CERTIFICATIONS & AWARDS Google Analytics 4 Certification, Google – 2023 Inbound Marketing Certification, HubSpot Academy – 2022 Marketer of the Quarter, Globex Corporation – Q3 2021"
-    },
-    {
-      "id": 27,
-      "scan_id": "beb0430530d294e3bb6c02024908f70a966174b5c07b2e6e",
-      "jobseeker_id": 5,
-      "filename": "JADE-RESUME-Sample.docx",
-      "parsed_at": "2026-11-30T03:49:48.061Z",
-      "confirmed_at": "2026-11-30T03:49:48.061Z",
-      "extraction_method": "digital-text",
-      "extracted_skills": [
-        "Designer",
-        "Artist",
-        "Developer",
-        "Good in MS Applications",
-        "Good",
-        "Flexible",
-        "Friendly",
-        "All the time"
-      ],
-      "extracted_education": "Bachelor of Science in Computer Science - DMMMSU - SLUC - 2027\nTNHS - ICT - 2019",
-      "extracted_experience": "– APRIL 2026 - DEVELOPER - APRIL 2020 - • Designing web applications\n• N/A\nFINCA – Engr. services\n– APRIL 2026 - OJT MUNICIPALITY OF TUBAO - JUNE 2020 - • Designer\nLGU TUBAO",
-      "structured_profile": {
-        "personalInformation": {
-          "fullName": "JADE PATRICK A. RAMOS",
-          "emailAddress": "Address",
-          "contactNumber": "0912345678",
-          "address": "Purok 6, Francia West, Tubao, La Union"
-        },
-        "careerObjective": "We want to finish this proposed system before the final defense.",
-        "education": [
-          {
-            "school": "DMMMSU - SLUC",
-            "degreeOrCourse": "Bachelor of Science in Computer Science",
-            "educationalLevel": "",
-            "yearOrDate": "2027",
-            "details": ""
-          },
-          {
-            "school": "ICT",
-            "degreeOrCourse": "TNHS",
-            "educationalLevel": "",
-            "yearOrDate": "2019",
-            "details": ""
-          }
-        ],
-        "workExperience": [
-          {
-            "company": "DEVELOPER",
-            "position": "– APRIL 2026",
-            "duration": "APRIL 2020",
-            "jobDescription": "• Designing web applications\n• N/A\nFINCA – Engr. services"
-          },
-          {
-            "company": "OJT MUNICIPALITY OF TUBAO",
-            "position": "– APRIL 2026",
-            "duration": "JUNE 2020",
-            "jobDescription": "• Designer\nLGU TUBAO"
-          }
-        ],
-        "skills": {
-          "technicalSkills": [
-            "Designer",
-            "Artist",
-            "Developer",
-            "Good in MS Applications"
-          ],
-          "otherRelevantSkills": [
-            "Good",
-            "Flexible",
-            "Friendly",
-            "All the time"
-          ],
-          "listedSkills": []
-        },
-        "trainingsAndCertifications": [
-          {
-            "trainingName": "THESIS – IT!",
-            "certification": "",
-            "issuingOrganization": "University of the Philippines",
-            "date": "August 2026",
-            "details": ""
-          }
-        ],
-        "projectsOrOtherQualifications": [
-          {
-            "projectName": "Capstone / Project",
-            "projectDescription": "BasuraTrack, Developer, Tracking community waste",
-            "relevantQualifications": ""
-          },
-          {
-            "projectName": "Additional Info",
-            "projectDescription": "N/A",
-            "relevantQualifications": ""
-          }
-        ],
-        "sections": {
-          "personalInformation": "JADE PATRICK A. RAMOS\nWeb Developer • Agoo, La Union\nComplete Address\nPurok 6, Francia West, Tubao, La Union\nContact Number\n0912345678\nE-mail Address\njadesample@gmail.com",
-          "careerObjective": "We want to finish this proposed system before the final defense.",
-          "education": "2027\nBachelor of Science in Computer Science\nDMMMSU - SLUC\n2019\nICT\nTNHS",
-          "workExperience": "APRIL 2020 – APRIL 2026\nDEVELOPER\nFINCA – Engr. services\n• Designing web applications\n• N/A\nJUNE 2020 – APRIL 2026\nOJT MUNICIPALITY OF TUBAO\nLGU TUBAO\n• Designer",
-          "skills": "Technical Skills\nDesigner, Artist, Developer, Good in MS Applications\nCore Competencies\nGood, Flexible, Friendly, All the time",
-          "trainingsAndCertifications": "August 2026\nTHESIS – IT!\nUniversity of the Philippines",
-          "projectsOrOtherQualifications": "Capstone / Project\nBasuraTrack, Developer, Tracking community waste\nAdditional Info\nN/A"
-        }
-      },
-      "raw_text": "PUBLIC EMPLOYMENT SERVICE OFFICE (PESO) — AGOO, LA UNION\n\nPRESCRIBED APPLICANT RESUME FORMAT (EDITABLE TEMPLATE)\n\nJADE PATRICK A. RAMOS\n\nWeb Developer  •  Agoo, La Union\n\nPERSONAL INFORMATION\n\nComplete Address\n\nPurok 6, Francia West, Tubao, La Union\n\nContact Number\n\n0912345678\n\nE-mail Address\n\njadesample@gmail.com\n\nCAREER OBJECTIVE\n\nWe want to finish this proposed system before the final defense.\n\nEDUCATION\n\n2027\n\nBachelor of Science in Computer Science\n\nDMMMSU - SLUC\n\n2019\n\nICT\n\nTNHS\n\nWORK EXPERIENCE\n\nAPRIL 2020 – APRIL 2026\n\nDEVELOPER\n\nFINCA – Engr. services\n\n• Designing web applications\n\n• N/A\n\nJUNE 2020 – APRIL 2026\n\nOJT MUNICIPALITY OF TUBAO\n\nLGU TUBAO\n\n• Designer\n\nSKILLS\n\nTechnical Skills\n\nDesigner, Artist, Developer, Good in MS Applications\n\nCore Competencies\n\nGood, Flexible, Friendly, All the time\n\nTRAININGS AND CERTIFICATIONS\n\nAugust 2026\n\nTHESIS – IT!\n\nUniversity of the Philippines\n\nPROJECTS OR OTHER QUALIFICATIONS\n\nCapstone / Project\n\nBasuraTrack, Developer, Tracking community waste\n\nAdditional Info\n\nN/A\n\n\n\n",
-      "cleaned_text": "PUBLIC EMPLOYMENT SERVICE OFFICE (PESO) — AGOO, LA UNION\n\nPRESCRIBED APPLICANT RESUME FORMAT (EDITABLE TEMPLATE)\n\nJADE PATRICK A. RAMOS\n\nWeb Developer • Agoo, La Union\n\nPERSONAL INFORMATION\n\nComplete Address\n\nPurok 6, Francia West, Tubao, La Union\n\nContact Number\n\n0912345678\n\nE-mail Address\n\njadesample@gmail.com\n\nCAREER OBJECTIVE\n\nWe want to finish this proposed system before the final defense.\n\nEDUCATION\n\n2027\n\nBachelor of Science in Computer Science\n\nDMMMSU - SLUC\n\n2019\n\nICT\n\nTNHS\n\nWORK EXPERIENCE\n\nAPRIL 2020 – APRIL 2026\n\nDEVELOPER\n\nFINCA – Engr. services\n\n• Designing web applications\n\n• N/A\n\nJUNE 2020 – APRIL 2026\n\nOJT MUNICIPALITY OF TUBAO\n\nLGU TUBAO\n\n• Designer\n\nSKILLS\n\nTechnical Skills\n\nDesigner, Artist, Developer, Good in MS Applications\n\nCore Competencies\n\nGood, Flexible, Friendly, All the time\n\nTRAININGS AND CERTIFICATIONS\n\nAugust 2026\n\nTHESIS – IT!\n\nUniversity of the Philippines\n\nPROJECTS OR OTHER QUALIFICATIONS\n\nCapstone / Project\n\nBasuraTrack, Developer, Tracking community waste\n\nAdditional Info\n\nN/A",
-      "confirmed": true
     }
   ],
   "capstone_profiles": [],
