@@ -1,0 +1,136 @@
+.resume-scan-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.resume-scan-button svg {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.resume-scan-button .resume-scan-camera-dot {
+  fill: currentColor;
+  stroke: none;
+}
+
+.selected-file-row .remove-file-button {
+  display: grid;
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #f0caca;
+  border-radius: 50%;
+  background: #fff;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.selected-file-row .remove-file-button:hover {
+  background: #fff1f1;
+}
+
+.resume-camera-backdrop {
+  position: fixed;
+  z-index: 1200;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.72);
+}
+
+.resume-camera-dialog {
+  display: grid;
+  gap: 16px;
+  width: min(680px, 100%);
+  max-height: 92vh;
+  overflow: auto;
+  padding: 22px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
+}
+
+.resume-camera-header,
+.resume-camera-actions {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.resume-camera-header h2 {
+  margin: 5px 0;
+  color: #183a57;
+  font-size: 20px;
+}
+
+.resume-camera-header p {
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.resume-camera-preview {
+  position: relative;
+  display: grid;
+  min-height: 240px;
+  overflow: hidden;
+  place-items: center;
+  border-radius: 8px;
+  background: #111827;
+}
+
+.resume-camera-preview video,
+.resume-camera-captured {
+  display: block;
+  width: 100%;
+  max-height: 58vh;
+  object-fit: contain;
+  background: #111827;
+}
+
+.resume-camera-preview span {
+  position: absolute;
+  color: #fff;
+  font-size: 14px;
+}
+
+.resume-camera-error {
+  margin: 0;
+  color: #b42318;
+  font-size: 13px;
+}
+
+.resume-camera-actions {
+  justify-content: flex-end;
+}
+
+@media (max-width: 520px) {
+  .resume-camera-dialog {
+    padding: 16px;
+  }
+
+  .resume-camera-header h2 {
+    font-size: 17px;
+  }
+
+  .resume-camera-header p {
+    max-width: 230px;
+    font-size: 11px;
+  }
+
+  .resume-camera-preview {
+    min-height: 200px;
+  }
+}

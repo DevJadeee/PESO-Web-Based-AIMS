@@ -89,6 +89,109 @@
       "password": "applicant123",
       "role": "applicant",
       "contact_number": "09917651147"
+    },
+    {
+      "status": "active",
+      "id": 10,
+      "name": "Juan Dela Cruz (Test)",
+      "username": "juantest",
+      "email": "juantest@example.com",
+      "password": "applicant123",
+      "role": "applicant",
+      "contact_number": "09991234567"
+    },
+    {
+      "status": "active",
+      "id": 11,
+      "name": "Test User",
+      "username": "testuser_verify",
+      "email": "testuser_verify@example.com",
+      "password": "password123",
+      "role": "applicant",
+      "contact_number": ""
+    },
+    {
+      "status": "approved",
+      "id": 12,
+      "name": "Agoo Tech Ventures",
+      "username": "hr",
+      "email": "hr@agootech.local",
+      "password": "password123",
+      "role": "employer",
+      "contact_number": "09170001122"
+    },
+    {
+      "status": "active",
+      "id": 13,
+      "name": "Hermogenez Rivera",
+      "username": "terminez",
+      "email": "terminez@gmail.com",
+      "password": "00000000",
+      "role": "applicant",
+      "contact_number": ""
+    },
+    {
+      "status": "approved",
+      "id": 14,
+      "name": "Soapforyou",
+      "username": "hehehehe",
+      "email": "hehehehe@gmail.com",
+      "password": "30303030",
+      "role": "employer",
+      "contact_number": "09917651147"
+    },
+    {
+      "status": "active",
+      "id": 15,
+      "name": "Samboy Ramos Terminez",
+      "first_name": "Samboy",
+      "middle_name": "Ramos",
+      "last_name": "Terminez",
+      "suffix": "",
+      "username": "Samboy",
+      "email": "Samboy@gmail.com",
+      "password": "Samboy_@1234",
+      "role": "applicant",
+      "contact_number": ""
+    },
+    {
+      "status": "active",
+      "id": 16,
+      "name": "Samboy Ramos Terminez",
+      "username": "samboy",
+      "email": "samboy@gmail.com",
+      "password": "applicant123",
+      "role": "applicant",
+      "contact_number": "09917651147"
+    },
+    {
+      "status": "active",
+      "id": 17,
+      "name": "Jade Sample",
+      "first_name": "Jade",
+      "middle_name": "",
+      "last_name": "Sample",
+      "suffix": "",
+      "username": "jadesample",
+      "email": "jadesample@gmail.com",
+      "password": "Jadesample@1234",
+      "role": "applicant",
+      "contact_number": ""
+    },
+    {
+      "status": "approved",
+      "id": 18,
+      "name": "Jade Sample Company",
+      "contact_first_name": "Jade",
+      "contact_middle_name": "Sample",
+      "contact_last_name": "Company",
+      "contact_suffix": "",
+      "contact_person_name": "Jade Sample Company",
+      "username": "jadecompany",
+      "email": "jadecompany@gmail.com",
+      "password": "Jadecompany@123",
+      "role": "employer",
+      "contact_number": "0912345678"
     }
   ],
   "programs": [
@@ -121,8 +224,8 @@
     {
       "id": 2,
       "applicant_code": "AG-2026-0002",
-      "full_name": "John Michael Dela Cruz",
-      "first_name": "John Michael",
+      "full_name": "John Michae Dela Cruz",
+      "first_name": "John Michae",
       "last_name": "Dela Cruz",
       "gender": "Male",
       "civil_status": "Single",
@@ -130,7 +233,43 @@
       "email": "john@example.com",
       "present_barangay_name": "Poblacion",
       "address": "Poblacion, Agoo, La Union",
-      "education": "College Level"
+      "education": "College Level",
+      "applications": [
+        {
+          "id": 2,
+          "applicant_id": 2,
+          "program_id": 2,
+          "application_number": "APP-2026-0002",
+          "purpose_or_position": "Warehouse Staff",
+          "place_or_agency": "Agoo Distribution Center",
+          "status": "Completed",
+          "submission_date": "2026-08-17",
+          "time_in": "09:00 AM",
+          "remarks": "",
+          "applicant": {
+            "id": 2,
+            "applicant_code": "AG-2026-0002",
+            "full_name": "John Michael Dela Cruz",
+            "first_name": "John Michael",
+            "last_name": "Dela Cruz",
+            "gender": "Male",
+            "civil_status": "Single",
+            "contact_number": "09181234567",
+            "email": "john@example.com",
+            "present_barangay_name": "Poblacion",
+            "address": "Poblacion, Agoo, La Union",
+            "education": "College Level"
+          },
+          "program": {
+            "id": 2,
+            "code": "JOB",
+            "name": "Job Referral and Placement",
+            "description": "Employment matching and referral services.",
+            "badge_color": "job",
+            "is_active": 1
+          }
+        }
+      ]
     },
     {
       "id": 3,
@@ -140,11 +279,20 @@
       "last_name": "Flores",
       "gender": "Female",
       "civil_status": "Single",
-      "contact_number": "09191234567",
+      "contact_number": "",
       "email": "angela@example.com",
       "present_barangay_name": "Sta. Rita",
       "address": "Sta. Rita, Agoo, La Union",
-      "education": "Senior High School"
+      "education": "",
+      "skills": [],
+      "educational_attainment": "",
+      "course_or_major": "",
+      "experience": "",
+      "certifications": [],
+      "projects": [],
+      "qualifications": "",
+      "description": "",
+      "resume_profile": null
     },
     {
       "id": 4,
@@ -159,36 +307,6 @@
       "present_barangay_name": "Nazarenas",
       "address": "Nazarenas, Agoo, La Union",
       "education": "College Graduate"
-    },
-    {
-      "id": 5,
-      "applicant_code": "AG-2026-0005",
-      "first_name": "Test",
-      "last_name": "Applicant",
-      "full_name": "Test Applicant",
-      "gender": "Male",
-      "civil_status": "Single",
-      "contact_number": "09171234567",
-      "email": "test@example.com",
-      "present_barangay_name": "San Agustin",
-      "address": "123 Test Street",
-      "education": "",
-      "resume": null,
-      "raw_data": {
-        "first_name": "Test",
-        "last_name": "Applicant",
-        "gender": "Male",
-        "civil_status": "Single",
-        "contact_number": "09171234567",
-        "email": "test@example.com",
-        "present_barangay": "San Agustin",
-        "present_street": "123 Test Street",
-        "program_id": "1",
-        "purpose_or_position": "Test Role",
-        "place_or_agency": "Agoo PESO",
-        "consent_certified": "1",
-        "data_privacy_consent": "1"
-      }
     },
     {
       "id": 6,
@@ -514,21 +632,186 @@
         "permanent_street": "Buatan",
         "_token": "3029e9085b4cbc62b6e608d67d62e25f34bd86c793570b86"
       }
+    },
+    {
+      "id": 9,
+      "applicant_code": "AG-2026-0009",
+      "first_name": "Juan",
+      "last_name": "Dela Cruz",
+      "full_name": "Juan Dela Cruz (Test)",
+      "gender": "Male",
+      "civil_status": "Single",
+      "contact_number": "09991234567",
+      "email": "juantest@example.com",
+      "present_barangay_name": "San Agustin",
+      "address": "Zone 4, San Agustin",
+      "education": "College Graduate",
+      "educational_attainment": "College Graduate",
+      "course_or_major": "BS Information Technology",
+      "skills": "Computer Literacy, Troubleshooting",
+      "resume": null,
+      "raw_data": {}
+    },
+    {
+      "id": 10,
+      "applicant_code": "AG-2026-0010",
+      "first_name": "Maria",
+      "last_name": "Santos",
+      "full_name": "Maria Santos",
+      "email": "maria@example.com",
+      "education": "College Graduate",
+      "skills": [
+        "wordpress",
+        "leadership"
+      ],
+      "raw_data": {}
+    },
+    {
+      "id": 11,
+      "applicant_code": "AG-2026-0011",
+      "full_name": "Samboy Ramos Terminez",
+      "email": "samboy@gmail.com",
+      "raw_data": {
+        "program_id": "3",
+        "purpose_or_position": "Special Program for Employment of Students",
+        "place_or_agency": "PESO Agoo",
+        "last_name": "Terminez",
+        "first_name": "Samboy",
+        "middle_name": "Ramos",
+        "present_country": "Philippines",
+        "present_region": "3",
+        "present_province": "11",
+        "present_city_municipality": "205",
+        "present_barangay": "Nibaliw Narvarte (Nibaliw West Compound)",
+        "present_street": "Buatan",
+        "telephone_number": "",
+        "contact_number": "09917651147",
+        "email": "Samboy@gmail.com",
+        "place_of_birth": "San Fabian Pangasinan",
+        "birth_date": "2006-06-11",
+        "gender": "Male",
+        "civil_status": "Single",
+        "disadvantage_other": "",
+        "consent_certified": "1",
+        "data_privacy_consent": "1",
+        "emergency_contact_name": "Remedios Terminez",
+        "emergency_contact_number": "09165145477",
+        "emergency_contact_address": "Buatan",
+        "applicant_signature": "Samboy Ramos Terminez",
+        "date_accomplished": "2026-10-05",
+        "education_school": [
+          "Tocok elementary School",
+          "San Fabian national Highschool",
+          "Dmmmsu",
+          ""
+        ],
+        "education_from": [
+          "2010",
+          "2017",
+          "2023"
+        ],
+        "education_to": [
+          "2016",
+          "2022",
+          "2026"
+        ],
+        "education_degree": [
+          "",
+          "",
+          "Computer Science"
+        ],
+        "same_as_present_address": "0",
+        "gsis_beneficiary": "N/A",
+        "citizenship": "Filipino",
+        "social_media_account": "Samboy Terminez",
+        "spes_applicant_type": "Student",
+        "spes_parent_status": "Solo parent",
+        "spes_parent_local": "1",
+        "permanent_country": "Philippines",
+        "permanent_region": "3",
+        "permanent_province": "11",
+        "permanent_city_municipality": "205",
+        "permanent_barangay": "Nibaliw Narvarte (Nibaliw West Compound)",
+        "permanent_street": "Buatan",
+        "father_name": "Hermogenes N. Terminez",
+        "father_contact_number": "09917651147",
+        "mother_maiden_name": "Remedios Terminez",
+        "mother_contact_number": "09451474125",
+        "father_occupation": "Driver",
+        "mother_occupation": "Conductor",
+        "spes_other_information": "jhdkfhaksdfladfjh",
+        "education_level": [
+          "",
+          "",
+          "",
+          ""
+        ],
+        "education_course": [
+          "",
+          "",
+          "",
+          ""
+        ],
+        "education_level_reached": [
+          "",
+          "",
+          "",
+          ""
+        ],
+        "education_attendance": [
+          "2006",
+          "2010",
+          "2015",
+          ""
+        ],
+        "skills_list": [
+          "Flying"
+        ],
+        "spes_availment_establishment": [
+          "N/A",
+          "",
+          "",
+          ""
+        ],
+        "spes_availment_year": [
+          "",
+          "",
+          "",
+          ""
+        ],
+        "spes_availment_id": [
+          "",
+          "",
+          "",
+          ""
+        ],
+        "spes_document_requirements": [
+          "Birth certificate or document indicating date of birth",
+          "Parents’/guardian’s latest Income Tax Return or applicable BIR certification",
+          "Proof of average passing grade / class card / Form 138",
+          "School Registrar certification of passing grade",
+          "Out-of-School Youth certification"
+        ]
+      },
+      "first_name": "Samboy",
+      "middle_name": "Ramos",
+      "last_name": "Terminez",
+      "suffix": "",
+      "birth_date": "2006-06-11",
+      "gender": "Male",
+      "civil_status": "Single",
+      "contact_number": "09917651147",
+      "present_barangay_name": "Nibaliw Narvarte (Nibaliw West Compound)",
+      "address": "Buatan",
+      "education": "",
+      "educational_attainment": "",
+      "skills": [
+        "Flying"
+      ],
+      "course_or_major": ""
     }
   ],
   "applications": [
-    {
-      "id": 2,
-      "applicant_id": 2,
-      "program_id": 2,
-      "application_number": "APP-2026-0002",
-      "purpose_or_position": "Warehouse Staff",
-      "place_or_agency": "Agoo Distribution Center",
-      "status": "Completed",
-      "submission_date": "2026-08-17",
-      "time_in": "09:00 AM",
-      "remarks": ""
-    },
     {
       "id": 3,
       "applicant_id": 3,
@@ -548,21 +831,9 @@
       "application_number": "APP-2026-0004",
       "purpose_or_position": "Records Clerk",
       "place_or_agency": "PESO Agoo",
-      "status": "Completed",
+      "status": "Pending",
       "submission_date": "2026-08-15",
       "time_in": "08:45 AM",
-      "remarks": ""
-    },
-    {
-      "id": 5,
-      "applicant_id": 5,
-      "program_id": 1,
-      "application_number": "APP-2026-0005",
-      "purpose_or_position": "Test Role",
-      "place_or_agency": "Agoo PESO",
-      "status": "Pending",
-      "submission_date": "2026-09-15",
-      "time_in": "",
       "remarks": ""
     },
     {
@@ -572,7 +843,7 @@
       "application_number": "APP-2026-0006",
       "purpose_or_position": "Administrative Support",
       "place_or_agency": "Agoo PESO",
-      "status": "Pending",
+      "status": "Rejected",
       "submission_date": "2026-09-15",
       "time_in": "",
       "remarks": ""
@@ -584,7 +855,7 @@
       "application_number": "APP-2026-0007",
       "purpose_or_position": "Administrative Support",
       "place_or_agency": "Agoo PESO",
-      "status": "Pending",
+      "status": "Under Review",
       "submission_date": "2026-09-15",
       "time_in": "",
       "remarks": ""
@@ -600,63 +871,442 @@
       "submission_date": "2026-09-16",
       "time_in": "",
       "remarks": ""
+    },
+    {
+      "id": 9,
+      "applicant_id": 9,
+      "program_id": 1,
+      "application_number": "APP-2026-0009",
+      "purpose_or_position": "Administrative Assistant (Test)",
+      "place_or_agency": "PESO Agoo",
+      "status": "Approved",
+      "submission_date": "2026-09-27",
+      "time_in": "02:15 PM",
+      "remarks": "Sample test application for deletion test"
+    },
+    {
+      "id": 10,
+      "applicant_id": 10,
+      "program_id": 2,
+      "application_number": "APP-2026-0010",
+      "job_id": 1,
+      "job_title": "Administrative Assistant",
+      "employer": "Municipality of Agoo",
+      "purpose_or_position": "Administrative Assistant",
+      "place_or_agency": "Municipality of Agoo",
+      "status": "Submitted",
+      "submission_date": "2026-10-03",
+      "time_in": "19:06",
+      "remarks": "",
+      "note": "PESO has received your application.",
+      "submitted_at": "2026-10-03T11:06:35.591Z",
+      "cover_note": ""
+    },
+    {
+      "id": 11,
+      "applicant_id": 11,
+      "program_id": 1,
+      "application_number": "APP-2026-0011",
+      "purpose_or_position": "Government Internship Program",
+      "place_or_agency": "PESO Agoo",
+      "status": "Pending",
+      "submission_date": "2026-10-04",
+      "time_in": "",
+      "remarks": "",
+      "note": "PESO has received your application.",
+      "submitted_at": "2026-10-04T09:52:48.651Z"
+    },
+    {
+      "id": 12,
+      "applicant_id": 11,
+      "program_id": 3,
+      "application_number": "APP-2026-0012",
+      "purpose_or_position": "Special Program for Employment of Students",
+      "place_or_agency": "PESO Agoo",
+      "status": "Pending",
+      "submission_date": "2026-10-05",
+      "time_in": "",
+      "remarks": "",
+      "note": "PESO has received your application.",
+      "submitted_at": "2026-10-05T02:38:29.482Z"
     }
   ],
-  "logs": [],
+  "logs": [
+    {
+      "id": 1,
+      "type": "employer_registration",
+      "action": "Employer account submitted for PESO approval",
+      "description": "Agoo Tech Ventures",
+      "created_at": "2026-09-27T11:20:34.777Z"
+    },
+    {
+      "id": 2,
+      "type": "employer_approval",
+      "action": "Employer account approved",
+      "description": "Agoo Tech Ventures",
+      "created_at": "2026-09-27T11:21:47.181Z"
+    },
+    {
+      "id": 3,
+      "type": "employer_registration",
+      "action": "Employer account submitted for PESO approval",
+      "description": "Soapforyou",
+      "created_at": "2026-09-27T11:24:31.472Z"
+    },
+    {
+      "id": 4,
+      "type": "employer_approval",
+      "action": "Employer account approved",
+      "description": "Soapforyou",
+      "created_at": "2026-09-27T11:25:29.165Z"
+    },
+    {
+      "id": 5,
+      "type": "employer_registration",
+      "action": "Employer account submitted for PESO approval",
+      "description": "Jade Sample Company",
+      "created_at": "2026-11-20T09:48:34.107Z"
+    },
+    {
+      "id": 6,
+      "type": "employer_approval",
+      "action": "Employer account approved",
+      "description": "Jade Sample Company",
+      "created_at": "2026-11-20T09:49:25.949Z"
+    },
+    {
+      "id": 7,
+      "type": "job_report",
+      "job_id": 101,
+      "reason": "Applicant flagged this listing for review",
+      "created_at": "2026-11-29T15:05:56.682Z"
+    }
+  ],
   "jobs": [
     {
-      "status": "approved",
-      "id": 1,
-      "title": "Administrative Assistant",
-      "employer": "Municipality of Agoo",
+      "id": 100,
+      "title": "Administrative leader",
+      "employer": "Soapforyou",
+      "employer_email": "hehehehe@gmail.com",
       "location": "Agoo, La Union",
       "type": "Full-time",
-      "salary": "PHP 18,000 - 22,000 / month",
+      "category": "Administrative & Clerical",
+      "workMode": "On-site",
+      "vacancies": 1,
+      "salary": "₱80000 – ₱100000 / month",
+      "salaryRate": "month",
       "skills": [
+        "Customer Support",
         "Microsoft Office",
         "Records Management",
+        "Data Entry",
         "Communication"
       ],
-      "description": "Support daily municipal operations, document filing, and front-desk coordination.",
+      "description": "jahsdfkjhasdfhaskdhjfaskhdfb dskfjhasdjkf sdkjhfas jdshfaskjdf",
+      "responsibilities": "hrer erhesahrjaseh\nsadfsahdfjksahdf\nsdhfkjashdfkjhsadf\nshadfkjhasdjkfhasd\nsadhfkjashdf\n",
+      "requirements": "kdsjfaksjdf\ndklfaslkdjf\nshdlfkjhasdf\nhskdjfhasdf\nshjdflkhasdf\n",
+      "education": "High School Graduate",
+      "experience": "Entry level (0–1 yr)",
+      "benefits": [
+        "Mandatory Benefits (SSS, PhilHealth, Pag-IBIG)",
+        "Performance Bonus",
+        "Flexible Work Hours",
+        "Free Uniform / Meal Allowance"
+      ],
       "schoolReady": false,
       "verified": true,
-      "wage": "Above La Union minimum wage reference"
+      "status": "approved",
+      "active": true,
+      "applicants": 0,
+      "created_at": "2026-09-30T12:53:01.271+00:00"
     },
     {
-      "status": "approved",
-      "id": 2,
-      "title": "Junior Web Developer",
-      "employer": "Agoo Digital Works",
-      "location": "Remote / Agoo",
+      "id": 101,
+      "title": "It support",
+      "employer": "Soapforyou",
+      "employer_email": "hehehehe@gmail.com",
+      "location": "Agoo, La Union",
       "type": "Full-time",
-      "salary": "PHP 25,000 - 32,000 / month",
+      "category": "Information Technology",
+      "workMode": "Hybrid (Office & Home)",
+      "vacancies": 4,
+      "salary": "₱600 – ₱1500 / day",
+      "salaryRate": "day",
       "skills": [
-        "React",
+        "React / Web Dev",
+        "Graphic Design",
+        "Others"
+      ],
+      "description": "kjsdfhskdjhfksajdhfkjsdhfjksdhf sjkhdfkjhsadfhks hfkasdh fksahdf asfkjasdh fkj sdaahf",
+      "responsibilities": "dsfaskudfhsda\nsdhfkjashdf\nsdhfkjashdf\nsahdfkjhasdf\n",
+      "requirements": "fsdkjfhsadkjf\nshdkfhasdf\nshdfkjhasdf\nhsdkfjhasdd\n",
+      "education": "High School Graduate",
+      "experience": "No Experience / Fresh Graduate",
+      "benefits": [
+        "Mandatory Benefits (SSS, PhilHealth, Pag-IBIG)",
+        "Paid Overtime & Night Differential",
+        "OJT / Training Allowance"
+      ],
+      "schoolReady": false,
+      "verified": true,
+      "status": "approved",
+      "active": true,
+      "applicants": 0,
+      "created_at": "2026-09-30T13:08:35.518+00:00"
+    },
+    {
+      "id": 102,
+      "title": "HR ASSISTANT",
+      "employer": "Soapforyou",
+      "employer_email": "hehehehe@gmail.com",
+      "location": "Agoo, La Union",
+      "type": "Part-time",
+      "category": "Logistics & Warehousing",
+      "workMode": "On-site",
+      "vacancies": 5,
+      "salary": "₱20000 – ₱25000 / month",
+      "salaryRate": "month",
+      "skills": [
+        "Microsoft Excel",
+        "Communication",
+        "Customer Support",
+        "Troubleshooting",
+        "Bookkeeping",
+        "Inventory Control",
+        "Social Media Management",
+        "Graphic Design",
+        "Programming"
+      ],
+      "description": "fhkasdjhsdfsafjhasdfsdfjsadjfsakdfsad",
+      "responsibilities": "dufahsdhfsadf\nsdhfksadhfhsad\ndhfkjashdfhasd",
+      "requirements": "kdfjshkjashdfsad\nsdhfkjasdhfsd\ngsdjfhgasdgf",
+      "education": "Technical / Vocational Graduate",
+      "experience": "No Experience / Fresh Graduate",
+      "benefits": [
+        "Mandatory Benefits (SSS, PhilHealth, Pag-IBIG)",
+        "Paid Overtime & Night Differential",
+        "Health Insurance (HMO)",
+        "OJT / Training Allowance",
+        "Performance Bonus"
+      ],
+      "schoolReady": false,
+      "verified": true,
+      "status": "approved",
+      "active": true,
+      "applicants": 0,
+      "created_at": "2026-10-05T02:27:48.408+00:00"
+    },
+    {
+      "id": 103,
+      "title": "Junior Web & Systems Developer",
+      "employer": "Agoo Distribution Center",
+      "employer_email": "employer@obrakonek.local",
+      "location": "Agoo, La Union",
+      "type": "Full-time",
+      "category": "IT & Software",
+      "workMode": "Hybrid",
+      "vacancies": 2,
+      "salary": "PHP 22,000 / month",
+      "salaryRate": "month",
+      "skills": [
         "JavaScript",
+        "React",
+        "Node.js",
+        "HTML",
+        "CSS",
+        "SQL",
         "Git"
       ],
-      "description": "Build accessible web experiences with a small product team serving local organizations.",
-      "schoolReady": false,
-      "verified": true,
-      "wage": "Above La Union minimum wage reference"
-    },
-    {
-      "status": "approved",
-      "id": 3,
-      "title": "OJT: IT Support Trainee",
-      "employer": "Agoo Distribution Center",
-      "location": "Agoo, La Union",
-      "type": "Internship",
-      "salary": "Training allowance provided",
-      "skills": [
-        "Troubleshooting",
-        "Networking",
-        "Documentation"
+      "description": "Build and maintain responsive web applications, REST APIs, and database modules for local municipal and commercial clients.",
+      "responsibilities": "Develop frontend UI components, integrate backend APIs, troubleshoot bugs, and document code.",
+      "requirements": "Knowledge of JavaScript, React, Node.js, and relational databases.",
+      "education": "Bachelor of Science in Information Technology or Computer Science",
+      "experience": "Entry level / Fresh graduate welcome",
+      "benefits": [
+        "SSS, PhilHealth, Pag-IBIG",
+        "Paid leave credits"
       ],
-      "description": "Learn practical IT support and workplace systems with a verified local employer.",
       "schoolReady": true,
       "verified": true,
-      "wage": "School-ready placement; allowance varies"
+      "status": "approved",
+      "active": true,
+      "applicants": 0,
+      "created_at": "2026-11-29T16:31:50.823+00:00"
+    },
+    {
+      "id": 104,
+      "title": "Administrative & Records Officer",
+      "employer": "Agoo Distribution Center",
+      "employer_email": "employer@obrakonek.local",
+      "location": "San Antonio, Agoo, La Union",
+      "type": "Full-time",
+      "category": "Administration",
+      "workMode": "On-site",
+      "vacancies": 3,
+      "salary": "PHP 16,500 / month",
+      "salaryRate": "month",
+      "skills": [
+        "Microsoft Excel",
+        "Microsoft Word",
+        "Data Encoding",
+        "Records Management",
+        "Customer Service"
+      ],
+      "description": "Manage daily office documentation, encode applicant and client records, prepare correspondence, and assist walk-in visitors.",
+      "responsibilities": "Maintain digital and physical filing systems, encode spreadsheets, and draft official memos.",
+      "requirements": "Proficient in Microsoft Office (Word, Excel) with strong attention to detail.",
+      "education": "College Graduate (Any 4-year course)",
+      "experience": "1 year clerical or office experience",
+      "benefits": [
+        "SSS, PhilHealth, Pag-IBIG",
+        "Paid leave credits"
+      ],
+      "schoolReady": true,
+      "verified": true,
+      "status": "approved",
+      "active": true,
+      "applicants": 0,
+      "created_at": "2026-11-29T16:31:50.825+00:00"
+    },
+    {
+      "id": 105,
+      "title": "Accounting & Bookkeeping Associate",
+      "employer": "Agoo Distribution Center",
+      "employer_email": "employer@obrakonek.local",
+      "location": "Consolacion, Agoo, La Union",
+      "type": "Full-time",
+      "category": "Finance & Accounting",
+      "workMode": "On-site",
+      "vacancies": 1,
+      "salary": "PHP 18,000 / month",
+      "salaryRate": "month",
+      "skills": [
+        "Bookkeeping",
+        "Microsoft Excel",
+        "Accounting",
+        "Financial Reporting",
+        "Payroll"
+      ],
+      "description": "Handle daily ledger entries, bank reconciliations, payroll summaries, and BIR tax filing preparation.",
+      "responsibilities": "Record financial transactions, reconcile accounts, and prepare monthly financial statements.",
+      "requirements": "Strong background in bookkeeping, accounting principles, and spreadsheet modeling.",
+      "education": "BS Accountancy, Accounting Technology, or Financial Management",
+      "experience": "Entry level",
+      "benefits": [
+        "SSS, PhilHealth, Pag-IBIG",
+        "Paid leave credits"
+      ],
+      "schoolReady": true,
+      "verified": true,
+      "status": "approved",
+      "active": true,
+      "applicants": 0,
+      "created_at": "2026-11-29T16:31:50.825+00:00"
+    },
+    {
+      "id": 106,
+      "title": "Graphic Designer & Social Media Coordinator",
+      "employer": "Agoo Distribution Center",
+      "employer_email": "employer@obrakonek.local",
+      "location": "Sta. Barbara, Agoo, La Union",
+      "type": "Full-time",
+      "category": "Creative & Media",
+      "workMode": "Hybrid",
+      "vacancies": 1,
+      "salary": "PHP 17,000 / month",
+      "salaryRate": "month",
+      "skills": [
+        "Graphic Design",
+        "Canva",
+        "Adobe Photoshop",
+        "Social Media Management",
+        "Content Creation"
+      ],
+      "description": "Design promotional posters, social media graphics, and digital campaigns for local tourism and retail brands.",
+      "responsibilities": "Create visual assets, schedule social media posts, and monitor engagement metrics.",
+      "requirements": "Portfolio of graphic design work using Canva, Photoshop, or Illustrator.",
+      "education": "Vocational or College level in Multimedia Arts, IT, or Communication",
+      "experience": "Entry level",
+      "benefits": [
+        "SSS, PhilHealth, Pag-IBIG",
+        "Paid leave credits"
+      ],
+      "schoolReady": true,
+      "verified": true,
+      "status": "approved",
+      "active": true,
+      "applicants": 0,
+      "created_at": "2026-11-29T16:31:50.825+00:00"
+    },
+    {
+      "id": 107,
+      "title": "Customer Service & Sales Representative",
+      "employer": "Agoo Distribution Center",
+      "employer_email": "employer@obrakonek.local",
+      "location": "Cases Boulevard, Agoo, La Union",
+      "type": "Full-time",
+      "category": "Retail & Customer Support",
+      "workMode": "On-site",
+      "vacancies": 4,
+      "salary": "PHP 520 / day",
+      "salaryRate": "day",
+      "skills": [
+        "Customer Service",
+        "Communication",
+        "Sales",
+        "Point of Sale",
+        "Problem Solving"
+      ],
+      "description": "Assist walk-in customers, process point-of-sale transactions, handle inquiries, and maintain store displays.",
+      "responsibilities": "Greet customers, recommend products, process cash/digital payments, and resolve concerns.",
+      "requirements": "Strong interpersonal communication skills and willingness to work retail shifts.",
+      "education": "Senior High School or College level",
+      "experience": "Entry level",
+      "benefits": [
+        "SSS, PhilHealth, Pag-IBIG",
+        "Paid leave credits"
+      ],
+      "schoolReady": true,
+      "verified": true,
+      "status": "approved",
+      "active": true,
+      "applicants": 0,
+      "created_at": "2026-11-29T16:31:50.825+00:00"
+    },
+    {
+      "id": 108,
+      "title": "IT Technical Support & Network Technician",
+      "employer": "Agoo Distribution Center",
+      "employer_email": "employer@obrakonek.local",
+      "location": "San Nicolas Central, Agoo, La Union",
+      "type": "Full-time",
+      "category": "IT & Technical Support",
+      "workMode": "On-site",
+      "vacancies": 2,
+      "salary": "PHP 19,500 / month",
+      "salaryRate": "month",
+      "skills": [
+        "Technical Support",
+        "Troubleshooting",
+        "Networking",
+        "Hardware Maintenance",
+        "Windows Administration"
+      ],
+      "description": "Diagnose and repair desktop hardware, configure local area networks, and provide on-site technical support to staff.",
+      "responsibilities": "Install operating systems, maintain printers and routers, and resolve helpdesk tickets.",
+      "requirements": "Hands-on experience in PC troubleshooting, LAN cabling, and Windows OS setup.",
+      "education": "BS Information Technology, Computer Engineering, or TESDA CSS NC II",
+      "experience": "Entry level",
+      "benefits": [
+        "SSS, PhilHealth, Pag-IBIG",
+        "Paid leave credits"
+      ],
+      "schoolReady": true,
+      "verified": true,
+      "status": "approved",
+      "active": true,
+      "applicants": 0,
+      "created_at": "2026-11-29T16:31:50.825+00:00"
     }
   ],
   "jobseekers": [
@@ -664,14 +1314,463 @@
       "id": 1,
       "name": "Maria Santos",
       "email": "maria@example.com",
+      "skills": [],
+      "education": "",
+      "experience": "",
+      "certifications": [],
+      "projects": [],
+      "description": "",
+      "course_or_major": "",
+      "qualifications": "",
+      "resume_profile": null,
+      "contact_number": ""
+    },
+    {
+      "id": 2,
+      "name": "Test User",
+      "email": "testuser_verify@example.com",
+      "skills": [],
+      "education": ""
+    },
+    {
+      "id": 3,
+      "name": "Hermogenez Rivera",
+      "email": "terminez@gmail.com",
+      "skills": [],
+      "education": ""
+    },
+    {
+      "id": 4,
+      "name": "Samboy Ramos Terminez",
+      "first_name": "Samboy",
+      "middle_name": "Ramos",
+      "last_name": "Terminez",
+      "suffix": "",
+      "email": "Samboy@gmail.com",
       "skills": [
-        "Microsoft Office",
-        "Communication",
-        "Records Management"
+        "Flying"
       ],
-      "education": "College Graduate"
+      "education": "Computer Science"
+    },
+    {
+      "id": 5,
+      "name": "JADE PATRICK A. RAMOS",
+      "first_name": "Jade",
+      "middle_name": "",
+      "last_name": "Sample",
+      "suffix": "",
+      "email": "jadesample@gmail.com",
+      "skills": [
+        "Designer",
+        "Artist",
+        "Developer",
+        "Good in MS Applications",
+        "Good",
+        "Flexible",
+        "Friendly",
+        "All the time"
+      ],
+      "education": "Bachelor of Science in Computer Science - DMMMSU - SLUC - 2027\nTNHS - ICT - 2019",
+      "experience": "– APRIL 2026 - DEVELOPER - APRIL 2020 - • Designing web applications\n• N/A\nFINCA – Engr. services\n– APRIL 2026 - OJT MUNICIPALITY OF TUBAO - JUNE 2020 - • Designer\nLGU TUBAO",
+      "certifications": [
+        "THESIS – IT!"
+      ],
+      "projects": [
+        "Capstone / Project - BasuraTrack, Developer, Tracking community waste",
+        "Additional Info - N/A"
+      ],
+      "qualifications": "",
+      "course_or_major": "Bachelor of Science in Computer Science",
+      "description": "We want to finish this proposed system before the final defense.\nPUBLIC EMPLOYMENT SERVICE OFFICE (PESO) — AGOO, LA UNION\n\nPRESCRIBED APPLICANT RESUME FORMAT (EDITABLE TEMPLATE)\n\nJADE PATRICK A. RAMOS\n\nWeb Developer • Agoo, La Union\n\nPERSONAL INFORMATION\n\nComplete Address\n\nPurok 6, Francia West, Tubao, La Union\n\nContact Number\n\n0912345678\n\nE-mail Address\n\njadesample@gmail.com\n\nCAREER OBJECTIVE\n\nWe want to finish this proposed system before the final defense.\n\nEDUCATION\n\n2027\n\nBachelor of Science in Computer Science\n\nDMMMSU - SLUC\n\n2019\n\nICT\n\nTNHS\n\nWORK EXPERIENCE\n\nAPRIL 2020 – APRIL 2026\n\nDEVELOPER\n\nFINCA – Engr. services\n\n• Designing web applications\n\n• N/A\n\nJUNE 2020 – APRIL 2026\n\nOJT MUNICIPALITY OF TUBAO\n\nLGU TUBAO\n\n• Designer\n\nSKILLS\n\nTechnical Skills\n\nDesigner, Artist, Developer, Good in MS Applications\n\nCore Competencies\n\nGood, Flexible, Friendly, All the time\n\nTRAININGS AND CERTIFICATIONS\n\nAugust 2026\n\nTHESIS – IT!\n\nUniversity of the Philippines\n\nPROJECTS OR OTHER QUALIFICATIONS\n\nCapstone / Project\n\nBasuraTrack, Developer, Tracking community waste\n\nAdditional Info\n\nN/A",
+      "contact_number": "0912345678",
+      "address": "Purok 6, Francia West, Tubao, La Union",
+      "resume_profile": {
+        "personalInformation": {
+          "fullName": "JADE PATRICK A. RAMOS",
+          "emailAddress": "Address",
+          "contactNumber": "0912345678",
+          "address": "Purok 6, Francia West, Tubao, La Union"
+        },
+        "careerObjective": "We want to finish this proposed system before the final defense.",
+        "education": [
+          {
+            "school": "DMMMSU - SLUC",
+            "degreeOrCourse": "Bachelor of Science in Computer Science",
+            "educationalLevel": "",
+            "yearOrDate": "2027",
+            "details": ""
+          },
+          {
+            "school": "ICT",
+            "degreeOrCourse": "TNHS",
+            "educationalLevel": "",
+            "yearOrDate": "2019",
+            "details": ""
+          }
+        ],
+        "workExperience": [
+          {
+            "company": "DEVELOPER",
+            "position": "– APRIL 2026",
+            "duration": "APRIL 2020",
+            "jobDescription": "• Designing web applications\n• N/A\nFINCA – Engr. services"
+          },
+          {
+            "company": "OJT MUNICIPALITY OF TUBAO",
+            "position": "– APRIL 2026",
+            "duration": "JUNE 2020",
+            "jobDescription": "• Designer\nLGU TUBAO"
+          }
+        ],
+        "skills": {
+          "technicalSkills": [
+            "Designer",
+            "Artist",
+            "Developer",
+            "Good in MS Applications"
+          ],
+          "otherRelevantSkills": [
+            "Good",
+            "Flexible",
+            "Friendly",
+            "All the time"
+          ],
+          "listedSkills": []
+        },
+        "trainingsAndCertifications": [
+          {
+            "trainingName": "THESIS – IT!",
+            "certification": "",
+            "issuingOrganization": "University of the Philippines",
+            "date": "August 2026",
+            "details": ""
+          }
+        ],
+        "projectsOrOtherQualifications": [
+          {
+            "projectName": "Capstone / Project",
+            "projectDescription": "BasuraTrack, Developer, Tracking community waste",
+            "relevantQualifications": ""
+          },
+          {
+            "projectName": "Additional Info",
+            "projectDescription": "N/A",
+            "relevantQualifications": ""
+          }
+        ],
+        "sections": {
+          "personalInformation": "JADE PATRICK A. RAMOS\nWeb Developer • Agoo, La Union\nComplete Address\nPurok 6, Francia West, Tubao, La Union\nContact Number\n0912345678\nE-mail Address\njadesample@gmail.com",
+          "careerObjective": "We want to finish this proposed system before the final defense.",
+          "education": "2027\nBachelor of Science in Computer Science\nDMMMSU - SLUC\n2019\nICT\nTNHS",
+          "workExperience": "APRIL 2020 – APRIL 2026\nDEVELOPER\nFINCA – Engr. services\n• Designing web applications\n• N/A\nJUNE 2020 – APRIL 2026\nOJT MUNICIPALITY OF TUBAO\nLGU TUBAO\n• Designer",
+          "skills": "Technical Skills\nDesigner, Artist, Developer, Good in MS Applications\nCore Competencies\nGood, Flexible, Friendly, All the time",
+          "trainingsAndCertifications": "August 2026\nTHESIS – IT!\nUniversity of the Philippines",
+          "projectsOrOtherQualifications": "Capstone / Project\nBasuraTrack, Developer, Tracking community waste\nAdditional Info\nN/A"
+        }
+      },
+      "headline": "",
+      "career_summary": "",
+      "availability": "Immediately available",
+      "work_setup": "Hybrid",
+      "preferred_role": "",
+      "expected_salary": "",
+      "languages": "English, Filipino",
+      "portfolio_url": "",
+      "linkedin_url": "",
+      "present_barangay_name": "Francia West, Tubao, La Union",
+      "present_address": "",
+      "educational_attainment": "Bachelor of Science in Computer Science - DMMMSU - SLUC - 2027\nTNHS - ICT - 2019",
+      "school_name": "",
+      "graduation_year": "",
+      "honors": "",
+      "work_experience": [],
+      "skillsText": "Designer, Artist, Developer, Good in MS Applications, Good, Flexible, Friendly, All the time",
+      "photo_url": "/uploads/applicant-photos/2ad8385f6a23904be989b71cf569363f",
+      "photo": {
+        "original_name": "b031be4b-e901-47f0-a611-289c7d054d69.jpg",
+        "mime_type": "image/jpeg",
+        "size": 193797,
+        "path": "/uploads/applicant-photos/2ad8385f6a23904be989b71cf569363f"
+      },
+      "settings": {
+        "emailApplicationUpdates": true,
+        "emailJobMatches": true,
+        "inAppInterviewReminders": true,
+        "profileDiscoverable": true,
+        "showContactBeforeShortlist": false,
+        "activelyLooking": true,
+        "defaultEmploymentType": "all",
+        "preferredLocation": "all"
+      },
+      "preferred_work_location": "Remote"
     }
   ],
-  "resumes": [],
-  "capstone_profiles": []
+  "resumes": [
+    {
+      "id": 26,
+      "jobseeker_id": 4,
+      "filename": "Johnathan Doe Seattle.docx",
+      "parsed_at": "2026-10-05T02:17:36.750Z",
+      "extracted_skills": [
+        "wordpress",
+        "leadership"
+      ],
+      "raw_text": "Johnathan Doe Seattle, WA 98101 | (555) 019-8372 | johnathan.fake.doe@email.com | linkedin.com/in/johndoe-fictional PROFESSIONAL SUMMARY Results-driven Senior Marketing Manager with 8 years of experience in the B2B SaaS industry. Proven track record of scaling digital marketing campaigns and increasing inbound lead generation by over 40%. Adept at leveraging data analytics and cross-channel optimization to drive operational efficiency, reduce customer acquisition costs, and accelerate revenue growth. CORE COMPETENCIES Technical Skills: Search Engine Optimization (SEO), Pay-Per-Click (PPC) Advertising, A/B Testing, Conversion Rate Optimization (CRO), Lead Nurturing Soft Skills: Cross-functional Leadership, Strategic Planning, Vendor Negotiation, Data Storytelling Tools & Software: Salesforce, HubSpot, Google Analytics 4, Tableau, Jira, WordPress PROFESSIONAL EXPERIENCE Senior Marketing Manager Apex Cloud Solutions | Seattle, WA | January 2023 – Present Spearheaded a comprehensive SEO overhaul that increased organic website traffic by 120% within the first six months. Managed a $1.5M annual digital advertising budget across Google, LinkedIn, and Meta, reducing Cost Per Acquisition (CPA) by 22%. Directed a team of 4 marketing specialists to execute 30+ multichannel campaigns, generating $4.2M in marketing-sourced pipeline revenue. Collaborated with the product and sales teams to launch 3 major feature updates, resulting in a 15% increase in cross-sell opportunities among existing enterprise clients. Digital Marketing Specialist Globex Corporation | Austin, TX | June 2019 – December 2022 Launched and optimized targeted email marketing workflows for over 50,000 active subscribers, achieving a consistent 28% open rate and 6% click-through rate. Executed A/B tests on primary landing pages, which improved overall lead conversion rates from 2.5% to 4.1%. Analyzed user behavior data using Google Analytics to identify drop-off points in the customer journey, successfully decreasing bounce rates by 18%. Managed social media calendar and content creation, growing the company's LinkedIn follower base from 2,000 to over 15,000 organic followers. Marketing Coordinator Stark Enterprises | Austin, TX | July 2018 – May 2019 Assisted in the planning and execution of 3 industry trade shows, coordinating logistics for booth setup and promotional materials. Drafted weekly blog posts and press releases, generating an average of 5,000 unique page views per month. Maintained the CRM database, cleaning up over 10,000 outdated contact records to improve email deliverability. EDUCATION Bachelor of Science in Business Administration, Marketing University of Texas at Austin, Austin, TX | May 2018 Honors: Cum Laude, Dean's List (2016-2018) Relevant Coursework: Consumer Behavior, Marketing Analytics, Digital Strategy CERTIFICATIONS & AWARDS Google Analytics 4 Certification, Google – 2023 Inbound Marketing Certification, HubSpot Academy – 2022 Marketer of the Quarter, Globex Corporation – Q3 2021"
+    },
+    {
+      "id": 27,
+      "scan_id": "beb0430530d294e3bb6c02024908f70a966174b5c07b2e6e",
+      "jobseeker_id": 5,
+      "filename": "JADE-RESUME-Sample.docx",
+      "parsed_at": "2026-11-30T03:49:48.061Z",
+      "confirmed_at": "2026-11-30T03:49:48.061Z",
+      "extraction_method": "digital-text",
+      "extracted_skills": [
+        "Designer",
+        "Artist",
+        "Developer",
+        "Good in MS Applications",
+        "Good",
+        "Flexible",
+        "Friendly",
+        "All the time"
+      ],
+      "extracted_education": "Bachelor of Science in Computer Science - DMMMSU - SLUC - 2027\nTNHS - ICT - 2019",
+      "extracted_experience": "– APRIL 2026 - DEVELOPER - APRIL 2020 - • Designing web applications\n• N/A\nFINCA – Engr. services\n– APRIL 2026 - OJT MUNICIPALITY OF TUBAO - JUNE 2020 - • Designer\nLGU TUBAO",
+      "structured_profile": {
+        "personalInformation": {
+          "fullName": "JADE PATRICK A. RAMOS",
+          "emailAddress": "Address",
+          "contactNumber": "0912345678",
+          "address": "Purok 6, Francia West, Tubao, La Union"
+        },
+        "careerObjective": "We want to finish this proposed system before the final defense.",
+        "education": [
+          {
+            "school": "DMMMSU - SLUC",
+            "degreeOrCourse": "Bachelor of Science in Computer Science",
+            "educationalLevel": "",
+            "yearOrDate": "2027",
+            "details": ""
+          },
+          {
+            "school": "ICT",
+            "degreeOrCourse": "TNHS",
+            "educationalLevel": "",
+            "yearOrDate": "2019",
+            "details": ""
+          }
+        ],
+        "workExperience": [
+          {
+            "company": "DEVELOPER",
+            "position": "– APRIL 2026",
+            "duration": "APRIL 2020",
+            "jobDescription": "• Designing web applications\n• N/A\nFINCA – Engr. services"
+          },
+          {
+            "company": "OJT MUNICIPALITY OF TUBAO",
+            "position": "– APRIL 2026",
+            "duration": "JUNE 2020",
+            "jobDescription": "• Designer\nLGU TUBAO"
+          }
+        ],
+        "skills": {
+          "technicalSkills": [
+            "Designer",
+            "Artist",
+            "Developer",
+            "Good in MS Applications"
+          ],
+          "otherRelevantSkills": [
+            "Good",
+            "Flexible",
+            "Friendly",
+            "All the time"
+          ],
+          "listedSkills": []
+        },
+        "trainingsAndCertifications": [
+          {
+            "trainingName": "THESIS – IT!",
+            "certification": "",
+            "issuingOrganization": "University of the Philippines",
+            "date": "August 2026",
+            "details": ""
+          }
+        ],
+        "projectsOrOtherQualifications": [
+          {
+            "projectName": "Capstone / Project",
+            "projectDescription": "BasuraTrack, Developer, Tracking community waste",
+            "relevantQualifications": ""
+          },
+          {
+            "projectName": "Additional Info",
+            "projectDescription": "N/A",
+            "relevantQualifications": ""
+          }
+        ],
+        "sections": {
+          "personalInformation": "JADE PATRICK A. RAMOS\nWeb Developer • Agoo, La Union\nComplete Address\nPurok 6, Francia West, Tubao, La Union\nContact Number\n0912345678\nE-mail Address\njadesample@gmail.com",
+          "careerObjective": "We want to finish this proposed system before the final defense.",
+          "education": "2027\nBachelor of Science in Computer Science\nDMMMSU - SLUC\n2019\nICT\nTNHS",
+          "workExperience": "APRIL 2020 – APRIL 2026\nDEVELOPER\nFINCA – Engr. services\n• Designing web applications\n• N/A\nJUNE 2020 – APRIL 2026\nOJT MUNICIPALITY OF TUBAO\nLGU TUBAO\n• Designer",
+          "skills": "Technical Skills\nDesigner, Artist, Developer, Good in MS Applications\nCore Competencies\nGood, Flexible, Friendly, All the time",
+          "trainingsAndCertifications": "August 2026\nTHESIS – IT!\nUniversity of the Philippines",
+          "projectsOrOtherQualifications": "Capstone / Project\nBasuraTrack, Developer, Tracking community waste\nAdditional Info\nN/A"
+        }
+      },
+      "raw_text": "PUBLIC EMPLOYMENT SERVICE OFFICE (PESO) — AGOO, LA UNION\n\nPRESCRIBED APPLICANT RESUME FORMAT (EDITABLE TEMPLATE)\n\nJADE PATRICK A. RAMOS\n\nWeb Developer  •  Agoo, La Union\n\nPERSONAL INFORMATION\n\nComplete Address\n\nPurok 6, Francia West, Tubao, La Union\n\nContact Number\n\n0912345678\n\nE-mail Address\n\njadesample@gmail.com\n\nCAREER OBJECTIVE\n\nWe want to finish this proposed system before the final defense.\n\nEDUCATION\n\n2027\n\nBachelor of Science in Computer Science\n\nDMMMSU - SLUC\n\n2019\n\nICT\n\nTNHS\n\nWORK EXPERIENCE\n\nAPRIL 2020 – APRIL 2026\n\nDEVELOPER\n\nFINCA – Engr. services\n\n• Designing web applications\n\n• N/A\n\nJUNE 2020 – APRIL 2026\n\nOJT MUNICIPALITY OF TUBAO\n\nLGU TUBAO\n\n• Designer\n\nSKILLS\n\nTechnical Skills\n\nDesigner, Artist, Developer, Good in MS Applications\n\nCore Competencies\n\nGood, Flexible, Friendly, All the time\n\nTRAININGS AND CERTIFICATIONS\n\nAugust 2026\n\nTHESIS – IT!\n\nUniversity of the Philippines\n\nPROJECTS OR OTHER QUALIFICATIONS\n\nCapstone / Project\n\nBasuraTrack, Developer, Tracking community waste\n\nAdditional Info\n\nN/A\n\n\n\n",
+      "cleaned_text": "PUBLIC EMPLOYMENT SERVICE OFFICE (PESO) — AGOO, LA UNION\n\nPRESCRIBED APPLICANT RESUME FORMAT (EDITABLE TEMPLATE)\n\nJADE PATRICK A. RAMOS\n\nWeb Developer • Agoo, La Union\n\nPERSONAL INFORMATION\n\nComplete Address\n\nPurok 6, Francia West, Tubao, La Union\n\nContact Number\n\n0912345678\n\nE-mail Address\n\njadesample@gmail.com\n\nCAREER OBJECTIVE\n\nWe want to finish this proposed system before the final defense.\n\nEDUCATION\n\n2027\n\nBachelor of Science in Computer Science\n\nDMMMSU - SLUC\n\n2019\n\nICT\n\nTNHS\n\nWORK EXPERIENCE\n\nAPRIL 2020 – APRIL 2026\n\nDEVELOPER\n\nFINCA – Engr. services\n\n• Designing web applications\n\n• N/A\n\nJUNE 2020 – APRIL 2026\n\nOJT MUNICIPALITY OF TUBAO\n\nLGU TUBAO\n\n• Designer\n\nSKILLS\n\nTechnical Skills\n\nDesigner, Artist, Developer, Good in MS Applications\n\nCore Competencies\n\nGood, Flexible, Friendly, All the time\n\nTRAININGS AND CERTIFICATIONS\n\nAugust 2026\n\nTHESIS – IT!\n\nUniversity of the Philippines\n\nPROJECTS OR OTHER QUALIFICATIONS\n\nCapstone / Project\n\nBasuraTrack, Developer, Tracking community waste\n\nAdditional Info\n\nN/A",
+      "confirmed": true
+    }
+  ],
+  "capstone_profiles": [],
+  "notifications": [
+    {
+      "id": 1,
+      "recipient_id": 1,
+      "recipient_role": "super_admin",
+      "recipient_email": "admin@pesoagoo.gov.ph",
+      "sender_id": 14,
+      "sender_role": "employer",
+      "type": "vacancy_submitted",
+      "title": "New Job Vacancy for Review",
+      "message": "Soapforyou has submitted a new job vacancy that requires PESO approval.",
+      "related_type": "job",
+      "related_id": 100,
+      "action_url": "/admin/vacancies",
+      "read": true,
+      "created_at": "2026-09-30T12:53:01.273Z"
+    },
+    {
+      "id": 2,
+      "recipient_id": 14,
+      "recipient_role": "employer",
+      "recipient_email": "hehehehe@gmail.com",
+      "sender_id": 1,
+      "sender_role": "super_admin",
+      "type": "vacancy_approved",
+      "title": "Job Vacancy Approved",
+      "message": "Your job vacancy, Administrative leader, has been approved and is now visible to applicants.",
+      "related_type": "job",
+      "related_id": 100,
+      "action_url": "/employer/jobs",
+      "read": true,
+      "created_at": "2026-09-30T12:53:22.056Z"
+    },
+    {
+      "id": 3,
+      "recipient_id": 1,
+      "recipient_role": "super_admin",
+      "recipient_email": "admin@pesoagoo.gov.ph",
+      "sender_id": 14,
+      "sender_role": "employer",
+      "type": "vacancy_submitted",
+      "title": "New Job Vacancy for Review",
+      "message": "Soapforyou has submitted a new job vacancy that requires PESO approval.",
+      "related_type": "job",
+      "related_id": 101,
+      "action_url": "/admin/vacancies",
+      "read": true,
+      "created_at": "2026-09-30T13:08:35.518Z"
+    },
+    {
+      "id": 4,
+      "recipient_id": 14,
+      "recipient_role": "employer",
+      "recipient_email": "hehehehe@gmail.com",
+      "sender_id": 1,
+      "sender_role": "super_admin",
+      "type": "vacancy_approved",
+      "title": "Job Vacancy Approved",
+      "message": "Your job vacancy, It support, has been approved and is now visible to applicants.",
+      "related_type": "job",
+      "related_id": 101,
+      "action_url": "/employer/jobs",
+      "read": true,
+      "created_at": "2026-09-30T13:10:27.774Z"
+    },
+    {
+      "id": 7,
+      "recipient_id": 1,
+      "recipient_role": "super_admin",
+      "recipient_email": "admin@pesoagoo.gov.ph",
+      "sender_id": 3,
+      "sender_role": "applicant",
+      "type": "application_submitted",
+      "title": "New Applicant Application",
+      "message": "A new application has been submitted for Administrative Assistant and requires review.",
+      "related_type": "application",
+      "related_id": 10,
+      "action_url": "/admin/applicants",
+      "read": true,
+      "created_at": "2026-10-03T11:06:35.591Z"
+    },
+    {
+      "id": 8,
+      "recipient_id": 1,
+      "recipient_role": "super_admin",
+      "recipient_email": "admin@pesoagoo.gov.ph",
+      "sender_id": 15,
+      "sender_role": "applicant",
+      "type": "program_application_submitted",
+      "title": "New GIP Application",
+      "message": "A new Government Internship Program application has been submitted and requires review.",
+      "related_type": "application",
+      "related_id": 11,
+      "action_url": "/admin/gip",
+      "read": true,
+      "created_at": "2026-10-04T09:52:48.651Z"
+    },
+    {
+      "id": 9,
+      "recipient_id": 1,
+      "recipient_role": "super_admin",
+      "recipient_email": "admin@pesoagoo.gov.ph",
+      "sender_id": 14,
+      "sender_role": "employer",
+      "type": "vacancy_submitted",
+      "title": "New Job Vacancy for Review",
+      "message": "Soapforyou has submitted a new job vacancy that requires PESO approval.",
+      "related_type": "job",
+      "related_id": 102,
+      "action_url": "/admin/vacancies",
+      "read": true,
+      "created_at": "2026-10-05T02:27:48.409Z"
+    },
+    {
+      "id": 11,
+      "recipient_id": 1,
+      "recipient_role": "super_admin",
+      "recipient_email": "admin@pesoagoo.gov.ph",
+      "sender_id": 15,
+      "sender_role": "applicant",
+      "type": "program_application_submitted",
+      "title": "New SPES Application",
+      "message": "A new Special Program for Employment of Students application has been submitted and requires review.",
+      "related_type": "application",
+      "related_id": 12,
+      "action_url": "/admin/spes",
+      "read": true,
+      "created_at": "2026-10-05T02:38:29.482Z"
+    },
+    {
+      "id": 12,
+      "recipient_id": 1,
+      "recipient_role": "super_admin",
+      "recipient_email": "admin@pesoagoo.gov.ph",
+      "sender_id": 18,
+      "sender_role": "employer",
+      "type": "employer_registration",
+      "title": "New Employer for Verification",
+      "message": "Jade Sample Company has submitted an employer account that requires your review.",
+      "related_type": "employer",
+      "related_id": 18,
+      "action_url": "/admin/settings",
+      "read": true,
+      "created_at": "2026-11-20T09:48:34.107Z"
+    }
+  ]
 }

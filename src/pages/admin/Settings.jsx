@@ -53,6 +53,11 @@ export default function Settings() {
   const pendingEmployers = data.users.filter(
     (account) => account.role === 'employer' && account.status === 'pending',
   )
+  const visibleAccounts = data.users.filter((account) => {
+    if (accountFilter === 'admin') return !['employer', 'applicant'].includes(account.role)
+    return accountFilter === 'all' || account.role === accountFilter
+  })
+
   return (
     <div className="settings-grid">
       <section className="panel form-panel">
@@ -122,22 +127,29 @@ export default function Settings() {
           </div>
         )) : <p className="empty-report">No employer accounts are waiting for approval.</p>}
       </section>
-      <section className="panel">
-        <div className="panel-header">
-          <h3>Accounts</h3>
+      <section className="panel account-management">
+        <div className="account-management-header">
+          <div>
+            <span className="account-management-eyebrow">Directory</span>
+            <h3>Account management</h3>
+            <p>Browse, filter, and manage PESO system accounts.</p>
+          </div>
           <button className="btn primary small" onClick={() => setShowUser(!showUser)}>
-            ＋ Add User
+            {showUser ? 'Cancel' : '+ Add account'}
           </button>
         </div>
-        <label className="report-field">
-          Account type
-          <select value={accountFilter} onChange={(event) => setAccountFilter(event.target.value)}>
-            <option value="all">All accounts</option>
-            <option value="employer">Employer accounts</option>
-            <option value="applicant">Applicant accounts</option>
-            <option value="admin">Admin and staff accounts</option>
-          </select>
-        </label>
+        <div className="account-management-toolbar">
+          <label className="account-filter-field">
+            <span>Account type</span>
+            <select value={accountFilter} onChange={(event) => setAccountFilter(event.target.value)}>
+              <option value="all">All accounts</option>
+              <option value="employer">Employer accounts</option>
+              <option value="applicant">Applicant accounts</option>
+              <option value="admin">Admin and staff accounts</option>
+            </select>
+          </label>
+          <span className="account-total"><strong>{visibleAccounts.length}</strong> {visibleAccounts.length === 1 ? 'account' : 'accounts'}</span>
+        </div>
         {showUser && (
           <form className="inline-user-form" onSubmit={createUser}>
             {['name', 'username', 'email', 'password', 'contact_number'].map((field) => (
@@ -159,22 +171,25 @@ export default function Settings() {
             <button className="btn primary">Create User</button>
           </form>
         )}
-        {data.users.filter((account) => {
-          if (accountFilter === 'admin') return !['employer', 'applicant'].includes(account.role)
-          return accountFilter === 'all' || account.role === accountFilter
-        }).map((account) => (
-          <div className="setting-row" key={account.id}>
-            <span className="avatar small-avatar">{account.name?.slice(0, 2).toUpperCase()}</span>
-            <div>
-              <strong>{account.name}</strong>
-              <small>
-                {account.username} • {account.email}
-              </small>
+        <div className="account-list-scroll" role="region" aria-label="Accounts list" tabIndex={0}>
+          {visibleAccounts.length ? visibleAccounts.map((account) => (
+            <div className="account-management-row" key={account.id}>
+              <span className="account-avatar">{account.name?.slice(0, 2).toUpperCase()}</span>
+              <div className="account-identity">
+                <strong>{account.name || 'Unnamed account'}</strong>
+                <small>{account.email || account.username}</small>
+              </div>
+              <span className="account-username">@{account.username || 'no-username'}</span>
+              <span className="account-role">{account.role?.replaceAll('_', ' ') || 'Account'}</span>
+              <span className={`account-status ${account.status === 'pending' ? 'pending' : 'active'}`}>
+                {account.status === 'pending' ? 'Pending approval' : account.status || 'Active'}
+              </span>
+              {account.role === 'employer' && account.status === 'pending' && <button className="btn primary small" onClick={() => approveEmployer(account.id)}>Approve</button>}
             </div>
-            <span className={`badge ${account.status === 'pending' ? 'pending' : 'completed'}`}>{account.status === 'pending' ? 'Pending approval' : account.role}</span>
-            {account.role === 'employer' && account.status === 'pending' && <button className="btn primary small" onClick={() => approveEmployer(account.id)}>Approve employer</button>}
-          </div>
-        ))}
+          )) : (
+            <div className="account-list-empty">No accounts match this filter.</div>
+          )}
+        </div>
       </section>
       {message && <div className="form-error">{message}</div>}
     </div>

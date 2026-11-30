@@ -1,49 +1,159 @@
+import { useEffect, useState } from 'react'
+import { api } from '../../services/api'
+
 const metrics = [
-  ['Active vacancies', '8', '+2 this month', 'teal'],
-  ['Total applicants', '126', '+18 this week', 'blue'],
-  ['Hired candidates', '14', '11% conversion', 'orange'],
-  ['School-Ready listings', '3', 'All verified', 'green'],
+  ['Total vacancies', 'total', 'Across all statuses', 'teal'],
+  ['Published', 'active', 'Visible to applicants', 'green'],
+  ['Under review', 'pending', 'Awaiting PESO review', 'orange'],
+  ['Applications', 'applicants', 'For your vacancies', 'blue'],
 ]
 
-const responseItems = [
-  ['Warehouse Assistant', 'Maria Theresa Santos', '6 days waiting', 'urgent'],
-  ['Junior Bookkeeper', 'John Michael Dela Cruz', '3 days waiting', 'watch'],
-  ['Kitchen Staff', 'Angela Mae Flores', 'Responded today', 'done'],
-]
+// 1. ADD THIS NEW COMPONENT ABOVE YOUR MAIN DASHBOARD COMPONENT
+function JobTopMatches({ jobId }) {
+  const [applicants, setApplicants] = useState([])
+  const [loading, setLoading] = useState(true)
 
-export default function EmployerDashboard({ setPage }) {
+  useEffect(() => {
+    fetch(`/api/employer/jobs/${jobId}/top-applicants`)
+      .then(res => res.json())
+      .then(data => {
+        setApplicants(data.topApplicants || [])
+        setLoading(false)
+      })
+      .catch(err => {
+        console.error(err)
+        setLoading(false)
+      })
+  }, [jobId])
+
+  if (loading) return <small style={{ color: '#6b7280', display: 'block', marginTop: '8px' }}>Scanning for matches...</small>
+  if (applicants.length === 0) return null
+
+  return (
+    <div style={{ marginTop: '12px', padding: '10px', backgroundColor: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '6px' }}>
+      <strong style={{ fontSize: '12px', color: '#166534', display: 'block', marginBottom: '6px' }}>
+        ✨ Top AI Matches
+      </strong>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+        {applicants.map(app => (
+          <div key={app.id} style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px' }}>
+            <span style={{ color: '#374151' }}>{app.name}</span>
+            <span style={{ fontWeight: 'bold', color: '#10b981' }}>{app.matchScore}%</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+export default function EmployerDashboard({ setPage, isApproved = true, employerProfile }) {
+  const [jobs, setJobs] = useState([])
+  const [candidates, setCandidates] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [loadError, setLoadError] = useState('')
+  const today = new Intl.DateTimeFormat('en-US', {
+    weekday: 'long',
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+  }).format(new Date())
+
+  useEffect(() => {
+    let active = true
+
+    Promise.all([api.employer.jobs(), api.employer.candidates()])
+      .then(([jobResults, candidateResults]) => {
+        if (!active) return
+        setJobs(jobResults)
+        setCandidates(candidateResults.candidates || [])
+      })
+      .catch((error) => {
+        if (active) setLoadError(error.message || 'Unable to load your employer overview.')
+      })
+      .finally(() => {
+        if (active) setLoading(false)
+      })
+
+    return () => { active = false }
+  }, [])
+
+  const counts = {
+    total: jobs.length,
+    active: jobs.filter((job) => job.status === 'approved' && job.active !== false).length,
+    pending: jobs.filter((job) => job.status === 'pending').length,
+    applicants: candidates.length,
+  }
+  const recentJobs = [...jobs]
+    .sort((left, right) => new Date(right.created_at || 0) - new Date(left.created_at || 0))
+    .slice(0, 3)
+  const recentCandidates = candidates.slice(0, 3)
+  const pipelineStages = [
+    ['New', ['submitted', 'new', 'pending']],
+    ['Reviewing', ['under review', 'for review']],
+    ['Interview', ['interview', 'interview scheduled']],
+    ['Decision', ['approved', 'rejected', 'completed', 'hired']],
+  ].map(([label, statuses]) => ({
+    label,
+    count: candidates.filter((candidate) => statuses.includes(String(candidate.applicationStatus).toLowerCase())).length,
+  }))
+  const maxStageCount = Math.max(1, ...pipelineStages.map((stage) => stage.count))
+
   return (
     <>
       <section className="employer-welcome">
         <div>
-          <span className="employer-eyebrow">Wednesday, September 16, 2026</span>
-          <h2>Good morning, Agoo Distribution Center.</h2>
-          <p>Keep your hiring moving with a clear view of vacancies, candidates, and response commitments.</p>
+          <span className="employer-eyebrow">{today}</span>
+          <h2>Welcome back, {employerProfile?.name || 'employer'}.</h2>
+          <p>Your hiring activity and vacancy status at a glance.</p>
         </div>
-        <button className="employer-primary" onClick={() => setPage('employer-jobs-new')}>+ Post a vacancy</button>
       </section>
-      <section className="employer-metrics">
-        {metrics.map(([label, value, note, tone]) => (
+      {loadError && <div className="employer-data-error" role="alert">{loadError}</div>}
+      <section className="employer-metrics" aria-label="Hiring overview">
+        {metrics.map(([label, key, note, tone]) => (
           <article className={`employer-metric ${tone}`} key={label}>
-            <span>{label}</span><strong>{value}</strong><small>{note}</small>
+            <span>{label}</span><strong>{loading ? '—' : counts[key]}</strong><small>{note}</small>
           </article>
         ))}
       </section>
       <div className="employer-dashboard-grid">
         <section className="employer-panel response-panel">
-          <div className="employer-panel-heading"><div><span className="employer-eyebrow">No-Ghosting Pledge</span><h3>Applicant responses</h3></div><button className="employer-text-button">View all</button></div>
-          <p className="employer-panel-copy">Average response time <strong>2.4 days</strong>. Stay ahead of the 7-day commitment.</p>
+          <div className="employer-panel-heading"><div><span className="employer-eyebrow">Recent activity</span><h3>Latest applicants</h3></div><button className="employer-text-button" onClick={() => setPage('employer-candidates')}>View candidates</button></div>
           <div className="response-list">
-            {responseItems.map(([job, applicant, time, state]) => <div className="response-item" key={`${job}-${applicant}`}><span className={`response-dot ${state}`} /><div><strong>{job}</strong><small>{applicant}</small></div><em className={state}>{time}</em></div>)}
+            {loading ? <p className="employer-dashboard-empty">Loading applicant activity…</p> : recentCandidates.length ? recentCandidates.map((candidate) => (
+              <div className="response-item" key={candidate.applicationId}>
+                <span className="response-dot" />
+                <div><strong>{candidate.name}</strong><small>{candidate.jobTitle}</small></div>
+                <em>{candidate.applicationStatus}</em>
+              </div>
+            )) : <p className="employer-dashboard-empty">No applications have been submitted to your vacancies yet.</p>}
           </div>
         </section>
         <section className="employer-panel">
-          <div className="employer-panel-heading"><div><span className="employer-eyebrow">Candidate pipeline</span><h3>Hiring progress</h3></div></div>
-          <div className="pipeline-bars"><div><span>New applicants <b>42</b></span><i style={{ width: '82%' }} /></div><div><span>For review <b>28</b></span><i style={{ width: '59%' }} /></div><div><span>Interview <b>12</b></span><i style={{ width: '34%' }} /></div><div><span>Hired <b>14</b></span><i style={{ width: '27%' }} /></div></div>
+          <div className="employer-panel-heading"><div><span className="employer-eyebrow">Application pipeline</span><h3>Hiring progress</h3></div></div>
+          <div className="pipeline-bars">
+            {pipelineStages.map((stage) => <div key={stage.label}><span>{stage.label}<b>{loading ? '—' : stage.count}</b></span><i><em style={{ width: `${stage.count / maxStageCount * 100}%` }} /></i></div>)}
+          </div>
           <button className="employer-outline-button" onClick={() => setPage('employer-candidates')}>Review candidates</button>
         </section>
       </div>
-      <section className="employer-panel employer-list-panel"><div className="employer-panel-heading"><div><span className="employer-eyebrow">Your listings</span><h3>Recent job vacancies</h3></div><button className="employer-text-button" onClick={() => setPage('employer-jobs')}>Manage vacancies</button></div><div className="employer-jobs-preview"><div><span className="job-status active">Active</span><strong>Warehouse Assistant</strong><small>12 applicants · Posted 4 days ago</small></div><div><span className="job-status review">Under PESO Review</span><strong>OJT Administrative Intern</strong><small>School-Ready documents pending</small></div><div><span className="job-status active">Active</span><strong>Junior Bookkeeper</strong><small>8 applicants · Posted 1 week ago</small></div></div></section>
+      <section className="employer-panel employer-list-panel">
+        <div className="employer-panel-heading"><div><span className="employer-eyebrow">Vacancy activity</span><h3>Recent job postings</h3></div><button className="employer-text-button" onClick={() => setPage('employer-jobs')}>Manage vacancies</button></div>
+        <div className="employer-jobs-preview">
+          {loading ? <p className="employer-dashboard-empty">Loading your vacancies…</p> : recentJobs.length ? recentJobs.map((job) => (
+            <div key={job.id}>
+            <span className={`job-status ${job.status === 'approved' ? 'active' : 'review'}`}>{job.status === 'approved' ? 'Published' : job.status}</span>
+            <strong>{job.title}</strong>
+            <small>{job.type || 'Full-time'} · {job.location || 'Location not set'}</small>
+            <small>{candidates.filter((candidate) => Number(candidate.jobId) === Number(job.id)).length} applications</small>
+            
+            {/* 2. PASTE THE NEW TAG RIGHT HERE */}
+            <JobTopMatches jobId={job.id} />
+            
+          </div>
+          )) : <p className="employer-dashboard-empty">You have not posted a vacancy yet.</p>}
+        </div>
+        
+      </section>
     </>
   )
 }

@@ -1,6 +1,8 @@
+import './App.css'
 import { useEffect, useState } from 'react'
 import LoginPage from './pages/auth/Login'
 import AdminLayoutView from './layouts/AdminLayout'
+import AdminHelpDesk from './components/admin/AdminHelpDesk'
 import { getInitialRoute, getRoutePath } from './routes/AppRoutes'
 import { useAuth } from './hooks/useAuth'
 import DashboardPage from './pages/admin/Dashboard'
@@ -17,20 +19,51 @@ import EmployerDashboardPage from './pages/employer/EmployerDashboard'
 import EmployerJobsPage from './pages/employer/EmployerJobs'
 import EmployerCandidatesPage from './pages/employer/EmployerCandidates'
 import EmployerVerificationPage from './pages/employer/EmployerVerification'
+import EmployerAccountDetailsPage from './pages/employer/EmployerAccountDetails'
 import ApplicantDashboardPage from './pages/applicant/ApplicantDashboard'
-import ApplicantAccountPage from './pages/applicant/ApplicantAccount'
-import EmployerAccountPage from './pages/employer/EmployerAccount'
-import './App.css'
+import { api } from './services/api'
 
 function App() {
   const { authenticated, login, logout } = useAuth()
   const [page, setPage] = useState(() => getInitialRoute(window.location.pathname))
+  const [, setApplicantAuthVersion] = useState(0)
   const navigate = (nextPage) => {
     window.history.pushState({}, '', getRoutePath(nextPage))
     setPage(nextPage)
   }
+  const handleApplicantLogout = async () => {
+    try {
+      await api.logout()
+    } catch {}
+    sessionStorage.removeItem('peso-applicant')
+    window.history.replaceState({}, '', getRoutePath('login'))
+    setPage('login')
+  }
   useEffect(() => {
-    const handlePopState = () => setPage(getInitialRoute(window.location.pathname))
+    const handlePopState = () => {
+      const nextPage = getInitialRoute(window.location.pathname)
+      const applicantLoggedIn = sessionStorage.getItem('peso-applicant') === 'true'
+      const employerLoggedIn = sessionStorage.getItem('obrakonek-employer') === 'true'
+      const adminLoggedIn = sessionStorage.getItem('peso-admin') === 'true'
+
+      if ((nextPage === 'login' || nextPage === 'employer-account' || nextPage === 'applicant-account' || nextPage === 'register') && (applicantLoggedIn || employerLoggedIn || adminLoggedIn)) {
+        if (applicantLoggedIn) {
+          window.history.replaceState({}, '', getRoutePath('applicant-dashboard'))
+          setPage('applicant-dashboard')
+          return
+        }
+        if (employerLoggedIn) {
+          window.history.replaceState({}, '', getRoutePath('employer-dashboard'))
+          setPage('employer-dashboard')
+          return
+        }
+        window.history.replaceState({}, '', getRoutePath('dashboard'))
+        setPage('dashboard')
+        return
+      }
+
+      setPage(nextPage)
+    }
     window.addEventListener('popstate', handlePopState)
     return () => window.removeEventListener('popstate', handlePopState)
   }, [])
@@ -39,16 +72,20 @@ function App() {
     if (user?.role === 'employer') {
       sessionStorage.setItem('obrakonek-employer', 'true')
       sessionStorage.setItem('obrakonek-employer-status', user.status || 'approved')
-      navigate('employer-dashboard')
+      window.history.replaceState({}, '', getRoutePath('employer-dashboard'))
+      setPage('employer-dashboard')
       return
     }
     if (user?.role === 'applicant') {
       sessionStorage.setItem('peso-applicant', 'true')
-      navigate('applicant-dashboard')
+      setApplicantAuthVersion((version) => version + 1)
+      window.history.replaceState({}, '', getRoutePath('applicant-dashboard'))
+      setPage('applicant-dashboard')
       return
     }
     login()
-    navigate('dashboard')
+    window.history.replaceState({}, '', getRoutePath('dashboard'))
+    setPage('dashboard')
   }
   if (employerPage && sessionStorage.getItem('obrakonek-employer') !== 'true')
     return <LoginPage onLogin={handleLogin} />
@@ -70,25 +107,28 @@ function App() {
         ) : null}
         {page === 'employer-candidates' ? <EmployerCandidatesPage /> : null}
         {page === 'employer-verification' ? <EmployerVerificationPage /> : null}
+        {page === 'employer-details' ? <EmployerAccountDetailsPage /> : null}
       </EmployerLayout>
     )
-  if (page === 'login')
-    return <LoginPage onLogin={handleLogin} />
-  if (page === 'employer-account') return <EmployerAccountPage onLogin={() => navigate('login')} />
-  if (page === 'register') return <ApplicantAccountPage onLogin={() => navigate('login')} />
-  if (page === 'applicant-account') return <ApplicantAccountPage onLogin={() => navigate('login')} />
-  const applicantPage = page === 'applicant-dashboard' || page === 'applicant-applications' || page.startsWith('applicant-job-') || page.startsWith('applicant-apply-')
+  if (page === 'login') return <LoginPage initialMode="signin" onLogin={handleLogin} />
+  if (page === 'employer-account') return <LoginPage initialMode="employer" onLogin={handleLogin} />
+  if (page === 'register' || page === 'applicant-account') return <LoginPage initialMode="applicant" onLogin={handleLogin} />
+  const applicantPage = page === 'applicant-dashboard' || page === 'applicant-applications' || page === 'applicant-profile' || page === 'applicant-messages' || page === 'applicant-settings' || page.startsWith('applicant-job-') || page.startsWith('applicant-apply-')
   if (applicantPage && sessionStorage.getItem('peso-applicant') !== 'true') return <LoginPage onLogin={handleLogin} />
   if (page === 'applicant-dashboard')
-    return <ApplicantDashboardPage onNavigate={navigate} />
+    return <ApplicantDashboardPage onNavigate={navigate} onLogout={handleApplicantLogout} />
   if (page === 'applicant-applications')
-    return <ApplicantDashboardPage mode="applications" onNavigate={navigate} />
+    return <ApplicantDashboardPage mode="applications" onNavigate={navigate} onLogout={handleApplicantLogout} />
+  if (page === 'applicant-profile')
+    return <ApplicantDashboardPage mode="profile" onNavigate={navigate} onLogout={handleApplicantLogout} />
+  if (page === 'applicant-messages') return <ApplicantDashboardPage mode="messages" onNavigate={navigate} onLogout={handleApplicantLogout} />
+  if (page === 'applicant-settings') return <ApplicantDashboardPage mode="settings" onNavigate={navigate} onLogout={handleApplicantLogout} />
   const applicantJob = page.match(/^applicant-job-(\d+)$/)
   if (applicantJob)
-    return <ApplicantDashboardPage mode="job" jobId={applicantJob[1]} onNavigate={navigate} />
+    return <ApplicantDashboardPage mode="job" jobId={applicantJob[1]} onNavigate={navigate} onLogout={handleApplicantLogout} />
   const applicantApply = page.match(/^applicant-apply-(\d+)$/)
   if (applicantApply)
-    return <ApplicantDashboardPage mode="apply" jobId={applicantApply[1]} onNavigate={navigate} />
+    return <ApplicantDashboardPage mode="apply" jobId={applicantApply[1]} onNavigate={navigate} onLogout={handleApplicantLogout} />
   if (!authenticated)
     return <LoginPage onLogin={handleLogin} />
   const applicantRoute = page.match(/^applicant-(\d+)(-edit)?$/)
@@ -101,12 +141,16 @@ function App() {
     <DashboardPage setPage={setPage} />
   ) : page === 'vacancies' ? (
     <JobVacanciesPage />
+  ) : page === 'pending-jobs' ? (
+    <JobVacanciesPage initialFilter="pending" />
   ) : page === 'reports' ? (
     <ReportsPage />
   ) : page === 'settings' ? (
     <SettingsPage />
   ) : page === 'qr' ? (
     <QRPosterPage />
+  ) : page === 'helpdesk' ? (
+    <AdminHelpDesk />
   ) : ['gip', 'job', 'spes'].includes(page) ? (
     <ProgramApplicationsPage code={page.toUpperCase()} />
   ) : (

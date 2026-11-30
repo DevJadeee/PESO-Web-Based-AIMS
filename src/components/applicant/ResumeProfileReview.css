@@ -1,0 +1,200 @@
+.resume-review-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background: rgb(10 25 46 / 66%);
+}
+
+.resume-review-dialog {
+  width: min(940px, 100%);
+  max-height: 92vh;
+  overflow: auto;
+  padding: clamp(1.1rem, 3vw, 2rem);
+  border-radius: 18px;
+  background: #fff;
+  color: #172b45;
+  box-shadow: 0 24px 80px rgb(3 17 36 / 32%);
+}
+
+.resume-review-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.resume-review-header h2 {
+  margin: 0.35rem 0;
+  color: #123154;
+  font-size: clamp(1.2rem, 3vw, 1.65rem);
+}
+
+.resume-review-header p {
+  max-width: 62ch;
+  margin: 0;
+  color: #607087;
+}
+
+.resume-review-method {
+  flex: 0 0 auto;
+  padding: 0.35rem 0.6rem;
+  border-radius: 999px;
+  background: #edf4ff;
+  color: #2457a6;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.resume-review-error {
+  margin: 0 0 1rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: 8px;
+  background: #fff1f1;
+  color: #a12e38;
+  font-weight: 650;
+}
+
+.resume-review-section {
+  min-width: 0;
+  margin: 0 0 1rem;
+  padding: 1rem;
+  border: 1px solid #dfe7f0;
+  border-radius: 12px;
+}
+
+.resume-review-section legend {
+  padding: 0 0.35rem;
+  color: #16395f;
+  font-weight: 750;
+}
+
+.resume-review-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.resume-review-field {
+  display: grid;
+  gap: 0.35rem;
+  color: #42566f;
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+.resume-review-field:has(textarea) {
+  grid-column: 1 / -1;
+}
+
+.resume-review-field input,
+.resume-review-field textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #cbd6e3;
+  border-radius: 8px;
+  background: #fff;
+  color: #162d49;
+  font: inherit;
+  font-weight: 400;
+}
+
+.resume-review-field textarea {
+  min-height: 5rem;
+  resize: vertical;
+}
+
+.resume-review-record {
+  margin: 0.7rem 0;
+  padding: 0.8rem;
+  border-radius: 9px;
+  background: #f5f8fc;
+}
+
+.resume-review-record-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.65rem;
+  color: #435b77;
+  font-size: 0.82rem;
+}
+
+.resume-review-add,
+.resume-review-remove {
+  border: 0;
+  background: transparent;
+  color: #2457a6;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.resume-review-remove {
+  color: #a33b43;
+}
+
+.resume-review-raw-text {
+  margin: 0.5rem 0 1rem;
+  color: #3e526a;
+}
+
+.resume-review-raw-text summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.resume-review-raw-text pre {
+  max-height: 15rem;
+  overflow: auto;
+  padding: 0.8rem;
+  border-radius: 8px;
+  background: #f5f8fc;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 0.8rem/1.5 ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+.resume-review-actions {
+  position: sticky;
+  bottom: -1px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 1rem 0 0.25rem;
+  background: #fff;
+}
+
+.resume-review-actions button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+@media (max-width: 640px) {
+  .resume-review-backdrop {
+    padding: 0.5rem;
+  }
+
+  .resume-review-dialog {
+    max-height: 96vh;
+    padding: 1rem;
+  }
+
+  .resume-review-header {
+    display: block;
+  }
+
+  .resume-review-method {
+    display: inline-block;
+    margin-top: 0.75rem;
+  }
+
+  .resume-review-grid {
+    grid-template-columns: 1fr;
+  }
+}

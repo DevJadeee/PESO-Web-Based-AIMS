@@ -1,6 +1,6 @@
 import { localGeography } from '../../services/geography'
 
-const excludedFields = new Set(['_token', 'program_id', 'program_code'])
+const excludedFields = new Set(['_token', 'program_id', 'program_code', 'photo_original_name', 'photo_path'])
 const groups = [
   { key: 'personal', title: 'Personal Information', matches: ['first_name', 'middle_name', 'last_name', 'suffix', 'birth_date', 'place_of_birth', 'gender', 'civil_status', 'citizenship', 'religion', 'tin'] },
   { key: 'contact', title: 'Contact Information', matches: ['contact_number', 'email', 'social_media_account'] },
@@ -101,6 +101,15 @@ export default function FullSubmissionDetails({ applicant }) {
             </a>
           </strong>
           <span>{Math.ceil((applicant.resume.size || 0) / 1024)} KB</span>
+        </div>
+      )}
+      {applicant.photo?.path && (
+        <div className="resume-summary gip-photo-summary">
+          <small>PESO applicant photo</small>
+          <a href={applicant.photo.path} target="_blank" rel="noreferrer">
+            <img src={applicant.photo.path} alt="Applicant GIP 2x2 photo" />
+          </a>
+          <span>{applicant.photo.original_name}</span>
         </div>
       )}
     </section>

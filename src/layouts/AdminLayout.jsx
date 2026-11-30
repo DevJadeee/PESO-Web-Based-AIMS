@@ -1,4 +1,5 @@
 import Sidebar from '../components/navigation/Sidebar'
+import NotificationCenter from '../components/common/NotificationCenter'
 
 const titles = {
   dashboard: [
@@ -10,11 +11,13 @@ const titles = {
     'Municipal Public Employment Service Office - Agoo, La Union',
   ],
   vacancies: ['Job Vacancies', 'Employer vacancy postings and PESO review queue'],
+  'pending-jobs': ['Pending Job Posts', 'Review and approve employer vacancy submissions'],
   gip: ['GIP Applications', 'Municipal Public Employment Service Office - Agoo, La Union'],
   job: ['Job Applications', 'Municipal Public Employment Service Office - Agoo, La Union'],
   spes: ['SPES Applications', 'Municipal Public Employment Service Office - Agoo, La Union'],
   reports: ['Official Reports', 'Municipal Public Employment Service Office - Agoo, La Union'],
   qr: ['Municipal QR Poster', 'Municipal Public Employment Service Office - Agoo, La Union'],
+  helpdesk: ['PESO Help Desk Inbox', 'Direct applicant inquiries and PESO Agoo support messages'],
   settings: ['System Settings', 'Municipal Public Employment Service Office - Agoo, La Union'],
 }
 
@@ -30,9 +33,7 @@ export default function AdminLayout({ page, setPage, onLogout, children }) {
             <p>{title[1]}</p>
           </div>
           <div className="header-right">
-            <div className="search-top">
-              ⌕ <input placeholder="Search applicants..." />
-            </div>
+            <NotificationCenter />
             <div className="profile">
               <span>AD</span>
               <div>

@@ -1,0 +1,569 @@
+.candidate-panel {
+  padding: 0;
+  overflow: hidden;
+}
+
+.candidate-total {
+  flex: 0 0 auto;
+  padding: 9px 12px;
+  border: 1px solid #d5e4df;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--employer-teal);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.candidate-panel .candidate-row {
+  min-width: 0;
+}
+
+.candidate-panel .candidate-row > span,
+.candidate-match-cell {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.candidate-match-cell .match-score {
+  display: block;
+  min-height: 0;
+  background: transparent;
+  color: var(--employer-teal);
+  font-size: 17px;
+  text-align: left;
+}
+
+.candidate-match-cell small {
+  display: block;
+  margin-top: 5px;
+  color: #79918c;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.candidate-match-cell .match-score.unavailable {
+  color: #9a5b08;
+  font-size: 10px;
+}
+
+.candidate-application-status {
+  width: fit-content;
+  padding: 5px 8px;
+  border-radius: 99px;
+  background: #edf3f1;
+  color: #58736d;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.candidate-list-message {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  padding: 44px 24px;
+  color: #66817c;
+  font-size: 12px;
+  text-align: center;
+}
+
+.candidate-list-message strong {
+  color: var(--employer-ink);
+  font-size: 14px;
+}
+
+.candidate-list-message.error {
+  color: #b42318;
+}
+
+.candidate-match-disclaimer {
+  margin: 0;
+  padding: 12px 20px;
+  border-top: 1px solid #edf2ef;
+  background: #fbfdfc;
+  color: #79918c;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.candidate-row-interactive {
+  cursor: pointer;
+  transition: background-color 0.16s ease;
+}
+
+.candidate-row-interactive:hover,
+.candidate-row-interactive:focus-visible {
+  background: #f5faf8;
+  outline: none;
+}
+
+.candidate-identity-col {
+  display: grid;
+  gap: 3px;
+}
+
+.candidate-row-headline {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--employer-teal);
+}
+
+.candidate-status-col {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.candidate-inspect-btn {
+  padding: 6px 11px;
+  border-radius: 7px;
+  border: 1px solid #c7ddd6;
+  background: #ffffff;
+  color: var(--employer-teal);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.candidate-inspect-btn:hover {
+  background: #edf6f3;
+}
+
+/* === EMPLOYER CANDIDATE DOSSIER MODAL === */
+.dossier-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(15, 34, 29, 0.56);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.dossier-modal-card {
+  width: min(820px, 100%);
+  max-height: 90vh;
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #d5e4df;
+  box-shadow: 0 24px 60px rgba(13, 33, 28, 0.25);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.dossier-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 22px 24px;
+  background: linear-gradient(135deg, #ffffff 0%, #f3f9f7 100%);
+  border-bottom: 1px solid #dfece7;
+}
+
+.dossier-modal-identity {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.dossier-modal-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 14px;
+  background: var(--employer-teal, #155e4c);
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.dossier-modal-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.dossier-badge-verified,
+.dossier-badge-code,
+.dossier-badge-status {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.dossier-badge-verified {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.dossier-badge-code {
+  background: #eef4f2;
+  color: #2f5249;
+}
+
+.dossier-badge-status {
+  background: #e0f2fe;
+  color: #075985;
+}
+
+.dossier-modal-header h3 {
+  margin: 0 0 3px;
+  font-size: 20px;
+  color: #122923;
+}
+
+.dossier-modal-headline {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--employer-teal, #155e4c);
+}
+
+.dossier-modal-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 12px;
+  color: #546e67;
+}
+
+.dossier-modal-close {
+  border: 1px solid #d5e4df;
+  background: #ffffff;
+  color: #36524b;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.dossier-modal-close:hover {
+  background: #f1f6f4;
+}
+
+.dossier-modal-body {
+  padding: 22px 24px;
+  overflow-y: auto;
+  display: grid;
+  gap: 18px;
+}
+
+.dossier-match-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #f4faf7;
+  border: 1px solid #d5e6e0;
+}
+
+.dossier-match-banner small {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #5d7871;
+}
+
+.dossier-match-banner strong {
+  display: block;
+  font-size: 15px;
+  color: #122923;
+  margin: 2px 0;
+}
+
+.dossier-match-banner span {
+  font-size: 12px;
+  color: #4c6861;
+}
+
+.dossier-match-score-box {
+  text-align: right;
+}
+
+.dossier-match-score-box strong {
+  font-size: 20px;
+  color: var(--employer-teal, #155e4c);
+}
+
+.dossier-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+}
+
+.dossier-metric {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #e1ece8;
+  background: #fbfdfc;
+}
+
+.dossier-metric small {
+  display: block;
+  font-size: 11px;
+  color: #657f78;
+  margin-bottom: 2px;
+}
+
+.dossier-metric strong {
+  font-size: 13px;
+  color: #132a24;
+}
+
+.dossier-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.dossier-ext-link {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--employer-teal, #155e4c);
+  background: #edf6f3;
+  padding: 6px 12px;
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+.dossier-section {
+  border-top: 1px solid #e8f0ed;
+  padding-top: 16px;
+}
+
+.dossier-section h4 {
+  margin: 0 0 10px;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #4f6b64;
+}
+
+.dossier-summary-text {
+  margin: 0 0 10px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #273e38;
+}
+
+.dossier-langs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #5b756e;
+}
+
+.dossier-langs strong {
+  background: #f1f6f4;
+  color: #1d3932;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.dossier-timeline {
+  display: grid;
+  gap: 12px;
+}
+
+.dossier-timeline-entry {
+  border-left: 3px solid var(--employer-teal, #155e4c);
+  padding-left: 12px;
+}
+
+.dossier-entry-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.dossier-entry-head strong {
+  display: block;
+  font-size: 14px;
+  color: #132a24;
+}
+
+.dossier-entry-head span {
+  font-size: 12px;
+  color: #4b6760;
+}
+
+.dossier-entry-meta {
+  text-align: right;
+  display: grid;
+  gap: 2px;
+}
+
+.dossier-entry-meta em {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--employer-teal, #155e4c);
+}
+
+.dossier-entry-meta small {
+  font-size: 11px;
+  color: #6b847d;
+}
+
+.dossier-timeline-entry p {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: #3a524b;
+  line-height: 1.5;
+}
+
+.dossier-edu-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.dossier-edu-box strong {
+  display: block;
+  font-size: 14px;
+  color: #132a24;
+}
+
+.dossier-edu-box p {
+  margin: 3px 0 6px;
+  font-size: 13px;
+  color: #526c65;
+}
+
+.dossier-edu-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  background: #f1f6f4;
+  color: #2f5249;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.dossier-honor-pill {
+  font-size: 12px;
+  font-weight: 700;
+  background: #fef9c3;
+  color: #854d0e;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.dossier-capstone-box {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #f6faf8;
+  border: 1px solid #d8e8e2;
+}
+
+.dossier-capstone-box small {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--employer-teal, #155e4c);
+}
+
+.dossier-capstone-box strong {
+  display: block;
+  font-size: 14px;
+  color: #132a24;
+  margin: 3px 0;
+}
+
+.dossier-capstone-box p {
+  margin: 0 0 6px;
+  font-size: 12px;
+  color: #3d564f;
+}
+
+.dossier-capstone-box span {
+  font-size: 11px;
+  font-weight: 600;
+  color: #2a5b4e;
+}
+
+.dossier-certs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+}
+
+.dossier-cert-item {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #dceae5;
+  background: #fbfdfc;
+}
+
+.dossier-cert-item strong {
+  display: block;
+  font-size: 13px;
+  color: #132a24;
+}
+
+.dossier-cert-item span {
+  font-size: 11px;
+  color: #5c766f;
+}
+
+.dossier-skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dossier-skills-list span {
+  font-size: 12px;
+  font-weight: 600;
+  background: #edf6f3;
+  color: #155343;
+  padding: 5px 11px;
+  border-radius: 999px;
+}
+
+.dossier-empty-text {
+  margin: 0;
+  font-size: 13px;
+  color: #66817c;
+}
+
+.dossier-modal-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 24px;
+  border-top: 1px solid #dfece7;
+  background: #f9fcfb;
+}
+
+.dossier-resume-note {
+  font-size: 12px;
+  font-weight: 600;
+  color: #4f6b64;
+}
+.candidate-identity-with-photo { display: flex; align-items: center; gap: 11px; }
+.candidate-row-thumb, .candidate-row-initials { width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0; }
+.candidate-row-thumb { object-fit: cover; border: 1px solid #cbe0d9; }
+.candidate-row-initials { display: flex; align-items: center; justify-content: center; background: #e6f2ee; color: var(--employer-teal, #155e4c); font-size: 12px; font-weight: 800; }
+.dossier-modal-photo { width: 68px; height: 68px; border-radius: 14px; object-fit: cover; border: 2px solid #cbe0d9; flex-shrink: 0; }

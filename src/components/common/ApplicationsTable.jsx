@@ -1,11 +1,13 @@
 import { demoApplicants } from '../../services/demoData'
 
 function StatusBadge({ status }) {
-  return <span className={`badge ${status.toLowerCase().replace(' ', '-')}`}>{status}</span>
+  const safeStatus = status || 'Pending'
+  return <span className={`badge ${safeStatus.toLowerCase().replace(' ', '-')}`}>{safeStatus}</span>
 }
 
 export default function ApplicationsTable({ rows = demoApplicants, program }) {
-  const filtered = program ? rows.filter((row) => row.program === program) : rows
+  const safeRows = Array.isArray(rows) ? rows : []
+  const filtered = program ? safeRows.filter((row) => row.program === program) : safeRows
   return (
     <div className="table-wrap">
       <table>
@@ -23,17 +25,19 @@ export default function ApplicationsTable({ rows = demoApplicants, program }) {
           {filtered.map((row) => (
             <tr key={row.id}>
               <td>
-                <strong>{row.date}</strong>
+                <strong>{row.date || 'N/A'}</strong>
                 <small>09:30 AM</small>
               </td>
               <td>
-                <strong className="link-text">{row.name}</strong>
-                <small>{row.code}</small>
+                <strong className="link-text">{row.name || 'Anonymous Applicant'}</strong>
+                <small>{row.code || 'N/A'}</small>
               </td>
               <td>
-                <span className={`program-pill ${row.program.toLowerCase()}`}>{row.program}</span>
+                <span className={`program-pill ${(row.program || 'JOB').toLowerCase()}`}>
+                  {row.program || 'N/A'}
+                </span>
               </td>
-              <td>{row.purpose}</td>
+              <td>{row.purpose || 'General Application'}</td>
               <td>
                 <StatusBadge status={row.status} />
               </td>

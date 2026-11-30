@@ -6,6 +6,8 @@ import babel from '@rolldown/plugin-babel'
 export default defineConfig({
   plugins: [react(), babel({ presets: [reactCompilerPreset()] })],
   server: {
+    host: true,
+    allowedHosts: true,
     host: '0.0.0.0',
     port: 5174,
     strictPort: false,

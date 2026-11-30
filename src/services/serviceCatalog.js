@@ -1,0 +1,60 @@
+export const serviceCatalog = [
+  {
+    name: 'EmployerLayout.jsx',
+    category: 'Source Code',
+    filePath: 'PESO-Web-Based-AIMS/Source_Code/PesoWebase/src/layouts/EmployerLayout.jsx',
+    owner: 'A. Gammad',
+    version: 'v1.0.0',
+    status: 'Under Change/Ongoing',
+  },
+  {
+    name: 'Login.jsx',
+    category: 'Source Code',
+    filePath: 'PESO-Web-Based-AIMS/Source_Code/PesoWebase/src/pages/auth/Login.jsx',
+    owner: 'H. Terminez',
+    version: 'v1.0.0',
+    status: 'Under Change/Ongoing',
+  },
+  {
+    name: 'EmployerDashboard.jsx',
+    category: 'Source Code',
+    filePath: 'PESO-Web-Based-AIMS/Source_Code/PesoWebase/src/pages/employer/EmployerDashboard.jsx',
+    owner: 'A. Gammad',
+    version: 'v1.0.0',
+    status: 'Under Change/Ongoing',
+  },
+  {
+    name: 'EmployerJobs.jsx',
+    category: 'Source Code',
+    filePath: 'PESO-Web-Based-AIMS/Source_Code/PesoWebase/src/pages/employer/EmployerJobs.jsx',
+    owner: 'J. Ramos',
+    version: 'v1.0.0',
+    status: 'Under Change/Ongoing',
+  },
+  {
+    name: 'EmployerCandidates.jsx',
+    category: 'Source Code',
+    filePath: 'PESO-Web-Based-AIMS/Source_Code/PesoWebase/src/pages/employer/EmployerCandidates.jsx',
+    owner: 'A. Gammad',
+    version: 'v1.0.0',
+    status: 'Under Change/Ongoing',
+  },
+  {
+    name: 'EmployerVerification.jsx',
+    category: 'Source Code',
+    filePath: 'PESO-Web-Based-AIMS/Source_Code/PesoWebase/src/pages/employer/EmployerVerification.jsx',
+    owner: 'A. Gammad',
+    version: 'v1.0.0',
+    status: 'Under Change/Ongoing',
+  },
+  {
+    name: 'EmployerAccount.jsx',
+    category: 'Source Code',
+    filePath: 'PESO-Web-Based-AIMS/Source_Code/PesoWebase/src/pages/employer/EmployerAccount.jsx',
+    owner: 'A. Gammad',
+    version: 'v1.0.0',
+    status: 'Under Change/Ongoing',
+  },
+]
+
+export default serviceCatalog

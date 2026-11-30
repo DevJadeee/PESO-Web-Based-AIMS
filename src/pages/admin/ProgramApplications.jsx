@@ -9,7 +9,7 @@ const programNames = {
   JOB: 'Job Referral and Placement',
   SPES: 'Special Program for Employment of Students',
 }
-const statusClass = (status) => status.toLowerCase().replaceAll(' ', '-')
+const statusClass = (status) => (status || 'pending').toLowerCase().replaceAll(' ', '-')
 
 export default function ProgramApplications({ code }) {
   const [filters, setFilters] = useState({ search: '', status: '', date_from: '' })

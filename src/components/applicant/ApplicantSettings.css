@@ -1,0 +1,43 @@
+.peso-settings{display:grid;gap:1.15rem;max-width:1080px;font-size:.875rem}
+.peso-settings .eyebrow{font-size:.69rem;letter-spacing:.06em}
+.peso-settings-header{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;padding-bottom:.85rem;border-bottom:1px solid #e2e8f0}
+.peso-settings-header h2{margin:.15rem 0 .25rem;font-size:1.3rem;color:#0b2545;letter-spacing:-.02em}
+.peso-settings-header p{margin:0;color:#475569;font-size:.84rem}
+.peso-settings-alert{display:flex;align-items:center;gap:.6rem;padding:.7rem .95rem;border-radius:9px;font-size:.82rem;font-weight:500;border:1px solid transparent}
+.peso-settings-alert.success{background:#eff6ff;border-color:#bfdbfe;color:#1e40af}
+.peso-settings-alert.error{background:#fef2f2;border-color:#fecaca;color:#b91c1c}
+.peso-settings-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(290px,1fr);gap:1.15rem;align-items:start}
+@media(max-width:900px){.peso-settings-grid{grid-template-columns:1fr}}
+.peso-settings-col{display:grid;gap:1.15rem}
+.peso-settings-card{background:#fff;border:1px solid #dce4ee;border-radius:12px;padding:1.2rem 1.35rem;box-shadow:0 1px 3px rgba(15,23,42,.04)}
+.peso-settings-card-head{margin-bottom:.8rem;padding-bottom:.7rem;border-bottom:1px solid #f1f5f9}
+.peso-settings-card-head h3{margin:.15rem 0 .2rem;font-size:.96rem;color:#0b2545}
+.peso-settings-card-head p{margin:0;font-size:.79rem;color:#64748b}
+.peso-toggle-row{display:flex;justify-content:space-between;align-items:center;gap:1.1rem;padding:.75rem 0;border-bottom:1px solid #f1f5f9;cursor:pointer}
+.peso-toggle-row:last-of-type{border-bottom:none;padding-bottom:.15rem}
+.peso-toggle-copy strong{display:block;font-size:.85rem;color:#0f172a;margin-bottom:.12rem}
+.peso-toggle-copy span{display:block;font-size:.77rem;color:#64748b;line-height:1.38}
+.peso-switch{position:relative;flex-shrink:0;width:40px;height:22px;border-radius:999px;border:none;background:#cbd5e1;padding:2px;cursor:pointer;transition:background .2s ease}
+.peso-switch[aria-checked="true"]{background:#1d4ed8}
+.peso-switch-thumb{display:block;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(15,23,42,.25);transition:transform .2s ease}
+.peso-switch[aria-checked="true"] .peso-switch-thumb{transform:translateX(18px)}
+.peso-field-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.85rem}
+.peso-field{display:grid;gap:.32rem}
+.peso-field label{font-size:.78rem;font-weight:600;color:#334155}
+.peso-input,.peso-select{width:100%;box-sizing:border-box;padding:.52rem .75rem;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;font-size:.83rem;transition:border-color .15s,box-shadow .15s}
+.peso-input:focus,.peso-select:focus{outline:none;border-color:#1d4ed8;box-shadow:0 0 0 3px rgba(29,78,216,.12)}
+.peso-settings-actions{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;margin-top:1rem;padding-top:.85rem;border-top:1px solid #f1f5f9}
+.peso-settings .btn{font-size:.82rem;padding:.5rem .9rem}
+.peso-account-banner{display:flex;align-items:center;gap:.8rem;padding:.85rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;margin-bottom:1rem}
+.peso-account-avatar{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,#0b2545,#1d4ed8);color:#fff;font-weight:700;font-size:.9rem;display:grid;place-items:center;flex-shrink:0}
+.peso-account-meta strong{display:block;color:#0b2545;font-size:.89rem}
+.peso-account-meta span{display:block;color:#475569;font-size:.78rem;margin:.08rem 0 .28rem}
+.peso-badge{display:inline-flex;align-items:center;gap:.25rem;font-size:.69rem;font-weight:600;padding:.14rem .48rem;border-radius:999px;background:#dcfce7;color:#166534}
+.peso-pw-wrap{position:relative;display:flex;align-items:center}
+.peso-pw-wrap .peso-input{padding-right:3.3rem}
+.peso-pw-toggle{position:absolute;right:.55rem;background:none;border:none;color:#475569;font-size:.73rem;font-weight:600;cursor:pointer;padding:.2rem .35rem}
+.peso-pw-toggle:hover{color:#1d4ed8}
+.peso-pw-hint{font-size:.74rem;color:#64748b;margin-top:.1rem}
+.peso-pw-hint.ok{color:#15803d}
+.peso-signout-btn{width:100%;padding:.55rem .9rem;border-radius:8px;border:1px solid #fecaca;background:#fff;color:#b91c1c;font-weight:600;font-size:.82rem;cursor:pointer;transition:background .15s}
+.peso-signout-btn:hover{background:#fef2f2}

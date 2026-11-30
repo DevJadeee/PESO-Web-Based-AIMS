@@ -5,11 +5,15 @@ export function getInitialRoute(pathname) {
   if (pathname === '/employer/jobs/new') return 'employer-jobs-new'
   if (pathname === '/employer/candidates') return 'employer-candidates'
   if (pathname === '/employer/verification') return 'employer-verification'
+  if (pathname === '/employer/account/details') return 'employer-details'
   if (pathname === '/login') return 'login'
   if (pathname === '/employer/account') return 'employer-account'
   if (pathname === '/applicant/register') return 'applicant-account'
   if (pathname === '/applicant/dashboard') return 'applicant-dashboard'
   if (pathname === '/applicant/account') return 'applicant-account'
+  if (pathname === '/applicant/profile') return 'applicant-profile'
+  if (pathname === '/applicant/messages') return 'applicant-messages'
+  if (pathname === '/applicant/settings') return 'applicant-settings'
   if (pathname === '/applicant/applications') return 'applicant-applications'
   const applyMatch = pathname.match(/^\/applicant\/jobs\/(\d+)\/apply/)
   if (applyMatch) return `applicant-apply-${applyMatch[1]}`
@@ -24,6 +28,7 @@ export function getInitialRoute(pathname) {
   if (pathname === '/admin/gip') return 'gip'
   if (pathname === '/admin/job') return 'job'
   if (pathname === '/admin/spes') return 'spes'
+  if (pathname.startsWith('/admin/pending-jobs')) return 'pending-jobs'
   if (pathname.startsWith('/admin/applicants')) return 'applicants'
   if (pathname.startsWith('/admin/vacancies')) return 'vacancies'
   if (pathname.startsWith('/admin/reports')) return 'reports'
@@ -39,10 +44,14 @@ export function getRoutePath(page) {
     register: '/applicant/account',
     'applicant-dashboard': '/applicant/dashboard',
     'applicant-account': '/applicant/account',
+    'applicant-profile': '/applicant/profile',
+    'applicant-messages': '/applicant/messages',
+    'applicant-settings': '/applicant/settings',
     'applicant-applications': '/applicant/applications',
     dashboard: '/admin/dashboard',
     applicants: '/admin/applicants',
     vacancies: '/admin/vacancies',
+    'pending-jobs': '/admin/pending-jobs',
     gip: '/admin/gip',
     job: '/admin/job',
     spes: '/admin/spes',
@@ -54,6 +63,7 @@ export function getRoutePath(page) {
     'employer-jobs-new': '/employer/jobs/new',
     'employer-candidates': '/employer/candidates',
     'employer-verification': '/employer/verification',
+    'employer-details': '/employer/account/details',
   }
   if (paths[page]) return paths[page]
   const apply = page.match(/^applicant-apply-(\d+)$/)
@@ -72,6 +82,7 @@ export function getAdminPageContent(page) {
     {
       dashboard: 'Dashboard',
       applicants: 'Applicants',
+      'pending-jobs': 'Pending Job Posts',
       gip: 'GIP Applications',
       job: 'Job Applications',
       spes: 'SPES Applications',
