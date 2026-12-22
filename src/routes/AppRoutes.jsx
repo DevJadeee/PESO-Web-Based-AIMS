@@ -26,6 +26,7 @@ export function getInitialRoute(pathname) {
   if (applicationMatch)
     return `application-${applicationMatch[1]}${applicationMatch[2] ? '-edit' : ''}`
   if (pathname === '/admin/gip') return 'gip'
+  if (pathname === '/admin/assessment') return 'assessment'
   if (pathname === '/admin/job') return 'job'
   if (pathname === '/admin/spes') return 'spes'
   if (pathname.startsWith('/admin/pending-jobs')) return 'pending-jobs'
@@ -53,6 +54,7 @@ export function getRoutePath(page) {
     vacancies: '/admin/vacancies',
     'pending-jobs': '/admin/pending-jobs',
     gip: '/admin/gip',
+    assessment: '/admin/assessment',
     job: '/admin/job',
     spes: '/admin/spes',
     reports: '/admin/reports',

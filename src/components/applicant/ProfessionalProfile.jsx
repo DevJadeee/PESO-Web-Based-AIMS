@@ -75,8 +75,8 @@ export default function ProfessionalProfile({ profile = {}, loading, error, onLo
   const buildFormState = (src = {}) => ({
     headline: src.headline || '',
     career_summary: src.career_summary || '',
-    availability: src.availability || 'Immediately available',
-    work_setup: src.work_setup || 'On-site',
+    availability: src.availability || 'Not specified',
+    work_setup: src.work_setup || 'Not specified',
     preferred_role: src.preferred_role || '',
     expected_salary: src.expected_salary || '',
     languages: Array.isArray(src.languages) ? src.languages.join(', ') : (src.languages || 'English, Filipino'),
@@ -119,7 +119,7 @@ export default function ProfessionalProfile({ profile = {}, loading, error, onLo
     .toUpperCase()
 
   const applicantCode = profile.applicant_code || (profile.id ? `PESO-${String(profile.id).padStart(5, '0')}` : 'VERIFIED')
-  const locationLabel = [profile.present_barangay_name, 'Angeles City'].filter(Boolean).join(', ')
+  const locationLabel = [profile.present_barangay_name, 'Agoo, La Union'].filter(Boolean).join(', ')
   const hasResume = Boolean(profile.resumeFilename || profile.resumeStatus === 'Profile confirmed')
   const photoUrl = profile.photo_url || profile.photo?.path || ''
 
@@ -195,7 +195,7 @@ export default function ProfessionalProfile({ profile = {}, loading, error, onLo
         onProfileUpdated(result.profile)
       }
       setIsEditing(false)
-      setSaveNotice('Your professional profile has been updated and is now visible to employers.')
+      setSaveNotice('Your applicant profile has been updated and is now visible to employers.')
     } catch (err) {
       setSaveError(err.message || 'Unable to save profile updates.')
     } finally {
@@ -208,7 +208,7 @@ export default function ProfessionalProfile({ profile = {}, loading, error, onLo
       <div className="applicant-profile-heading pro-dossier-topbar">
         <div>
           <span className="eyebrow">EMPLOYER-FACING CANDIDATE PROFILE</span>
-          <h2>Professional Profile</h2>
+          <h2>Applicant Profile</h2>
           <p>Showcase verified credentials, experience, and skills employers see when reviewing your application.</p>
         </div>
         {!loading && !error && (
@@ -236,7 +236,7 @@ export default function ProfessionalProfile({ profile = {}, loading, error, onLo
                   setIsEditing(true)
                 }}
               >
-                Edit Professional Profile
+                Edit Applicant Profile
               </button>
             )}
           </div>
@@ -314,7 +314,7 @@ export default function ProfessionalProfile({ profile = {}, loading, error, onLo
               <label>
                 <span>Preferred Work Setup</span>
                 <select value={formState.work_setup} onChange={(e) => updateField('work_setup', e.target.value)}>
-                  <option value="On-site">On-site (Angeles City / Pampanga)</option>
+                  <option value="On-site">On-site (Agoo, La Union)</option>
                   <option value="Hybrid">Hybrid</option>
                   <option value="Remote">Remote</option>
                   <option value="Flexible">Flexible / Any</option>
@@ -357,7 +357,7 @@ export default function ProfessionalProfile({ profile = {}, loading, error, onLo
                 />
               </label>
               <label>
-                <span>Barangay (Angeles City)</span>
+                <span>Barangay</span>
                 <input
                   type="text"
                   placeholder="e.g., Balibago, Pulung Maragul, Santo Rosario"
@@ -592,7 +592,7 @@ export default function ProfessionalProfile({ profile = {}, loading, error, onLo
               Cancel
             </button>
             <button type="submit" className="btn primary" disabled={isSaving}>
-              {isSaving ? 'Saving Profile…' : 'Save Professional Profile'}
+              {isSaving ? 'Saving Profile…' : 'Save Applicant Profile'}
             </button>
           </div>
         </form>
@@ -621,29 +621,10 @@ export default function ProfessionalProfile({ profile = {}, loading, error, onLo
                     {profile.headline || profile.preferred_role || profile.course_or_major || 'Add a professional headline to stand out to employers'}
                   </p>
                   <div className="pro-meta-inline">
-                    <span>📍 {locationLabel || 'Angeles City, Pampanga'}</span>
+                    <span>📍 {locationLabel || 'Agoo, La Union'}</span>
                     <span>✉️ {profile.email || 'Email not provided'}</span>
                     {profile.contact_number && <span>📞 {profile.contact_number}</span>}
                   </div>
-                </div>
-              </div>
-
-              <div className="pro-quick-metrics">
-                <div className="pro-metric-box">
-                  <small>Availability</small>
-                  <strong>{profile.availability || 'Immediately available'}</strong>
-                </div>
-                <div className="pro-metric-box">
-                  <small>Work Setup</small>
-                  <strong>{profile.work_setup || 'On-site'}</strong>
-                </div>
-                <div className="pro-metric-box">
-                  <small>Target Role</small>
-                  <strong>{profile.preferred_role || 'Open to matching roles'}</strong>
-                </div>
-                <div className="pro-metric-box">
-                  <small>Expected Compensation</small>
-                  <strong>{profile.expected_salary || 'Negotiable'}</strong>
                 </div>
               </div>
             </section>
@@ -789,27 +770,7 @@ export default function ProfessionalProfile({ profile = {}, loading, error, onLo
               )}
             </section>
 
-            {/* Collapsible Official PESO Registration Record */}
-            <section className="applicant-profile-card pro-section-card">
-              <div className="pro-section-title-row">
-                <div>
-                  <h4>Official PESO Registration Record</h4>
-                  <p className="pro-muted-note">Standard NSRP / DOLE registration details on file with PESO.</p>
-                </div>
-                <button
-                  type="button"
-                  className="btn secondary"
-                  onClick={() => setShowOfficialRecord((prev) => !prev)}
-                >
-                  {showOfficialRecord ? 'Hide Official Record' : 'View Official Record'}
-                </button>
-              </div>
-              {showOfficialRecord && (
-                <div className="pro-official-record-wrap">
-                  <FullSubmissionDetails applicant={profile} />
-                </div>
-              )}
-            </section>
+
           </div>
 
           {/* Right Rail: Profile Strength & Account Access */}

@@ -60,6 +60,7 @@ export const api = {
     saveCapstone: (payload) => request('/api/applicant/capstone', { method: 'POST', body: JSON.stringify(payload) }),
     submitApplication: (payload) => request('/api/applicant/applications', { method: 'POST', body: JSON.stringify(payload) }),
     submitProgramApplication: (payload) => request('/api/applicant/program-applications', { method: 'POST', body: payload instanceof FormData ? payload : JSON.stringify(payload) }),
+    resubmitApplication: (id, payload) => request('/api/applicant/applications/' + id + '/resubmit', { method: 'PUT', body: JSON.stringify(payload) }),
     reportJob: (id, payload) => request(`/api/applicant/jobs/${id}/report`, { method: 'POST', body: JSON.stringify(payload) }),
   },
   employer: {

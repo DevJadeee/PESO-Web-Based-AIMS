@@ -936,7 +936,7 @@ function getDemoApplicantProfile() {
   }
 }
 
-app.use(express.json())
+app.use(express.json({ limit: '15mb' }))
 app.use(express.urlencoded({ extended: true }))
 app.get('/api/system/status', (request, response) => {
   const mode = getSupabaseStatus().mode
@@ -2088,12 +2088,12 @@ app.put('/api/applicant/settings', applicantOnly, (req, res) => {
 });
 app.post('/api/applicant/password', applicantOnly, (req, res) => {
   const u = req.applicantUser, { currentPassword, newPassword, confirmPassword } = req.body || {};
-  if (!currentPassword || String(u.password || '') !== String(currentPassword)) return res.status(422).json({ message: 'Current password is incorrect.' });
+  if (!currentPassword || !verifyPassword(currentPassword, u.password)) return res.status(422).json({ message: 'Current password is incorrect.' });
   if (!newPassword || String(newPassword).length < 8) return res.status(422).json({ message: 'New password must be at least 8 characters.' });
   if (String(newPassword) !== String(confirmPassword)) return res.status(422).json({ message: 'New passwords do not match.' });
-  u.password = String(newPassword);
+  const hp = hashPassword(String(newPassword)); u.password = hp;
   const dbUser = db.users.find(x => Number(x.id) === Number(u.id));
-  if (dbUser) dbUser.password = String(newPassword);
+  if (dbUser) { dbUser.password = hp; upsertUsersToSupabase(dbUser).catch(()=>{}); } saveSessions();
   saveDb();
   res.json({ success: true, message: 'Password updated successfully.' });
 });app.post('/api/applicant/profile/photo', applicantOnly, (request, response) => {
@@ -2152,6 +2152,9 @@ app.post('/api/applicant/applications', (request, response) => {
   const user = sessions.get(session)
   if (!user || user.role !== 'applicant') return response.status(401).json({ message: 'Applicant login required' })
   const applicant = getOrCreateApplicantForUser(user, request.body)
+  const dup = db.applications.find(x => Number(x.applicant_id) === Number(applicant?.id) ? Number(x.job_id) === Number(job.id) : false);
+  if (dup) return response.status(409).json({ message: 'You have already submitted an application for this job.', application: dup });
+  job.applicants = (Number(job.applicants) ? Number(job.applicants) : 0) + 1;
   const nextAppId = nextId(db.applications)
   const application = {
     id: nextAppId,
@@ -2273,6 +2276,26 @@ app.post('/api/applicant/program-applications', applicantOnly, applicantPhotoUpl
   saveDb()
   response.status(201).json({ application })
 })
+const handleResubmitApplication = (request, response) => {
+  const appId = Number(request.params.id)
+  const application = db.applications.find((item) => Number(item.id) === appId)
+  if (!application) return response.status(404).json({ message: 'Application not found.' })
+  const applicant = getOrCreateApplicantForUser(request.applicantUser, request.body)
+  if (Number(application.applicant_id) !== Number(applicant.id)) return response.status(403).json({ message: 'Unauthorized.' })
+  const now = new Date().toISOString()
+  application.status = 'Under Review'
+  application.remarks = ''
+  application.note = 'Applicant revised and resubmitted Official NSRP Form 1 for PESO Review.'
+  if (application.peso_assessment) application.peso_assessment = { ...application.peso_assessment, decision: 'Under Review', resubmitted_at: now }
+  application.resubmitted_at = now
+  application.updated_at = now
+  application.raw_data = { ...(applicant.raw_data || {}), ...(request.body || {}) }
+  notifyAdmins({ sender: request.applicantUser, type: 'application_resubmitted', title: 'Revised Application Resubmitted', message: 'Application #' + application.application_number + ' has been revised and resubmitted for review.', relatedType: 'application', relatedId: application.id, actionUrl: '/admin/job' })
+  saveDb()
+  response.json({ application: enrichApplication(application) })
+}
+app.put('/api/applicant/applications/:id/resubmit', applicantOnly, handleResubmitApplication)
+app.post('/api/applicant/applications/:id/resubmit', applicantOnly, handleResubmitApplication)
 app.post('/api/applicant/jobs/:id/report', (request, response) => {
   const job = db.jobs.find((item) => item.id === Number(request.params.id))
   if (!job) return response.status(404).json({ message: 'Job not found' })
@@ -2338,6 +2361,7 @@ app.get('/api/admin/dashboard', (request, response) => {
       job: applications.filter((item) => item.program?.code === 'JOB').length,
       spes: applications.filter((item) => item.program?.code === 'SPES').length,
     },
+    monthlyApplicants: (() => { const y = new Date().getFullYear(); const c = Array(12).fill(0); applications.forEach((item) => { if (!item.submission_date) return; const d = new Date(item.submission_date); if (!Number.isNaN(d.getTime()) && d.getFullYear() === y) c[d.getMonth()] += 1; }); return c; })(),
     recentApplications: applications.slice(-5).reverse(),
     recentActivity: db.logs.slice(-10).reverse(),
   })
@@ -2378,7 +2402,20 @@ app.get('/api/admin/applicants/:id', (request, response) => {
 app.put('/api/admin/applicants/:id', (request, response) => {
   const applicant = findApplicant(request.params.id)
   if (!applicant) return response.sendStatus(404)
+  const prevStatus = applicant.status || 'Pending'
   Object.assign(applicant, request.body)
+  if (request.body.status && request.body.status !== prevStatus) {
+    createNotificationRecord({
+      recipient: { id: applicant.user_id || applicant.id, role: 'applicant', email: applicant.email || '' },
+      sender: { role: 'admin', name: 'PESO Admin' },
+      type: 'status_update',
+      title: 'Application Status Updated',
+      message: 'Your applicant status has been updated to ' + request.body.status + '.',
+      relatedType: 'applicant',
+      relatedId: applicant.id,
+      actionUrl: '/applicant/dashboard',
+    })
+  }
   if (request.body.first_name || request.body.last_name)
     applicant.full_name = `${applicant.first_name || ''} ${applicant.last_name || ''}`.trim()
   saveDb()

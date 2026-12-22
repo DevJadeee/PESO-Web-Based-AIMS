@@ -14,6 +14,7 @@ import QRPosterPage from './pages/admin/QRPoster'
 import ProgramApplicationsPage from './pages/admin/ProgramApplications'
 import ApplicantProfilePage from './pages/admin/ApplicantProfile'
 import ApplicationProfilePage from './pages/admin/ApplicationProfile'
+import ApplicantAssessmentPage from './pages/admin/ApplicantAssessment'
 import EmployerLayout from './layouts/EmployerLayout'
 import EmployerDashboardPage from './pages/employer/EmployerDashboard'
 import EmployerJobsPage from './pages/employer/EmployerJobs'
@@ -21,6 +22,7 @@ import EmployerCandidatesPage from './pages/employer/EmployerCandidates'
 import EmployerVerificationPage from './pages/employer/EmployerVerification'
 import EmployerAccountDetailsPage from './pages/employer/EmployerAccountDetails'
 import ApplicantDashboardPage from './pages/applicant/ApplicantDashboard'
+import ApplicantFaqChatbot from './components/ApplicantFaqChatbot'
 import { api } from './services/api'
 
 function App() {
@@ -116,19 +118,19 @@ function App() {
   const applicantPage = page === 'applicant-dashboard' || page === 'applicant-applications' || page === 'applicant-profile' || page === 'applicant-messages' || page === 'applicant-settings' || page.startsWith('applicant-job-') || page.startsWith('applicant-apply-')
   if (applicantPage && sessionStorage.getItem('peso-applicant') !== 'true') return <LoginPage onLogin={handleLogin} />
   if (page === 'applicant-dashboard')
-    return <ApplicantDashboardPage onNavigate={navigate} onLogout={handleApplicantLogout} />
+    return [<ApplicantDashboardPage onNavigate={navigate} onLogout={handleApplicantLogout} />, <ApplicantFaqChatbot key="faq-bot" />]
   if (page === 'applicant-applications')
-    return <ApplicantDashboardPage mode="applications" onNavigate={navigate} onLogout={handleApplicantLogout} />
+    return [<ApplicantDashboardPage mode="applications" onNavigate={navigate} onLogout={handleApplicantLogout} />, <ApplicantFaqChatbot key="faq-bot" />]
   if (page === 'applicant-profile')
-    return <ApplicantDashboardPage mode="profile" onNavigate={navigate} onLogout={handleApplicantLogout} />
-  if (page === 'applicant-messages') return <ApplicantDashboardPage mode="messages" onNavigate={navigate} onLogout={handleApplicantLogout} />
-  if (page === 'applicant-settings') return <ApplicantDashboardPage mode="settings" onNavigate={navigate} onLogout={handleApplicantLogout} />
+    return [<ApplicantDashboardPage mode="profile" onNavigate={navigate} onLogout={handleApplicantLogout} />, <ApplicantFaqChatbot key="faq-bot" />]
+  if (page === 'applicant-messages') return [<ApplicantDashboardPage mode="messages" onNavigate={navigate} onLogout={handleApplicantLogout} />, <ApplicantFaqChatbot key="faq-bot" />]
+  if (page === 'applicant-settings') return [<ApplicantDashboardPage mode="settings" onNavigate={navigate} onLogout={handleApplicantLogout} />, <ApplicantFaqChatbot key="faq-bot" />]
   const applicantJob = page.match(/^applicant-job-(\d+)$/)
   if (applicantJob)
-    return <ApplicantDashboardPage mode="job" jobId={applicantJob[1]} onNavigate={navigate} onLogout={handleApplicantLogout} />
+    return [<ApplicantDashboardPage mode="job" jobId={applicantJob[1]} onNavigate={navigate} onLogout={handleApplicantLogout} />, <ApplicantFaqChatbot key="faq-bot" />]
   const applicantApply = page.match(/^applicant-apply-(\d+)$/)
   if (applicantApply)
-    return <ApplicantDashboardPage mode="apply" jobId={applicantApply[1]} onNavigate={navigate} onLogout={handleApplicantLogout} />
+    return [<ApplicantDashboardPage mode="apply" jobId={applicantApply[1]} onNavigate={navigate} onLogout={handleApplicantLogout} />, <ApplicantFaqChatbot key="faq-bot" />]
   if (!authenticated)
     return <LoginPage onLogin={handleLogin} />
   const applicantRoute = page.match(/^applicant-(\d+)(-edit)?$/)
@@ -149,6 +151,8 @@ function App() {
     <SettingsPage />
   ) : page === 'qr' ? (
     <QRPosterPage />
+  ) : page === 'assessment' ? (
+    <ApplicantAssessmentPage />
   ) : page === 'helpdesk' ? (
     <AdminHelpDesk />
   ) : ['gip', 'job', 'spes'].includes(page) ? (

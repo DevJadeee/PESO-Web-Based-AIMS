@@ -1,3 +1,4 @@
+import ApplicantActions from './ApplicantActions';
 import { useEffect, useState } from 'react'
 import { api } from '../../services/api'
 
@@ -78,69 +79,21 @@ export default function Applicants() {
             <tr>
               <th>Applicant Code</th>
               <th>Full Name</th>
-              <th>Contact & Email</th>
-              <th>Barangay</th>
-              <th>Educational Attainment</th>
-              <th>Registered Programs</th>
+              <th>Contact & Email</th> <th>Complete Address</th>
               <th>Actions</th>
             </tr>
           </thead>
           <tbody>
             {data.data.map((applicant) => (
               <tr key={applicant.id}>
+                <td><strong>{applicant.applicant_code || '-'}</strong></td>
+                <td><strong>{applicant.full_name}</strong></td>
                 <td>
-                  <strong>{applicant.applicant_code}</strong>
+                  <div>{applicant.contact_number || '-'}</div>
+                  <div style={{fontSize:'0.8rem',color:'#64748b'}}>{applicant.email || '-'}</div>
                 </td>
-                <td>
-                  <strong>{applicant.full_name}</strong>
-                  <small>
-                    {applicant.gender || 'N/A'} • {applicant.civil_status || 'N/A'}
-                  </small>
-                </td>
-                <td>
-                  {applicant.contact_number}
-                  <small>{applicant.email || 'No email provided'}</small>
-                </td>
-                <td>{applicant.present_barangay_name || applicant.barangay || 'Agoo'}</td>
-                <td>
-                  <span className="badge completed">
-                    {applicant.educational_attainment || 'Unspecified'}
-                  </span>
-                  <small>{applicant.course_or_major}</small>
-                </td>
-                <td>
-                  {(applicant.applications || []).map((application) => (
-                    <span
-                      className={`program-pill ${application.program?.code?.toLowerCase()}`}
-                      key={application.id}
-                    >
-                      {application.program?.code}
-                    </span>
-                  ))}
-                </td>
-                <td>
-                  <button
-                    className="table-action"
-                    onClick={() => window.open(`/admin/applicants/${applicant.id}`, '_self')}
-                  >
-                    View
-                  </button>
-                  <button
-                    className="table-action"
-                    onClick={() => window.open(`/admin/applicants/${applicant.id}/edit`, '_self')}
-                  >
-                    Edit
-                  </button>
-                  <button
-                    className="table-action"
-                    onClick={() => window.open(`/admin/applicants/${applicant.id}/print`, '_blank')}
-                  >
-                    Print
-                  </button>
-                  <button className="table-action" onClick={() => remove(applicant.id)}>
-                    Delete
-                  </button>
-                </td>
+                <td>{[applicant.address, applicant.present_barangay_name || applicant.barangay].filter(Boolean).join(', ') || '-'}</td>
+                <td><ApplicantActions applicant={applicant} onRemove={remove} /></td>
               </tr>
             ))}
           </tbody>
@@ -150,7 +103,6 @@ export default function Applicants() {
         <span>
           Showing {data.data.length} of {data.total} records
         </span>
-        <span>Pagination is available through the API response.</span>
         <span>Pagination is available through the API response.</span>
       </div>
     </section>

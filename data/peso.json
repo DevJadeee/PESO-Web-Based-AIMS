@@ -24,50 +24,6 @@
     },
     {
       "status": "active",
-      "id": 3,
-      "name": "Maria Santos",
-      "username": "maria-santos",
-      "email": "maria@example.com",
-      "password": "scrypt$a1554fef8c2a6da9241a59bbd5e228bd$9f437e827e53ec3964aefd98d3aa0f4ff8d6fe17df563f7172b6aeeddef22b097aed5e2a07640603aacb2af17354c7525eca9e85caf2836170f630e47a39a0ac",
-      "role": "applicant",
-      "contact_number": "",
-      "created_at": "2026-11-30T09:29:12.099+00:00"
-    },
-    {
-      "status": "active",
-      "id": 4,
-      "name": "John Michael Dela Cruz",
-      "username": "john",
-      "email": "john@example.com",
-      "password": "scrypt$274e5bcd06817e5ce9539485d431e912$67b6423eb7de20a7ceaf95f7cde83568734d3aa68738a7688ca207d1aa0dc11276da2dc297c081250ea0446a2b67117e61077089a84d390b0cfc602ec534aa96",
-      "role": "applicant",
-      "contact_number": "09181234567",
-      "created_at": "2026-11-30T09:29:12.099+00:00"
-    },
-    {
-      "status": "active",
-      "id": 5,
-      "name": "Angela Mae Flores",
-      "username": "angela",
-      "email": "angela@example.com",
-      "password": "scrypt$b73ebb8be995262b04135de4d74f64c8$ae1ae7225c81b0e8ac510a73a5508f65564acfe341e50304ed3861326736a83cdb80e90dc9259b5d8146c36ca2b9cb8a3e120d5388ffe6c126b0118c96bdf9c6",
-      "role": "applicant",
-      "contact_number": "09191234567",
-      "created_at": "2026-11-30T09:29:12.1+00:00"
-    },
-    {
-      "status": "active",
-      "id": 6,
-      "name": "Ronaldo Garcia",
-      "username": "ronaldo",
-      "email": "ronaldo@example.com",
-      "password": "scrypt$34ef0c4f9c4e920fa208a99b16079f46$46bc5e022feb91efe28d96bfa453734e4a1182aa8c2dc3a9df17f65cce6239d1e05773da2e84f071d8e34477be72b5881711f7903f0ef065f5871f607472e1db",
-      "role": "applicant",
-      "contact_number": "09201234567",
-      "created_at": "2026-11-30T09:29:12.1+00:00"
-    },
-    {
-      "status": "active",
       "id": 7,
       "name": "Test Applicant",
       "username": "test",
@@ -75,39 +31,6 @@
       "password": "scrypt$27dcf1967233a7a6b252694a37ffc194$a4344646a36c4f2136c8abced0bc961a596da04fa5391b8cddcbb94fcacf8d5e84e70924c91609a3b6d9fb785ab686f90f0e195997d5196a7593a4aa57ce8e73",
       "role": "applicant",
       "contact_number": "09171234567",
-      "created_at": "2026-11-30T09:29:12.1+00:00"
-    },
-    {
-      "status": "active",
-      "id": 8,
-      "name": "Applicant Sample",
-      "username": "sample",
-      "email": "sample@example.com",
-      "password": "scrypt$91ee0c961c7be12a0261a0b6a38f5cdd$86dd84313e83d21bc6f00610489351ded8aaed79ed20faa0c303b97cdc4532cbf545c7c9b7205dbd274effe69751175bd677bdd2de9290c09c829d1782738b85",
-      "role": "applicant",
-      "contact_number": "09171234567",
-      "created_at": "2026-11-30T09:29:12.1+00:00"
-    },
-    {
-      "status": "active",
-      "id": 9,
-      "name": "Hermogenez Terminez",
-      "username": "esabelme01",
-      "email": "esabelme01@gmail.com",
-      "password": "scrypt$8f9bc7190fd1f6ca8635275b3e2ce0f7$34e4acc1c723d829b7e1f826ef5bba38a10e8f28b993a115471d796fb94584fd58e2475cf065fcd7b3a570885030728c395b08a319b4182a7d63f74100ddfcc3",
-      "role": "applicant",
-      "contact_number": "09917651147",
-      "created_at": "2026-11-30T09:29:12.1+00:00"
-    },
-    {
-      "status": "active",
-      "id": 10,
-      "name": "Juan Dela Cruz (Test)",
-      "username": "juantest",
-      "email": "juantest@example.com",
-      "password": "scrypt$38bb3ef804ad55a5bf36578902a87618$dbf4e6b977ce9efe6c609533753fb0af61ec90bcc9cd2d095ae38f8b50ca0bddc5a5ba070424728ced29c33120d03451934a76eaeb019a5a76c8b9670a0ffd61",
-      "role": "applicant",
-      "contact_number": "09991234567",
       "created_at": "2026-11-30T09:29:12.1+00:00"
     },
     {
@@ -156,31 +79,6 @@
     },
     {
       "status": "active",
-      "id": 15,
-      "name": "Samboy Ramos Terminez",
-      "first_name": "Samboy",
-      "middle_name": "Ramos",
-      "last_name": "Terminez",
-      "suffix": "",
-      "username": "Samboy",
-      "email": "Samboy@gmail.com",
-      "password": "scrypt$49317bd8c1211bbe0e32ddc4f0638bc6$2a121e9d720b68b2926c7e658c6cc4d5cfc8a07c13866e0759431f316bfba0d0f35d57a1d75c9a40139f61b51d99cd3ce16b685e84e41d0a4e96e939f9bfb057",
-      "role": "applicant",
-      "contact_number": ""
-    },
-    {
-      "status": "active",
-      "id": 16,
-      "name": "Samboy Ramos Terminez",
-      "username": "samboy",
-      "email": "samboy@gmail.com",
-      "password": "scrypt$f4e5455ae12788409e4afb8b814dd485$754e5c3d55c7ab05f31f4d854950fd1480316c43cb3863de144d1f3fea44f1314bdcba255b909d7496688e5de75eb9bc8ca95630e1888b0fcdf069c182be0ead",
-      "role": "applicant",
-      "contact_number": "09917651147",
-      "created_at": "2026-11-30T09:29:12.1+00:00"
-    },
-    {
-      "status": "active",
       "id": 17,
       "name": "Jade Sample",
       "first_name": "Jade",
@@ -220,10 +118,20 @@
       "suffix": "",
       "username": "pesoagoosystem",
       "email": "pesoagoosystem@gmail.com",
-      "password": "PESOSystem@26",
+      "password": "scrypt$fec34a1f61db046689441575780fa768$98ed670700966bf9e1e69e6b04649ff52fd259b0056be771de6e23167bb602dda2ea37a5638f3fe36a2c938035b3cb78c349b600c25b38ac4121d42b904e4306",
       "role": "applicant",
       "contact_number": "",
       "created_at": "2026-11-30T09:29:12.1+00:00"
+    },
+    {
+      "status": "active",
+      "id": 20,
+      "name": "Maria Santos",
+      "username": "maria-santos",
+      "email": "maria@example.com",
+      "password": "applicant123",
+      "role": "applicant",
+      "contact_number": ""
     }
   ],
   "programs": [
@@ -254,766 +162,225 @@
   ],
   "applicants": [
     {
-      "id": 2,
-      "applicant_code": "AG-2026-0002",
-      "full_name": "John Michae Dela Cruz",
-      "first_name": "John Michae",
-      "last_name": "Dela Cruz",
+      "id": 12,
+      "applicant_code": "AG-2026-0012",
+      "full_name": "Jade Patrick Ramos",
+      "email": "pesoagoosystem@gmail.com",
+      "raw_data": {
+        "program_type": "Job Seeker",
+        "position_title": "HR ASSISTANT",
+        "program_id": "2",
+        "surname": "Ramos",
+        "first_name": "Jade Patrick",
+        "middle_name": "",
+        "suffix": "",
+        "date_of_birth": "2026-12-10",
+        "sex": "Male",
+        "religion": "",
+        "civil_status": "Single",
+        "present_house_street": "Purok 6, Francia West, Tubao, La Union",
+        "present_barangay": "dwdwwd",
+        "present_city": "dwdw",
+        "present_province": "dw",
+        "tin": "",
+        "disability_other": "",
+        "height": "",
+        "contact_number": "dwd",
+        "email": "pesoagoosystem@gmail.com",
+        "employment_status": "Unemployed",
+        "unemployed_months": "",
+        "employment_termination_reason": "",
+        "employment_type_other": "",
+        "ofw_country": "",
+        "former_ofw_country": "",
+        "ofw_return_date": "",
+        "household_id": "",
+        "language_other_name": "",
+        "currently_in_school": "0",
+        "skills_other": "",
+        "consent_certified": "1",
+        "data_privacy_consent": "1",
+        "applicant_signature": "JADE PATRICK A. RAMOS",
+        "date_accomplished": "2026-12-05",
+        "e_signature_data_url": "data:image/png;base64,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",
+        "education_level": [],
+        "education_school": [],
+        "education_course": [],
+        "education_year": [],
+        "education_level_reached": [],
+        "education_from": [],
+        "education_to": [],
+        "education_degree": [],
+        "education_attendance": [],
+        "education_year_last_attended": [],
+        "training_course": [
+          "",
+          "",
+          ""
+        ],
+        "training_hours": [
+          "",
+          "",
+          ""
+        ],
+        "training_institution": [
+          "",
+          "",
+          ""
+        ],
+        "training_skills_acquired": [
+          "",
+          "",
+          ""
+        ],
+        "training_certificate": [
+          "",
+          "",
+          ""
+        ],
+        "company_name": [
+          "",
+          "",
+          ""
+        ],
+        "company_address": [
+          "",
+          "",
+          ""
+        ],
+        "position": [
+          "",
+          "",
+          ""
+        ],
+        "months": [
+          "",
+          "",
+          ""
+        ],
+        "work_status": [
+          "",
+          "",
+          ""
+        ],
+        "skills_list": [],
+        "language_english": [],
+        "language_filipino": [],
+        "language_mandarin": [],
+        "language_others": [],
+        "preferred_occupation": [
+          "",
+          "",
+          ""
+        ],
+        "preferred_work_location": [
+          "Agoo, La Union",
+          "",
+          ""
+        ],
+        "preferred_work_location_type": [
+          "Local",
+          "",
+          ""
+        ],
+        "preferred_work_location_local": [
+          "Agoo, La Union",
+          "",
+          ""
+        ],
+        "preferred_work_location_overseas": [
+          "",
+          "",
+          ""
+        ],
+        "employment_type": [],
+        "employment_preference": [],
+        "employment_subtype": [
+          ""
+        ],
+        "disability_types": [],
+        "eligibility_name": [
+          "",
+          ""
+        ],
+        "eligibility_date": [
+          "",
+          ""
+        ],
+        "professional_license": [
+          "",
+          ""
+        ],
+        "license_valid_until": [
+          "",
+          ""
+        ],
+        "spes_availment_establishment": [],
+        "spes_availment_year": [],
+        "spes_availment_id": [],
+        "spes_document_requirements": [],
+        "same_as_present_address": "0"
+      },
+      "first_name": "Jade Patrick",
+      "middle_name": "Albotra",
+      "last_name": "Ramos",
+      "suffix": "N/A",
+      "birth_date": "2000-04-01",
       "gender": "Male",
       "civil_status": "Single",
-      "contact_number": "09181234567",
-      "email": "john@example.com",
-      "present_barangay_name": "Poblacion",
-      "address": "Poblacion, Agoo, La Union",
-      "education": "College Level",
-      "applications": [
-        {
-          "id": 2,
-          "applicant_id": 2,
-          "program_id": 2,
-          "application_number": "APP-2026-0002",
-          "purpose_or_position": "Warehouse Staff",
-          "place_or_agency": "Agoo Distribution Center",
-          "status": "Completed",
-          "submission_date": "2026-08-17",
-          "time_in": "09:00 AM",
-          "remarks": "",
-          "applicant": {
-            "id": 2,
-            "applicant_code": "AG-2026-0002",
-            "full_name": "John Michael Dela Cruz",
-            "first_name": "John Michael",
-            "last_name": "Dela Cruz",
-            "gender": "Male",
-            "civil_status": "Single",
-            "contact_number": "09181234567",
-            "email": "john@example.com",
-            "present_barangay_name": "Poblacion",
-            "address": "Poblacion, Agoo, La Union",
-            "education": "College Level"
-          },
-          "program": {
-            "id": 2,
-            "code": "JOB",
-            "name": "Job Referral and Placement",
-            "description": "Employment matching and referral services.",
-            "badge_color": "job",
-            "is_active": 1
-          }
-        }
-      ]
-    },
-    {
-      "id": 3,
-      "applicant_code": "AG-2026-0003",
-      "full_name": "Angela Mae Flores",
-      "first_name": "Angela Mae",
-      "last_name": "Flores",
-      "gender": "Female",
-      "civil_status": "Single",
-      "contact_number": "",
-      "email": "angela@example.com",
-      "present_barangay_name": "Sta. Rita",
-      "address": "Sta. Rita, Agoo, La Union",
-      "education": "",
+      "contact_number": "0912345678",
+      "present_barangay_name": "Consolacion",
+      "address": "Purok 6, Francia West, Tubao, La Union",
+      "education": "College",
+      "educational_attainment": "College",
       "skills": [],
-      "educational_attainment": "",
-      "course_or_major": "",
-      "experience": "",
+      "course_or_major": "BSCS",
+      "headline": "",
+      "career_summary": "",
+      "availability": "Immediately available",
+      "work_setup": "Flexible",
+      "preferred_role": "",
+      "expected_salary": "",
+      "languages": "English, Filipino",
+      "portfolio_url": "",
+      "linkedin_url": "",
+      "present_address": "Purok 6, Francia West, Tubao, La Union",
+      "school_name": "",
+      "graduation_year": "",
+      "honors": "",
+      "skillsText": "",
+      "work_experience": [],
       "certifications": [],
+      "photo_url": "/uploads/applicant-photos/8767c3da036cafa78775d8e213e3d1f1",
+      "photo": {
+        "original_name": "b031be4b-e901-47f0-a611-289c7d054d69.jpg",
+        "mime_type": "image/jpeg",
+        "size": 193797,
+        "path": "/uploads/applicant-photos/8767c3da036cafa78775d8e213e3d1f1"
+      },
+      "experience": "",
       "projects": [],
       "qualifications": "",
       "description": "",
-      "resume_profile": null
-    },
-    {
-      "id": 4,
-      "applicant_code": "AG-2026-0004",
-      "full_name": "Ronaldo Garcia",
-      "first_name": "Ronaldo",
-      "last_name": "Garcia",
-      "gender": "Male",
-      "civil_status": "Married",
-      "contact_number": "09201234567",
-      "email": "ronaldo@example.com",
-      "present_barangay_name": "Nazarenas",
-      "address": "Nazarenas, Agoo, La Union",
-      "education": "College Graduate"
-    },
-    {
-      "id": 6,
-      "applicant_code": "AG-2026-0006",
-      "first_name": "Applicant",
-      "last_name": "Sample",
-      "full_name": "Applicant Sample",
-      "gender": "Male",
-      "civil_status": "Single",
-      "contact_number": "09171234567",
-      "email": "sample@example.com",
-      "present_barangay_name": "San Agustin Sur",
-      "address": "123 Test Street",
-      "education": "",
-      "resume": null,
-      "raw_data": {
-        "last_name": "Sample",
-        "first_name": "Applicant",
-        "middle_name": "",
-        "suffix": "",
-        "birth_date": "1998-01-15",
-        "place_of_birth": "",
-        "gender": "Male",
-        "civil_status": "Single",
-        "citizenship": "",
-        "religion": "",
-        "tin": "",
-        "contact_number": "09171234567",
-        "email": "sample@example.com",
-        "social_media_account": "",
-        "present_country": "Philippines",
-        "present_region": "3",
-        "present_province": "10",
-        "present_city_municipality": "152",
-        "present_barangay": "San Agustin Sur",
-        "present_street": "123 Test Street",
-        "permanent_country": "Philippines",
-        "permanent_region": "",
-        "permanent_province": "",
-        "permanent_city_municipality": "",
-        "permanent_street": "",
-        "father_name": "",
-        "father_contact_number": "",
-        "father_occupation": "",
-        "mother_maiden_name": "",
-        "mother_contact_number": "",
-        "mother_occupation": "",
-        "gsis_beneficiary": "",
-        "relationship_to_beneficiary": "",
-        "applicant_status": "Select",
-        "employment_status": "Select",
-        "disability_type": "",
-        "household_id": "",
-        "education_level": [
-          "Select"
-        ],
-        "education_school": [
-          ""
-        ],
-        "education_course": [
-          ""
-        ],
-        "education_year": [
-          ""
-        ],
-        "education_level_reached": [
-          ""
-        ],
-        "training_course": [
-          ""
-        ],
-        "training_hours": [
-          ""
-        ],
-        "training_institution": [
-          ""
-        ],
-        "training_certificate": [
-          ""
-        ],
-        "company_name": [
-          ""
-        ],
-        "company_address": [
-          ""
-        ],
-        "position": [
-          ""
-        ],
-        "months": [
-          ""
-        ],
-        "work_status": [
-          "Select"
-        ],
-        "purpose_or_position": "Administrative Support",
-        "place_or_agency": "Agoo PESO",
-        "consent_certified": "1",
-        "data_privacy_consent": "1",
-        "program_id": "1",
-        "same_as_present_address": "0",
-        "_token": "832bd241f08922ba836d1142368b6b2fcaaccf812e2888a5"
-      }
-    },
-    {
-      "id": 7,
-      "applicant_code": "AG-2026-0007",
-      "first_name": "Applicant",
-      "last_name": "Sample",
-      "full_name": "Applicant Sample",
-      "gender": "Male",
-      "civil_status": "Single",
-      "contact_number": "09171234567",
-      "email": "sample@example.com",
-      "present_barangay_name": "San Agustin Sur",
-      "address": "123 Test Street",
-      "education": "",
-      "resume": null,
-      "raw_data": {
-        "last_name": "Sample",
-        "first_name": "Applicant",
-        "middle_name": "",
-        "suffix": "",
-        "birth_date": "1998-01-15",
-        "place_of_birth": "",
-        "gender": "Male",
-        "civil_status": "Single",
-        "citizenship": "",
-        "religion": "",
-        "tin": "",
-        "contact_number": "09171234567",
-        "email": "sample@example.com",
-        "social_media_account": "",
-        "present_country": "Philippines",
-        "present_region": "3",
-        "present_province": "10",
-        "present_city_municipality": "152",
-        "present_barangay": "San Agustin Sur",
-        "present_street": "123 Test Street",
-        "permanent_country": "Philippines",
-        "permanent_region": "",
-        "permanent_province": "",
-        "permanent_city_municipality": "",
-        "permanent_street": "",
-        "father_name": "",
-        "father_contact_number": "",
-        "father_occupation": "",
-        "mother_maiden_name": "",
-        "mother_contact_number": "",
-        "mother_occupation": "",
-        "gsis_beneficiary": "",
-        "relationship_to_beneficiary": "",
-        "applicant_status": "Select",
-        "employment_status": "Select",
-        "disability_type": "",
-        "household_id": "",
-        "education_level": [
-          "Select"
-        ],
-        "education_school": [
-          ""
-        ],
-        "education_course": [
-          ""
-        ],
-        "education_year": [
-          ""
-        ],
-        "education_level_reached": [
-          ""
-        ],
-        "training_course": [
-          ""
-        ],
-        "training_hours": [
-          ""
-        ],
-        "training_institution": [
-          ""
-        ],
-        "training_certificate": [
-          ""
-        ],
-        "company_name": [
-          ""
-        ],
-        "company_address": [
-          ""
-        ],
-        "position": [
-          ""
-        ],
-        "months": [
-          ""
-        ],
-        "work_status": [
-          "Select"
-        ],
-        "purpose_or_position": "Administrative Support",
-        "place_or_agency": "Agoo PESO",
-        "consent_certified": "1",
-        "data_privacy_consent": "1",
-        "program_id": "1",
-        "same_as_present_address": "0",
-        "_token": "a14ac0ff6fb49444a045a6027276d26cb1ca2d9c83d7ba81"
-      }
-    },
-    {
-      "id": 8,
-      "applicant_code": "AG-2026-0008",
-      "first_name": "Hermogenez",
-      "last_name": "Terminez",
-      "full_name": "Hermogenez Terminez",
-      "gender": "Male",
-      "civil_status": "Married",
-      "contact_number": "09917651147",
-      "email": "esabelme01@gmail.com",
-      "present_barangay_name": "Atok",
-      "address": "Buatan",
-      "education": "",
-      "resume": null,
-      "raw_data": {
-        "last_name": "Terminez",
-        "first_name": "Hermogenez",
-        "middle_name": "Ramos",
-        "suffix": "Jr.",
-        "birth_date": "2010-02-10",
-        "place_of_birth": "Agoo",
-        "gender": "Male",
-        "civil_status": "Married",
-        "citizenship": "Filipino",
-        "religion": "Christian ",
-        "tin": "",
-        "contact_number": "09917651147",
-        "email": "esabelme01@gmail.com",
-        "social_media_account": "Hermogenez Terminez",
-        "present_country": "Philippines",
-        "present_region": "2",
-        "present_province": "3",
-        "present_city_municipality": "47",
-        "present_barangay": "Atok",
-        "present_street": "Buatan",
-        "father_name": "Hermogenes N. Terminez",
-        "father_contact_number": "09917651147",
-        "father_occupation": "Driver",
-        "mother_maiden_name": "Remedios Terminez",
-        "mother_contact_number": "09451474125",
-        "mother_occupation": "Conductor",
-        "gsis_beneficiary": "",
-        "relationship_to_beneficiary": "",
-        "applicant_status": "Student",
-        "employment_status": "Permanent",
-        "disability_type": "",
-        "senior_citizen": "1",
-        "indigenous_people": "1",
-        "four_ps_beneficiary": "1",
-        "household_id": "",
-        "education_level": [
-          "Senior High / K-12"
-        ],
-        "education_school": [
-          "Dmmmsu"
-        ],
-        "education_course": [
-          "Computer Science"
-        ],
-        "education_year": [
-          "2026"
-        ],
-        "education_level_reached": [
-          "4th"
-        ],
-        "training_course": [
-          ""
-        ],
-        "training_hours": [
-          ""
-        ],
-        "training_institution": [
-          ""
-        ],
-        "training_certificate": [
-          ""
-        ],
-        "company_name": [
-          ""
-        ],
-        "company_address": [
-          ""
-        ],
-        "position": [
-          ""
-        ],
-        "months": [
-          ""
-        ],
-        "work_status": [
-          "Select"
-        ],
-        "skills_list": [
-          "Auto Mechanic"
-        ],
-        "language_english": [
-          "Read",
-          "Write"
-        ],
-        "language_filipino": [
-          "Read",
-          "Write"
-        ],
-        "purpose_or_position": "dfas",
-        "place_or_agency": "dsfasd",
-        "preferred_occupation": "Electrician",
-        "preferred_work_location": "Overseas",
-        "consent_certified": "1",
-        "data_privacy_consent": "1",
-        "program_id": "2",
-        "same_as_present_address": "1",
-        "permanent_region": "2",
-        "permanent_province": "3",
-        "permanent_city_municipality": "47",
-        "permanent_barangay": "Atok",
-        "permanent_street": "Buatan",
-        "_token": "3029e9085b4cbc62b6e608d67d62e25f34bd86c793570b86"
-      }
-    },
-    {
-      "id": 9,
-      "applicant_code": "AG-2026-0009",
-      "first_name": "Juan",
-      "last_name": "Dela Cruz",
-      "full_name": "Juan Dela Cruz (Test)",
-      "gender": "Male",
-      "civil_status": "Single",
-      "contact_number": "09991234567",
-      "email": "juantest@example.com",
-      "present_barangay_name": "San Agustin",
-      "address": "Zone 4, San Agustin",
-      "education": "College Graduate",
-      "educational_attainment": "College Graduate",
-      "course_or_major": "BS Information Technology",
-      "skills": "Computer Literacy, Troubleshooting",
-      "resume": null,
-      "raw_data": {}
-    },
-    {
-      "id": 10,
-      "applicant_code": "AG-2026-0010",
-      "first_name": "Maria",
-      "last_name": "Santos",
-      "full_name": "Maria Santos",
-      "email": "maria@example.com",
-      "education": "College Graduate",
-      "skills": [
-        "wordpress",
-        "leadership"
-      ],
-      "raw_data": {}
-    },
-    {
-      "id": 11,
-      "applicant_code": "AG-2026-0011",
-      "full_name": "Samboy Ramos Terminez",
-      "email": "samboy@gmail.com",
-      "raw_data": {
-        "program_id": "3",
-        "purpose_or_position": "Special Program for Employment of Students",
-        "place_or_agency": "PESO Agoo",
-        "last_name": "Terminez",
-        "first_name": "Samboy",
-        "middle_name": "Ramos",
-        "present_country": "Philippines",
-        "present_region": "3",
-        "present_province": "11",
-        "present_city_municipality": "205",
-        "present_barangay": "Nibaliw Narvarte (Nibaliw West Compound)",
-        "present_street": "Buatan",
-        "telephone_number": "",
-        "contact_number": "09917651147",
-        "email": "Samboy@gmail.com",
-        "place_of_birth": "San Fabian Pangasinan",
-        "birth_date": "2006-06-11",
-        "gender": "Male",
-        "civil_status": "Single",
-        "disadvantage_other": "",
-        "consent_certified": "1",
-        "data_privacy_consent": "1",
-        "emergency_contact_name": "Remedios Terminez",
-        "emergency_contact_number": "09165145477",
-        "emergency_contact_address": "Buatan",
-        "applicant_signature": "Samboy Ramos Terminez",
-        "date_accomplished": "2026-10-05",
-        "education_school": [
-          "Tocok elementary School",
-          "San Fabian national Highschool",
-          "Dmmmsu",
-          ""
-        ],
-        "education_from": [
-          "2010",
-          "2017",
-          "2023"
-        ],
-        "education_to": [
-          "2016",
-          "2022",
-          "2026"
-        ],
-        "education_degree": [
-          "",
-          "",
-          "Computer Science"
-        ],
-        "same_as_present_address": "0",
-        "gsis_beneficiary": "N/A",
-        "citizenship": "Filipino",
-        "social_media_account": "Samboy Terminez",
-        "spes_applicant_type": "Student",
-        "spes_parent_status": "Solo parent",
-        "spes_parent_local": "1",
-        "permanent_country": "Philippines",
-        "permanent_region": "3",
-        "permanent_province": "11",
-        "permanent_city_municipality": "205",
-        "permanent_barangay": "Nibaliw Narvarte (Nibaliw West Compound)",
-        "permanent_street": "Buatan",
-        "father_name": "Hermogenes N. Terminez",
-        "father_contact_number": "09917651147",
-        "mother_maiden_name": "Remedios Terminez",
-        "mother_contact_number": "09451474125",
-        "father_occupation": "Driver",
-        "mother_occupation": "Conductor",
-        "spes_other_information": "jhdkfhaksdfladfjh",
-        "education_level": [
-          "",
-          "",
-          "",
-          ""
-        ],
-        "education_course": [
-          "",
-          "",
-          "",
-          ""
-        ],
-        "education_level_reached": [
-          "",
-          "",
-          "",
-          ""
-        ],
-        "education_attendance": [
-          "2006",
-          "2010",
-          "2015",
-          ""
-        ],
-        "skills_list": [
-          "Flying"
-        ],
-        "spes_availment_establishment": [
-          "N/A",
-          "",
-          "",
-          ""
-        ],
-        "spes_availment_year": [
-          "",
-          "",
-          "",
-          ""
-        ],
-        "spes_availment_id": [
-          "",
-          "",
-          "",
-          ""
-        ],
-        "spes_document_requirements": [
-          "Birth certificate or document indicating date of birth",
-          "Parents’/guardian’s latest Income Tax Return or applicable BIR certification",
-          "Proof of average passing grade / class card / Form 138",
-          "School Registrar certification of passing grade",
-          "Out-of-School Youth certification"
-        ]
+      "resume_profile": null,
+      "settings": {
+        "emailApplicationUpdates": true,
+        "emailJobMatches": true,
+        "inAppInterviewReminders": true,
+        "profileDiscoverable": true,
+        "showContactBeforeShortlist": false,
+        "activelyLooking": true,
+        "defaultEmploymentType": "all",
+        "preferredLocation": "all"
       },
-      "first_name": "Samboy",
-      "middle_name": "Ramos",
-      "last_name": "Terminez",
-      "suffix": "",
-      "birth_date": "2006-06-11",
-      "gender": "Male",
-      "civil_status": "Single",
-      "contact_number": "09917651147",
-      "present_barangay_name": "Nibaliw Narvarte (Nibaliw West Compound)",
-      "address": "Buatan",
-      "education": "",
-      "educational_attainment": "",
-      "skills": [
-        "Flying"
-      ],
-      "course_or_major": ""
+      "applications": [],
+      "barangay": "Francia West",
+      "emergency_contact_name": "N/A",
+      "emergency_contact_number": "N/A"
     }
   ],
-  "applications": [
-    {
-      "id": 3,
-      "applicant_id": 3,
-      "program_id": 3,
-      "application_number": "APP-2026-0003",
-      "purpose_or_position": "Student Assistant",
-      "place_or_agency": "Municipal Hall",
-      "status": "Pending",
-      "submission_date": "2026-08-16",
-      "time_in": "10:15 AM",
-      "remarks": ""
-    },
-    {
-      "id": 4,
-      "applicant_id": 4,
-      "program_id": 1,
-      "application_number": "APP-2026-0004",
-      "purpose_or_position": "Records Clerk",
-      "place_or_agency": "PESO Agoo",
-      "status": "Pending",
-      "submission_date": "2026-08-15",
-      "time_in": "08:45 AM",
-      "remarks": ""
-    },
-    {
-      "id": 6,
-      "applicant_id": 6,
-      "program_id": 1,
-      "application_number": "APP-2026-0006",
-      "purpose_or_position": "Administrative Support",
-      "place_or_agency": "Agoo PESO",
-      "status": "Rejected",
-      "submission_date": "2026-09-15",
-      "time_in": "",
-      "remarks": ""
-    },
-    {
-      "id": 7,
-      "applicant_id": 7,
-      "program_id": 1,
-      "application_number": "APP-2026-0007",
-      "purpose_or_position": "Administrative Support",
-      "place_or_agency": "Agoo PESO",
-      "status": "Under Review",
-      "submission_date": "2026-09-15",
-      "time_in": "",
-      "remarks": ""
-    },
-    {
-      "id": 8,
-      "applicant_id": 8,
-      "program_id": 2,
-      "application_number": "APP-2026-0008",
-      "purpose_or_position": "dfas",
-      "place_or_agency": "dsfasd",
-      "status": "Approved",
-      "submission_date": "2026-09-16",
-      "time_in": "",
-      "remarks": ""
-    },
-    {
-      "id": 9,
-      "applicant_id": 9,
-      "program_id": 1,
-      "application_number": "APP-2026-0009",
-      "purpose_or_position": "Administrative Assistant (Test)",
-      "place_or_agency": "PESO Agoo",
-      "status": "Approved",
-      "submission_date": "2026-09-27",
-      "time_in": "02:15 PM",
-      "remarks": "Sample test application for deletion test"
-    },
-    {
-      "id": 10,
-      "applicant_id": 10,
-      "program_id": 2,
-      "application_number": "APP-2026-0010",
-      "job_id": 1,
-      "job_title": "Administrative Assistant",
-      "employer": "Municipality of Agoo",
-      "purpose_or_position": "Administrative Assistant",
-      "place_or_agency": "Municipality of Agoo",
-      "status": "Submitted",
-      "submission_date": "2026-10-03",
-      "time_in": "19:06",
-      "remarks": "",
-      "note": "PESO has received your application.",
-      "submitted_at": "2026-10-03T11:06:35.591Z",
-      "cover_note": ""
-    },
-    {
-      "id": 11,
-      "applicant_id": 11,
-      "program_id": 1,
-      "application_number": "APP-2026-0011",
-      "purpose_or_position": "Government Internship Program",
-      "place_or_agency": "PESO Agoo",
-      "status": "Pending",
-      "submission_date": "2026-10-04",
-      "time_in": "",
-      "remarks": "",
-      "note": "PESO has received your application.",
-      "submitted_at": "2026-10-04T09:52:48.651Z"
-    },
-    {
-      "id": 12,
-      "applicant_id": 11,
-      "program_id": 3,
-      "application_number": "APP-2026-0012",
-      "purpose_or_position": "Special Program for Employment of Students",
-      "place_or_agency": "PESO Agoo",
-      "status": "Pending",
-      "submission_date": "2026-10-05",
-      "time_in": "",
-      "remarks": "",
-      "note": "PESO has received your application.",
-      "submitted_at": "2026-10-05T02:38:29.482Z"
-    }
-  ],
-  "logs": [
-    {
-      "id": 1,
-      "type": "employer_registration",
-      "action": "Employer account submitted for PESO approval",
-      "description": "Agoo Tech Ventures",
-      "created_at": "2026-09-27T11:20:34.777Z"
-    },
-    {
-      "id": 2,
-      "type": "employer_approval",
-      "action": "Employer account approved",
-      "description": "Agoo Tech Ventures",
-      "created_at": "2026-09-27T11:21:47.181Z"
-    },
-    {
-      "id": 3,
-      "type": "employer_registration",
-      "action": "Employer account submitted for PESO approval",
-      "description": "Soapforyou",
-      "created_at": "2026-09-27T11:24:31.472Z"
-    },
-    {
-      "id": 4,
-      "type": "employer_approval",
-      "action": "Employer account approved",
-      "description": "Soapforyou",
-      "created_at": "2026-09-27T11:25:29.165Z"
-    },
-    {
-      "id": 5,
-      "type": "employer_registration",
-      "action": "Employer account submitted for PESO approval",
-      "description": "Jade Sample Company",
-      "created_at": "2026-11-20T09:48:34.107Z"
-    },
-    {
-      "id": 6,
-      "type": "employer_approval",
-      "action": "Employer account approved",
-      "description": "Jade Sample Company",
-      "created_at": "2026-11-20T09:49:25.949Z"
-    },
-    {
-      "id": 7,
-      "type": "job_report",
-      "job_id": 101,
-      "reason": "Applicant flagged this listing for review",
-      "created_at": "2026-11-29T15:05:56.682Z"
-    }
-  ],
+  "applications": [],
+  "logs": [],
   "jobs": [
     {
       "id": 100,
@@ -1343,21 +710,6 @@
   ],
   "jobseekers": [
     {
-      "id": 1,
-      "name": "Maria Santos",
-      "email": "maria@example.com",
-      "skills": [],
-      "education": "",
-      "experience": "",
-      "certifications": [],
-      "projects": [],
-      "description": "",
-      "course_or_major": "",
-      "qualifications": "",
-      "resume_profile": null,
-      "contact_number": ""
-    },
-    {
       "id": 2,
       "name": "Test User",
       "email": "testuser_verify@example.com",
@@ -1370,19 +722,6 @@
       "email": "terminez@gmail.com",
       "skills": [],
       "education": ""
-    },
-    {
-      "id": 4,
-      "name": "Samboy Ramos Terminez",
-      "first_name": "Samboy",
-      "middle_name": "Ramos",
-      "last_name": "Terminez",
-      "suffix": "",
-      "email": "Samboy@gmail.com",
-      "skills": [
-        "Flying"
-      ],
-      "education": "Computer Science"
     },
     {
       "id": 5,
@@ -1448,16 +787,49 @@
       "suffix": "",
       "email": "pesoagoosystem@gmail.com",
       "skills": [],
-      "education": "",
+      "education": "College",
       "experience": "",
       "certifications": [],
       "projects": [],
       "description": "",
-      "course_or_major": "",
+      "course_or_major": "BSCS",
       "qualifications": "",
       "contact_number": "0912345678",
       "address": "Purok 6, Francia West, Tubao, La Union",
-      "resume_profile": null
+      "resume_profile": null,
+      "headline": "",
+      "career_summary": "",
+      "availability": "Immediately available",
+      "work_setup": "Flexible",
+      "preferred_role": "",
+      "expected_salary": "",
+      "languages": "English, Filipino",
+      "portfolio_url": "",
+      "linkedin_url": "",
+      "present_barangay_name": "Consolacion",
+      "present_address": "Purok 6, Francia West, Tubao, La Union",
+      "school_name": "",
+      "graduation_year": "",
+      "honors": "",
+      "skillsText": "",
+      "work_experience": [],
+      "photo_url": "/uploads/applicant-photos/8767c3da036cafa78775d8e213e3d1f1",
+      "photo": {
+        "original_name": "b031be4b-e901-47f0-a611-289c7d054d69.jpg",
+        "mime_type": "image/jpeg",
+        "size": 193797,
+        "path": "/uploads/applicant-photos/8767c3da036cafa78775d8e213e3d1f1"
+      },
+      "settings": {
+        "emailApplicationUpdates": true,
+        "emailJobMatches": true,
+        "inAppInterviewReminders": true,
+        "profileDiscoverable": true,
+        "showContactBeforeShortlist": false,
+        "activelyLooking": true,
+        "defaultEmploymentType": "all",
+        "preferredLocation": "all"
+      }
     }
   ],
   "resumes": [
@@ -1474,150 +846,5 @@
     }
   ],
   "capstone_profiles": [],
-  "notifications": [
-    {
-      "id": 1,
-      "recipient_id": 1,
-      "recipient_role": "super_admin",
-      "recipient_email": "admin@pesoagoo.gov.ph",
-      "sender_id": 14,
-      "sender_role": "employer",
-      "type": "vacancy_submitted",
-      "title": "New Job Vacancy for Review",
-      "message": "Soapforyou has submitted a new job vacancy that requires PESO approval.",
-      "related_type": "job",
-      "related_id": 100,
-      "action_url": "/admin/vacancies",
-      "read": true,
-      "created_at": "2026-09-30T12:53:01.273Z"
-    },
-    {
-      "id": 2,
-      "recipient_id": 14,
-      "recipient_role": "employer",
-      "recipient_email": "hehehehe@gmail.com",
-      "sender_id": 1,
-      "sender_role": "super_admin",
-      "type": "vacancy_approved",
-      "title": "Job Vacancy Approved",
-      "message": "Your job vacancy, Administrative leader, has been approved and is now visible to applicants.",
-      "related_type": "job",
-      "related_id": 100,
-      "action_url": "/employer/jobs",
-      "read": true,
-      "created_at": "2026-09-30T12:53:22.056Z"
-    },
-    {
-      "id": 3,
-      "recipient_id": 1,
-      "recipient_role": "super_admin",
-      "recipient_email": "admin@pesoagoo.gov.ph",
-      "sender_id": 14,
-      "sender_role": "employer",
-      "type": "vacancy_submitted",
-      "title": "New Job Vacancy for Review",
-      "message": "Soapforyou has submitted a new job vacancy that requires PESO approval.",
-      "related_type": "job",
-      "related_id": 101,
-      "action_url": "/admin/vacancies",
-      "read": true,
-      "created_at": "2026-09-30T13:08:35.518Z"
-    },
-    {
-      "id": 4,
-      "recipient_id": 14,
-      "recipient_role": "employer",
-      "recipient_email": "hehehehe@gmail.com",
-      "sender_id": 1,
-      "sender_role": "super_admin",
-      "type": "vacancy_approved",
-      "title": "Job Vacancy Approved",
-      "message": "Your job vacancy, It support, has been approved and is now visible to applicants.",
-      "related_type": "job",
-      "related_id": 101,
-      "action_url": "/employer/jobs",
-      "read": true,
-      "created_at": "2026-09-30T13:10:27.774Z"
-    },
-    {
-      "id": 7,
-      "recipient_id": 1,
-      "recipient_role": "super_admin",
-      "recipient_email": "admin@pesoagoo.gov.ph",
-      "sender_id": 3,
-      "sender_role": "applicant",
-      "type": "application_submitted",
-      "title": "New Applicant Application",
-      "message": "A new application has been submitted for Administrative Assistant and requires review.",
-      "related_type": "application",
-      "related_id": 10,
-      "action_url": "/admin/applicants",
-      "read": true,
-      "created_at": "2026-10-03T11:06:35.591Z"
-    },
-    {
-      "id": 8,
-      "recipient_id": 1,
-      "recipient_role": "super_admin",
-      "recipient_email": "admin@pesoagoo.gov.ph",
-      "sender_id": 15,
-      "sender_role": "applicant",
-      "type": "program_application_submitted",
-      "title": "New GIP Application",
-      "message": "A new Government Internship Program application has been submitted and requires review.",
-      "related_type": "application",
-      "related_id": 11,
-      "action_url": "/admin/gip",
-      "read": true,
-      "created_at": "2026-10-04T09:52:48.651Z"
-    },
-    {
-      "id": 9,
-      "recipient_id": 1,
-      "recipient_role": "super_admin",
-      "recipient_email": "admin@pesoagoo.gov.ph",
-      "sender_id": 14,
-      "sender_role": "employer",
-      "type": "vacancy_submitted",
-      "title": "New Job Vacancy for Review",
-      "message": "Soapforyou has submitted a new job vacancy that requires PESO approval.",
-      "related_type": "job",
-      "related_id": 102,
-      "action_url": "/admin/vacancies",
-      "read": true,
-      "created_at": "2026-10-05T02:27:48.409Z"
-    },
-    {
-      "id": 11,
-      "recipient_id": 1,
-      "recipient_role": "super_admin",
-      "recipient_email": "admin@pesoagoo.gov.ph",
-      "sender_id": 15,
-      "sender_role": "applicant",
-      "type": "program_application_submitted",
-      "title": "New SPES Application",
-      "message": "A new Special Program for Employment of Students application has been submitted and requires review.",
-      "related_type": "application",
-      "related_id": 12,
-      "action_url": "/admin/spes",
-      "read": true,
-      "created_at": "2026-10-05T02:38:29.482Z"
-    },
-    {
-      "id": 12,
-      "recipient_id": 1,
-      "recipient_role": "super_admin",
-      "recipient_email": "admin@pesoagoo.gov.ph",
-      "sender_id": 18,
-      "sender_role": "employer",
-      "type": "employer_registration",
-      "title": "New Employer for Verification",
-      "message": "Jade Sample Company has submitted an employer account that requires your review.",
-      "related_type": "employer",
-      "related_id": 18,
-      "action_url": "/admin/settings",
-      "read": true,
-      "created_at": "2026-11-20T09:48:34.107Z"
-    }
-  ]
+  "notifications": []
 }

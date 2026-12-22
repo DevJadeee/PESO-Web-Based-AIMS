@@ -13,6 +13,7 @@ const titles = {
   vacancies: ['Job Vacancies', 'Employer vacancy postings and PESO review queue'],
   'pending-jobs': ['Pending Job Posts', 'Review and approve employer vacancy submissions'],
   gip: ['GIP Applications', 'Municipal Public Employment Service Office - Agoo, La Union'],
+assessment: ['Applicant Assessment & Endorsement', 'Review NSRP Form 1 submissions, complete For PESO  Use Only, and endorse qualified applicants'],
   job: ['Job Applications', 'Municipal Public Employment Service Office - Agoo, La Union'],
   spes: ['SPES Applications', 'Municipal Public Employment Service Office - Agoo, La Union'],
   reports: ['Official Reports', 'Municipal Public Employment Service Office - Agoo, La Union'],

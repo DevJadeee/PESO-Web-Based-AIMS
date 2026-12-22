@@ -8,7 +8,7 @@
       "title": "PESO Agoo Help Desk",
       "subtitle": "Official Municipal PESO Admin Support",
       "badge": "Official Help Desk",
-      "updatedAt": "2026-11-28T16:38:06.089Z",
+      "updatedAt": "2026-12-04T16:16:30.441Z",
       "messages": [
         {
           "id": "m-welcome-1795882531932",
@@ -42,6 +42,14 @@
           "text": "Your application has been forwarded to the hiring employer.",
           "createdAt": "2026-11-28T16:38:06.089Z",
           "seenByApplicant": true
+        },
+        {
+          "id": "adm-1796400990441-4x1u",
+          "sender": "admin",
+          "senderName": "PESO Agoo Admin",
+          "text": "Your application has been forwarded to the hiring employer.",
+          "createdAt": "2026-12-04T16:16:30.441Z",
+          "seenByApplicant": false
         }
       ]
     },
@@ -53,7 +61,7 @@
       "title": "PESO Agoo Help Desk",
       "subtitle": "Official Municipal PESO Admin Support",
       "badge": "Official Help Desk",
-      "updatedAt": "2026-11-30T09:02:00.229Z",
+      "updatedAt": "2026-12-19T03:01:43.968Z",
       "messages": [
         {
           "id": "m-welcome-1796029320229",
@@ -62,6 +70,23 @@
           "text": "Magandang araw! Welcome to the PESO Agoo Help Desk. Send your questions about job applications, GIP/SPES programs, or employer verification here—our PESO admin team receives your message directly.",
           "createdAt": "2026-11-30T09:02:00.229Z",
           "seenByApplicant": true
+        },
+        {
+          "id": "adm-1796460508895-nw45",
+          "sender": "admin",
+          "senderName": "PESO Agoo Admin",
+          "text": "Thank you for reaching out to PESO Agoo. We are reviewing your concern.",
+          "createdAt": "2026-12-05T08:48:28.895Z",
+          "seenByApplicant": true
+        },
+        {
+          "id": "msg-1797649303968-hhzl",
+          "sender": "applicant",
+          "senderName": "Jade Patrick Ramos",
+          "text": "[FAQ Chatbot] Hi",
+          "createdAt": "2026-12-19T03:01:43.968Z",
+          "seenByAdmin": true,
+          "seenAt": "2026-12-19T03:02:05.719Z"
         }
       ]
     }

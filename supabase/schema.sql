@@ -62,3 +62,42 @@ CREATE TABLE IF NOT EXISTS applications (
   cover_note TEXT,
   submitted_at TIMESTAMPTZ DEFAULT NOW()
 );
+
+CREATE TABLE IF NOT EXISTS users (
+  id BIGINT PRIMARY KEY,
+  name TEXT,
+  username TEXT,
+  email TEXT UNIQUE NOT NULL,
+  password TEXT NOT NULL,
+  role TEXT DEFAULT 'applicant',
+  status TEXT DEFAULT 'active',
+  contact_number TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS jobs (
+  id BIGINT PRIMARY KEY,
+  title TEXT NOT NULL,
+  employer TEXT,
+  employer_email TEXT,
+  location TEXT,
+  type TEXT DEFAULT 'Full-time',
+  category TEXT DEFAULT 'General',
+  work_mode TEXT DEFAULT 'On-site',
+  vacancies INTEGER DEFAULT 1,
+  salary TEXT,
+  salary_rate TEXT DEFAULT 'day',
+  skills JSONB DEFAULT '[]'::jsonb,
+  description TEXT,
+  responsibilities TEXT,
+  requirements TEXT,
+  education TEXT,
+  experience TEXT,
+  benefits JSONB DEFAULT '[]'::jsonb,
+  school_ready BOOLEAN DEFAULT FALSE,
+  verified BOOLEAN DEFAULT FALSE,
+  status TEXT DEFAULT 'pending',
+  active BOOLEAN DEFAULT TRUE,
+  applicants INTEGER DEFAULT 0,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);

@@ -1,0 +1,354 @@
+
+/* === NSRP FORM 1 PAIND LIKE ATTACHMENT OVERRIDES === */
+.nsrp-form1 .nsrp-sheet {
+  position: relative;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 11px;
+  line-height: 1.25;
+  color: #111;
+}
+
+.nsrp-top-meta {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.nsrp-doc-header {
+  padding: 8px 12px 10px;
+  border: 1px solid #333;
+  border-bottom: 0;
+  text-align: center;
+}
+
+.nsrp-republic, .nsrp-dept {
+  display: block;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.nsrp-doc-header h2 {
+  margin: 6px 0 20x;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.nsrp-form-subtitle {
+  margin: 0;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.nsrp-instructions-box {
+  padding: 6px 8px;
+  border: 1px solid #333;
+  border-bottom: 0;
+  font-size: 9.5px;
+  line-height: 1.25;
+}
+
+.nsrp-section-bar, .nsrp-sub-bar {
+  padding: 4px 8px;
+  border: 1px solid #333;
+  background: #d1d3d4;
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.nsrp-section-bar {
+  border-top: 0;
+}
+
+.nsrp-bar-note {
+  font-size: 9px;
+  font-weight: 400;
+  text-transform: none;
+}
+
+.nsrp-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-left: 1px solid #333;
+}
+
+.nsrp-cell-field, .nsrp-cell-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 4px 6px;
+  border-right: 1px solid #333;
+  border-bottom: 1px solid #333;
+  background: #fff;
+}
+
+.nsrp-cell-field input {
+  width: 100%;
+  min-height: 22px;
+  padding: 2px 4px;
+  border: 1px solid #d5dbe4;
+  border-radius: 2px;
+  font-size: 11.8px;
+  color: #111;
+}
+
+.nsrp-cell-field span, .nsrp-box-title {
+  display: block;
+  margin-top: 3px;
+  font-size: 9.2px;
+  font-weight: 700;
+  color: #111;
+}
+
+.nsrp-box-title {
+  margin-top: 0;
+  margin-bottom: 4px;
+}
+
+.nsrp-inline-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: center;
+}
+
+.nsrp-check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 400;
+  color: #111;
+  cursor: pointer;
+}
+
+.nsrp-check-label input[type="checkbox"], .nsrp-check-label input[type="radio"] {
+  width: 12px;
+  height: 12px;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.nsrp-address-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-left: 1px solid #333;
+}
+
+.nsrp-address-block {
+  padding: 5px 6px;
+  border-right: 1px solid #333;
+  border-bottom: 1px solid #333;
+}
+
+.nsrp-address-block fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.nsrp-address-block legend {
+  margin-bottom: 4px;
+  font-size: 9.5px;
+  font-weight: 800;
+  color: #111;
+}
+
+.nsrp-disability-row {
+  padding: 5px 6px;
+  border: 1px solid #333;
+  border-top: 0;
+}
+
+.nsrp-disability-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: center;
+}
+
+.nsrp-inline-specify-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1 1 auto;
+  min-width: 160px;
+}
+
+.nsrp-underline-input {
+  flex: 1 1 80px;
+  min-width: 50px;
+  padding: 1px 3px;
+  border: 0;
+  border-bottom: 1px solid #333;
+  border-radius: 0;
+  background: transparent;
+  font-size: 10px;
+}
+
+.nsrp-emp-split {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  border-left: 1px solid #333;
+}
+
+.nsrp-emp-col {
+  padding: 6px 8px;
+  border-right: 1px solid #333;
+  border-bottom: 1px solid #333;
+}
+
+.nsrp-status-main {
+  margin-bottom: 4px;
+  font-size: 10.5px;
+}
+
+.nsrp-emp-indent {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-left: 14px;
+}
+
+.nsrp-emp-subindent {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-left: 16px;
+}
+
+.nsrp-inline-months {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  margin-bottom: 3px;
+}
+
+.nsrp-months-input {
+  flex: 0 0 42px;
+  width: 42px;
+  text-align: center;
+}
+
+.nsrp-unemp-2col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px 6px;
+}
+
+.nsrp-span-2 {
+  grid-column: 1 / -1;
+}
+
+.nsrp-followup-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.35fr 0.8fr;
+  border-left: 1px solid #333;
+}
+
+.nsrp-followup-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 5px 6px;
+  border-right: 1px solid #333;
+  border-bottom: 1px solid #333;
+  font-size: 10px;
+}
+
+.nsrp-pref-wrap {
+  border: 1px solid #333;
+  border-top: 0;
+}
+
+.nsrp-pref-schedule {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 8px;
+  border-bottom: 1px solid #333;
+  fant-size: 10px;
+}
+
+.nsrp-pref-head, .nsrp-pref-row {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1fr;
+}
+
+.nsrp-pref-head {
+  border-bottom: 1px solid #333;
+  background: #f8fafc;
+  font-size: 9.5px;
+}
+
+.nsrp-pref-head > strong {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 6px;
+  border-right: 1px solid #333;
+}
+
+.nsrp-pref-loc-group {
+  grid-column: 2 / 4;
+}
+
+.nsrp-pref-loc-top {
+  display: block;
+  padding: 3px 6px;
+  border-bottom: 1px solid #333;
+  text-align: center;
+}
+
+.nsrp-pref-loc-sub {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.nsrp-pref-loc-sub label {
+  padding: 3px 6px;
+  border-right: 1px solid #333;
+}
+
+.nsrp-pref-loc-sub label:last-child {
+  border-right: 0;
+}
+
+.nsrp-pref-row > div {
+  border-right: 1px solid #333;
+  border-bottom: 1px solid #333;
+}
+
+.nsrp-pref-row > div:last-child {
+  border-right: 0;
+}
+
+.nsrp-numbered-cell {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 5px;
+}
+
+.nsrp-numbered-cell span {
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.nsrp-numbered-cell input {
+  width: 100%;
+  min-height: 22px;
+  padding: 2px 4px;
+  border: 0;
+  background: transparent;
+  font-size: 11px;
+}
