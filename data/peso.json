@@ -12,17 +12,6 @@
       "created_at": "2026-11-30T09:29:12.099+00:00"
     },
     {
-      "status": "approved",
-      "id": 2,
-      "name": "Agoo Distribution Center",
-      "username": "agoo-distribution",
-      "email": "employer@obrakonek.local",
-      "password": "scrypt$01bb76b2997eff29fea59d11708f7276$d2eb963e0acc406c27482d873d7c8f632ff634aa22d138b47a4d5685a4ab27b06cd818d3965087aa6208d5bf00fc5bd9dc9724fa64d4ca7c6a70a5bd4dce1342",
-      "role": "employer",
-      "contact_number": "",
-      "created_at": "2026-11-30T09:29:12.099+00:00"
-    },
-    {
       "status": "active",
       "id": 7,
       "name": "Test Applicant",
@@ -93,22 +82,6 @@
       "created_at": "2026-11-30T09:29:12.1+00:00"
     },
     {
-      "status": "approved",
-      "id": 18,
-      "name": "Jade Sample Company",
-      "contact_first_name": "Jade",
-      "contact_middle_name": "Sample",
-      "contact_last_name": "Company",
-      "contact_suffix": "",
-      "contact_person_name": "Jade Sample Company",
-      "username": "jadecompany",
-      "email": "jadecompany@gmail.com",
-      "password": "scrypt$6206f63b8ad3757be3e80d743d9e5dfc$ce1ebcfe7e5982d6c8e9b6dbc3a5fb0e2c9d83401fbaaa39d9bd553d7c5b2022fd245fb4de76e923b69264de747538d2c29c906e027031b0cbb643014474fb24",
-      "role": "employer",
-      "contact_number": "0912345678",
-      "created_at": "2026-11-30T09:29:12.1+00:00"
-    },
-    {
       "status": "active",
       "id": 19,
       "name": "Jade Patrick Ramos",
@@ -132,6 +105,34 @@
       "password": "applicant123",
       "role": "applicant",
       "contact_number": ""
+    },
+    {
+      "status": "approved",
+      "id": 2,
+      "name": "Agoo Distribution Center",
+      "username": "agoo-distribution",
+      "email": "employer@obrakonek.local",
+      "password": "scrypt$01bb76b2997eff29fea59d11708f7276$d2eb963e0acc406c27482d873d7c8f632ff634aa22d138b47a4d5685a4ab27b06cd818d3965087aa6208d5bf00fc5bd9dc9724fa64d4ca7c6a70a5bd4dce1342",
+      "role": "employer",
+      "terms_accepted_at": "2026-12-23T13:40:35.246Z",
+      "contact_number": "",
+      "created_at": "2026-11-30T09:29:12.099+00:00"
+    },
+    {
+      "status": "approved",
+      "id": 21,
+      "name": "Jade Company",
+      "contact_first_name": "JP",
+      "contact_middle_name": "",
+      "contact_last_name": "RAMOS",
+      "contact_suffix": "",
+      "contact_person_name": "JP RAMOS",
+      "username": "rjadeyy",
+      "email": "rjadeyy@gmail.com",
+      "password": "scrypt$772f44c9aa3503a18ab1444edaa0f362$7bb53aa6e1f088e77627493ce358384cff0c68fb3465e6c535c88eb6c554b6c6d949e18af1baf88e7db1129c4f17ebf2587da4d5efb075330394136b08208fc1",
+      "role": "employer",
+      "contact_number": "0912345678",
+      "created_at": "2026-12-23T13:49:26.107+00:00"
     }
   ],
   "programs": [
@@ -380,7 +381,43 @@
     }
   ],
   "applications": [],
-  "logs": [],
+  "logs": [
+    {
+      "id": 1,
+      "type": "employer_registration",
+      "action": "Employer account submitted for PESO approval",
+      "description": "Jade Company",
+      "created_at": "2026-12-23T12:51:32.148Z"
+    },
+    {
+      "id": 2,
+      "type": "employer_registration",
+      "action": "Employer account submitted for PESO approval",
+      "description": "Jade Company",
+      "created_at": "2026-12-23T13:42:21.964Z"
+    },
+    {
+      "id": 3,
+      "type": "employer_approval",
+      "action": "Employer account approved",
+      "description": "Jade Company",
+      "created_at": "2026-12-23T13:49:26.109Z"
+    },
+    {
+      "id": 4,
+      "type": "employer_suspended",
+      "action": "Employer account suspended",
+      "description": "Agoo Tech Ventures",
+      "created_at": "2026-12-23T14:17:00.170Z"
+    },
+    {
+      "id": 5,
+      "type": "employer_activated",
+      "action": "Employer account reactivated",
+      "description": "Agoo Tech Ventures",
+      "created_at": "2026-12-23T14:19:03.553Z"
+    }
+  ],
   "jobs": [
     {
       "id": 100,
@@ -846,5 +883,86 @@
     }
   ],
   "capstone_profiles": [],
-  "notifications": []
+  "notifications": [
+    {
+      "id": 1,
+      "recipient_id": 1,
+      "recipient_role": "super_admin",
+      "recipient_email": "admin@pesoagoo.gov.ph",
+      "sender_id": 21,
+      "sender_role": "employer",
+      "type": "employer_registration",
+      "title": "New Employer for Verification",
+      "message": "Jade Company has submitted an employer account that requires your review.",
+      "related_type": "employer",
+      "related_id": 21,
+      "action_url": "/admin/settings",
+      "read": true,
+      "created_at": "2026-12-23T12:51:32.152Z"
+    },
+    {
+      "id": 2,
+      "recipient_id": 2,
+      "recipient_role": "employer",
+      "recipient_email": "employer@obrakonek.local",
+      "sender_id": 1,
+      "sender_role": "super_admin",
+      "type": "employer_rejected",
+      "title": "Employer Account Update",
+      "message": "Your employer account has not been approved. Please review the account status and details.",
+      "related_type": "employer",
+      "related_id": 2,
+      "action_url": "/employer/verification",
+      "read": true,
+      "created_at": "2026-12-23T13:12:46.787Z"
+    },
+    {
+      "id": 3,
+      "recipient_id": 21,
+      "recipient_role": "employer",
+      "recipient_email": "rjadeyy@gmail.com",
+      "sender_id": 1,
+      "sender_role": "super_admin",
+      "type": "employer_rejected",
+      "title": "Employer Account Update",
+      "message": "Your employer account has not been approved. Please review the account status and details.",
+      "related_type": "employer",
+      "related_id": 21,
+      "action_url": "/employer/verification",
+      "read": true,
+      "created_at": "2026-12-23T13:18:35.141Z"
+    },
+    {
+      "id": 4,
+      "recipient_id": 1,
+      "recipient_role": "super_admin",
+      "recipient_email": "admin@pesoagoo.gov.ph",
+      "sender_id": 21,
+      "sender_role": "employer",
+      "type": "employer_registration",
+      "title": "New Employer for Verification",
+      "message": "Jade Company has submitted an employer account that requires your review.",
+      "related_type": "employer",
+      "related_id": 21,
+      "action_url": "/admin/settings",
+      "read": true,
+      "created_at": "2026-12-23T13:42:21.965Z"
+    },
+    {
+      "id": 5,
+      "recipient_id": 21,
+      "recipient_role": "employer",
+      "recipient_email": "rjadeyy@gmail.com",
+      "sender_id": 1,
+      "sender_role": "super_admin",
+      "type": "employer_approved",
+      "title": "Employer Account Approved",
+      "message": "Your employer account has been approved. You may now post job vacancies.",
+      "related_type": "employer",
+      "related_id": 21,
+      "action_url": "/employer/dashboard",
+      "read": true,
+      "created_at": "2026-12-23T13:49:26.112Z"
+    }
+  ]
 }

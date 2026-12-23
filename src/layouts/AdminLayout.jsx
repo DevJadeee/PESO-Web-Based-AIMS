@@ -19,6 +19,7 @@ assessment: ['Applicant Assessment & Endorsement', 'Review NSRP Form 1 submissio
   reports: ['Official Reports', 'Municipal Public Employment Service Office - Agoo, La Union'],
   qr: ['Municipal QR Poster', 'Municipal Public Employment Service Office - Agoo, La Union'],
   helpdesk: ['PESO Help Desk Inbox', 'Direct applicant inquiries and PESO Agoo support messages'],
+  'admin-employer-approvals': ['Employer Accounts', 'Review and approve new employer registrations'],
   settings: ['System Settings', 'Municipal Public Employment Service Office - Agoo, La Union'],
 }
 

@@ -103,6 +103,9 @@ export const api = {
     reports: (params = {}) => request(`/api/admin/reports?${new URLSearchParams(params)}`),
     settings: () => request('/api/admin/settings'),
     approveEmployer: (id) => request(`/api/admin/employers/${id}/approve`, { method: 'PATCH' }),
+    suspendEmployer: (id) => request(`/api/admin/employers/${id}/suspend`, { method: 'PATCH' }),
+    activateEmployer: (id) => request(`/api/admin/employers/${id}/activate`, { method: 'PATCH' }),
+    deleteEmployer: (id) => request(`/api/admin/employers/${id}`, { method: 'DELETE' }),
     rejectEmployer: (id) => request(`/api/admin/employers/${id}/reject`, { method: 'PATCH' }),
     qr: () => request('/api/admin/qr'),
     createUser: (payload) =>

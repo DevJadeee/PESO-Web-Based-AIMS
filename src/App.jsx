@@ -10,6 +10,7 @@ import ApplicantsPage from './pages/admin/Applicants'
 import JobVacanciesPage from './pages/admin/JobVacancies'
 import ReportsPage from './pages/admin/Reports'
 import SettingsPage from './pages/admin/Settings'
+import EmployerApprovalsPage from './pages/admin/EmployerApprovals'
 import QRPosterPage from './pages/admin/QRPoster'
 import ProgramApplicationsPage from './pages/admin/ProgramApplications'
 import ApplicantProfilePage from './pages/admin/ApplicantProfile'
@@ -147,6 +148,8 @@ function App() {
     <JobVacanciesPage initialFilter="pending" />
   ) : page === 'reports' ? (
     <ReportsPage />
+  ) : page === 'admin-employer-approvals' ? (
+    <EmployerApprovalsPage />
   ) : page === 'settings' ? (
     <SettingsPage />
   ) : page === 'qr' ? (

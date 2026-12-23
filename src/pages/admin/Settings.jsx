@@ -107,26 +107,6 @@ export default function Settings() {
           </div>
         ))}
       </section>
-      <section className="panel employer-approval-panel">
-        <div className="panel-header">
-          <div>
-            <h3>Employer accounts awaiting approval</h3>
-            <small>Review these employer registrations before they can post vacancies.</small>
-          </div>
-          <span className="badge pending">{pendingEmployers.length} Pending</span>
-        </div>
-        {pendingEmployers.length ? pendingEmployers.map((account) => (
-          <div className="employer-approval-row" key={account.id}>
-            <div>
-              <strong>{account.name}</strong>
-              <small>{account.email} · {account.contact_number || 'No contact number'}</small>
-            </div>
-            <button className="btn primary" onClick={() => approveEmployer(account.id)}>
-              Approve account
-            </button>
-          </div>
-        )) : <p className="empty-report">No employer accounts are waiting for approval.</p>}
-      </section>
       <section className="panel account-management">
         <div className="account-management-header">
           <div>

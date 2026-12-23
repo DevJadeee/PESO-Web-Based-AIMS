@@ -1,59 +1,6 @@
 {
   "threads": [
     {
-      "id": "helpdesk:jadesample@gmail.com",
-      "threadKey": "peso-helpdesk",
-      "applicantEmail": "jadesample@gmail.com",
-      "applicantName": "Jade Sample",
-      "title": "PESO Agoo Help Desk",
-      "subtitle": "Official Municipal PESO Admin Support",
-      "badge": "Official Help Desk",
-      "updatedAt": "2026-12-04T16:16:30.441Z",
-      "messages": [
-        {
-          "id": "m-welcome-1795882531932",
-          "sender": "admin",
-          "senderName": "PESO Agoo Admin",
-          "text": "Magandang araw! Welcome to the PESO Agoo Help Desk. Send your questions about job applications, GIP/SPES programs, or employer verification here—our PESO admin team receives your message directly.",
-          "createdAt": "2026-11-28T16:15:31.932Z",
-          "seenByApplicant": true
-        },
-        {
-          "id": "msg-1795882535344-fgdf",
-          "sender": "applicant",
-          "senderName": "Jade Sample",
-          "text": "Follow up on my application",
-          "createdAt": "2026-11-28T16:15:35.344Z",
-          "seenByAdmin": true,
-          "seenAt": "2026-11-28T16:15:39.869Z"
-        },
-        {
-          "id": "adm-1795882547313-x145",
-          "sender": "admin",
-          "senderName": "PESO Agoo Admin",
-          "text": "Thank you for reaching out to PESO Agoo. We are reviewing your concern.",
-          "createdAt": "2026-11-28T16:15:47.313Z",
-          "seenByApplicant": true
-        },
-        {
-          "id": "adm-1795883886089-qige",
-          "sender": "admin",
-          "senderName": "PESO Agoo Admin",
-          "text": "Your application has been forwarded to the hiring employer.",
-          "createdAt": "2026-11-28T16:38:06.089Z",
-          "seenByApplicant": true
-        },
-        {
-          "id": "adm-1796400990441-4x1u",
-          "sender": "admin",
-          "senderName": "PESO Agoo Admin",
-          "text": "Your application has been forwarded to the hiring employer.",
-          "createdAt": "2026-12-04T16:16:30.441Z",
-          "seenByApplicant": false
-        }
-      ]
-    },
-    {
       "id": "helpdesk:pesoagoosystem@gmail.com",
       "threadKey": "peso-helpdesk",
       "applicantEmail": "pesoagoosystem@gmail.com",

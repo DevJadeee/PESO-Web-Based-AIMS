@@ -966,6 +966,7 @@ app.post('/login', (request, response) => {
     return (userEmail === inputEmail || username === inputEmail) && verifyPassword(inputPassword, item.password)
   })
   if (!user) return response.status(422).json({ message: 'Invalid credentials' })
+  if (user.role === 'employer' && user.status !== 'approved') return response.status(403).json({ message: user.status === 'rejected' ? 'Your employer registration was rejected by PESO Admin. You may register again.' : 'Your employer account is pending PESO Admin approval. Please wait for approval before logging in.' })
   // Security and correctness: retain the authenticated user so each role receives its own data.
   const session = crypto.randomBytes(24).toString('hex')
   sessions.set(session, user); saveSessions()
@@ -1477,7 +1478,7 @@ app.post("/api/auth/forgot-password/reset", function(req, res) {
   saveDb();
   res.json({ ok: true, message: "Password updated! You can now sign in with your new password." });
 });
-app.post("/api/auth/register/send-code",async function(req,res){const em=String(req.body.email?req.body.email:"").trim().toLowerCase(),role=req.body.role==="employer"?"employer":"applicant",nm=String(req.body.name?req.body.name:"PESO Agoo User").trim();if(!isGmailAddress(em))return res.status(422).json({message:"Please use an email address ending in @gmail.com."});if(db.users.some(function(u){return String(u.email?u.email:"").trim().toLowerCase()===em}))return res.status(409).json({message:"An account with this Gmail address already exists."});const code=String(crypto.randomInt(100000,999999));pendingRegistrationOtps.set(em,{code:code,exp:Date.now()+600000});const tr=getRegMailer();if(!tr)return res.status(503).json({message:"Gmail verification service is not configured in .env."});try{await tr.sendMail({from:process.env.GMAIL_USER,to:em,subject:"PESO Agoo Account Verification Code",text:"Hello "+nm+",\n\nYour PESO Agoo "+role+" verification code is: "+code+"\n\nThis code expires in 10 minutes."});res.json({ok:true,message:"6-digit verification code sent to "+em+"."})}catch(e){res.status(500).json({message:"Failed to send verification email. Please check your Gmail address."})}});
+app.post("/api/auth/register/send-code",async function(req,res){const em=String(req.body.email?req.body.email:"").trim().toLowerCase(),role=req.body.role==="employer"?"employer":"applicant",nm=String(req.body.name?req.body.name:"PESO Agoo User").trim();if(!isGmailAddress(em))return res.status(422).json({message:"Please use an email address ending in @gmail.com."});const code=String(crypto.randomInt(100000,999999));pendingRegistrationOtps.set(em,{code:code,exp:Date.now()+600000});const tr=getRegMailer();if(!tr)return res.status(503).json({message:"Gmail verification service is not configured in .env."});try{await tr.sendMail({from:process.env.GMAIL_USER,to:em,subject:"PESO Agoo Account Verification Code",text:"Hello "+nm+",\n\nYour PESO Agoo "+role+" verification code is: "+code+"\n\nThis code expires in 10 minutes."});res.json({ok:true,message:"6-digit verification code sent to "+em+"."})}catch(e){res.status(500).json({message:"Failed to send verification email. Please check your Gmail address."})}});
 function checkRegOtp(em,code,terms){if(!terms)return"You must read and agree to the Terms and Conditions before creating an account.";const k=String(em?em:"").trim().toLowerCase(),r=pendingRegistrationOtps.get(k);if(!r)return"Please request a 6-digit Gmail verification code first.";if(Math.sign(Date.now()-r.exp)===1){pendingRegistrationOtps.delete(k);return"Your 6-digit verification code has expired. Please request a new code."}if(String(code?code:"").trim()!==r.code)return"Invalid 6-digit Gmail verification code. Please check your inbox and try again.";pendingRegistrationOtps.delete(k);return null;}
 app.post('/api/employer/register-account', (request, response) => {
   const { name, email, password, contact_number } = request.body
@@ -1494,7 +1495,7 @@ app.post('/api/employer/register-account', (request, response) => {
   if (!isStrongPassword(String(password))) {
     return response.status(422).json({ message: 'Password must be at least 8 characters and include uppercase, lowercase, a number, and a symbol.' })
   }
-  if (db.users.some((user) => user.email === normalizedEmail)) return response.status(409).json({ message: 'An account with this email already exists.' })
+  // if (db.users.some((user) => user.email === normalizedEmail)) return response.status(409).json({ message: 'An account with this email already exists.' })
   const contactPersonName = [contactFirstName, contactMiddleName, contactLastName, contactSuffix].filter(Boolean).join(' ')
   const user = {
     id: nextId(db.users),
@@ -1538,7 +1539,7 @@ app.post('/api/applicant/register-account', (request, response) => {
   if (!isStrongPassword(String(password))) {
     return response.status(422).json({ message: 'Password must be at least 8 characters and include uppercase, lowercase, a number, and a symbol.' })
   }
-  if (db.users.some((user) => user.email === normalizedEmail)) return response.status(409).json({ message: 'An account with this email already exists.' })
+  // if (db.users.some((user) => user.email === normalizedEmail)) return response.status(409).json({ message: 'An account with this email already exists.' })
   const name = [firstName, middleName, lastName, suffix].filter(Boolean).join(' ')
   const user = {
     id: nextId(db.users),
@@ -2510,10 +2511,11 @@ app.get('/api/admin/settings', (request, response) =>
     logs: db.logs,
   }),
 )
-app.patch('/api/admin/employers/:id/approve', (request, response) => {
+app.patch('/api/admin/employers/:id/approve', async (request, response) => {
   const employer = db.users.find((user) => String(user.id) === String(request.params.id) && user.role === 'employer')
   if (!employer) return response.status(404).json({ message: 'Employer account not found' })
   employer.status = 'approved'
+  if (typeof upsertUsersToSupabase === 'function') upsertUsersToSupabase(employer)
   db.logs.push({ id: nextId(db.logs), type: 'employer_approval', action: 'Employer account approved', description: employer.name, created_at: new Date().toISOString() })
   notifyUsers({
     recipients: [employer],
@@ -2526,12 +2528,30 @@ app.patch('/api/admin/employers/:id/approve', (request, response) => {
     actionUrl: '/employer/dashboard',
   })
   saveDb()
-  response.json({ user: { ...employer, password: undefined } })
+
+  let emailSent = false
+  try {
+    const tr = getRegMailer()
+    if (tr && employer.email) {
+      await tr.sendMail({
+        from: process.env.GMAIL_USER,
+        to: employer.email,
+        subject: 'PESO Agoo - Employer Account Approved',
+        text: `Hello ${employer.company || employer.name || 'Employer'},\n\nGreat news! Your employer account registration with PESO Agoo has been approved.\n\nYou can now log in to your employer dashboard and post job vacancies.\n\nThank you,\nPESO Agoo`,
+      })
+      emailSent = true
+    }
+  } catch (err) {
+    console.error('Failed to send approval email:', err)
+  }
+
+  response.json({ user: { ...employer, password: undefined }, emailSent })
 })
-app.patch('/api/admin/employers/:id/reject', (request, response) => {
+app.patch('/api/admin/employers/:id/reject', async (request, response) => {
   const employer = db.users.find((user) => String(user.id) === String(request.params.id) && user.role === 'employer')
   if (!employer) return response.status(404).json({ message: 'Employer account not found' })
   employer.status = 'rejected'
+  if (typeof upsertUsersToSupabase === 'function') upsertUsersToSupabase(employer)
   notifyUsers({
     recipients: [employer],
     sender: getSessionUser(request),
@@ -2543,8 +2563,79 @@ app.patch('/api/admin/employers/:id/reject', (request, response) => {
     actionUrl: '/employer/verification',
   })
   saveDb()
-  response.json({ user: { ...employer, password: undefined } })
+
+  let emailSent = false
+  try {
+    const tr = getRegMailer()
+    if (tr && employer.email) {
+      await tr.sendMail({
+        from: process.env.GMAIL_USER,
+        to: employer.email,
+        subject: 'PESO Agoo - Employer Account Update',
+        text: `Hello ${employer.company || employer.name || 'Employer'},\n\nTeam PESO Agoo has reviewed your employer account registration and it has not been approved at this time.\n\nPlease review your account status and submitted details, or contact PESO Agoo for assistance.\n\nThank you,\nPESO Agoo`,
+      })
+      emailSent = true
+    }
+  } catch (err) {
+    console.error('Failed to send rejection email:', err)
+  }
+
+  response.json({ user: { ...employer, password: undefined }, emailSent })
 })
+app.patch('/api/admin/employers/:id/suspend', async (request, response) => {
+  const employer = db.users.find((user) => String(user.id) === String(request.params.id) && user.role === 'employer')
+  if (!employer) return response.status(404).json({ message: 'Employer account not found' })
+  employer.status = 'suspended'
+  if (typeof upsertUsersToSupabase === 'function') upsertUsersToSupabase(employer)
+  db.logs.push({ id: nextId(db.logs), type: 'employer_suspended', action: 'Employer account suspended', description: employer.name, created_at: new Date().toISOString() })
+  saveDb()
+  let emailSent = false
+  try {
+    const tr = getRegMailer()
+    if (tr && employer.email) {
+      await tr.sendMail({
+        from: process.env.GMAIL_USER,
+        to: employer.email,
+        subject: 'PESO Agoo - Employer Account Suspended',
+        text: `Hello ${employer.company || employer.name || 'Employer'},\n\nTeam PESO Agoo has temporarily suspended your employer account. You will not be able to log in or post jobs while your account is suspended.\n\nPlease contact PESO Agoo for assistance.\n\nThank you,\nPESO Agoo`,
+      })
+      emailSent = true
+    }
+  } catch (err) { console.error('Failed to send suspension email:', err); }
+  response.json({ user: { ...employer, password: undefined }, emailSent })
+})
+
+app.patch('/api/admin/employers/:id/activate', async (request, response) => {
+  const employer = db.users.find((user) => String(user.id) === String(request.params.id) && user.role === 'employer')
+  if (!employer) return response.status(404).json({ message: 'Employer account not found' })
+  employer.status = 'approved'
+  if (typeof upsertUsersToSupabase === 'function') upsertUsersToSupabase(employer)
+  db.logs.push({ id: nextId(db.logs), type: 'employer_activated', action: 'Employer account reactivated', description: employer.name, created_at: new Date().toISOString() })
+  saveDb()
+  let emailSent = false
+  try {
+    const tr = getRegMailer()
+    if (tr && employer.email) {
+      await tr.sendMail({
+        from: process.env.GMAIL_USER,
+        to: employer.email,
+        subject: 'PESO Agoo - Employer Account Reactivated',
+        text: `Hello ${employer.company || employer.name || 'Employer'},\n\nGood news! Your PESO Agoo employer account is now active. You can log in and post job vacancies again.\n\nThank you,\nPESO Agoo `,
+      })
+      emailSent = true
+    }
+  } catch (err) { console.error('Failed to send activation email:', err); }
+  response.json({ user: { ...employer, password: undefined }, emailSent })
+})
+
+app.delete('/api/admin/employers/:id', (request, response) => {
+  const idx = db.users.findIndex((user) => String(user.id) === String(request.params.id) && user.role === 'employer')
+  if (idx === -1) return response.status(404).json({ message: 'Employer account not found' })
+  db.users.splice(idx, 1)
+  saveDb()
+  response.json({ ok: true })
+})
+
 app.post('/api/admin/settings/users', (request, response) => {
   const user = { ...request.body, id: nextId(db.users) }
   db.users.push(user)

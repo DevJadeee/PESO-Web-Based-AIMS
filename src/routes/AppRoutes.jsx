@@ -33,6 +33,7 @@ export function getInitialRoute(pathname) {
   if (pathname.startsWith('/admin/applicants')) return 'applicants'
   if (pathname.startsWith('/admin/vacancies')) return 'vacancies'
   if (pathname.startsWith('/admin/reports')) return 'reports'
+  if (pathname.startsWith('/admin/admin-employer-approvals')) return 'admin-employer-approvals'
   if (pathname.startsWith('/admin/settings')) return 'settings'
   if (pathname.startsWith('/admin')) return 'dashboard'
   return 'register'
@@ -59,6 +60,7 @@ export function getRoutePath(page) {
     spes: '/admin/spes',
     reports: '/admin/reports',
     qr: '/admin/qr-code',
+    'admin-employer-approvals': '/admin/admin-employer-approvals',
     settings: '/admin/settings',
     'employer-dashboard': '/employer',
     'employer-jobs': '/employer/jobs',
@@ -90,6 +92,7 @@ export function getAdminPageContent(page) {
       spes: 'SPES Applications',
       reports: 'Reports',
       qr: 'Municipal QR Poster',
+      'admin-employer-approvals': 'Employer Accounts',
       settings: 'Settings',
     }[page] || 'Dashboard'
   )
