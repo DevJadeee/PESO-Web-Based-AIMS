@@ -74,6 +74,10 @@ export const api = {
     list: () => request('/api/admin/jobs'),
     approve: (id) => request(`/api/admin/jobs/${id}/approve`, { method: 'PATCH' }),
     reject: (id) => request(`/api/admin/jobs/${id}/reject`, { method: 'PATCH' }),
+    update: (id, data) => request(`/api/admin/jobs/${id}`, { method: 'PATCH', body: JSON.stringify(data) }),
+    remove: (id) => request(`/api/admin/jobs/${id}`, { method: 'DELETE' }),
+    restore: (id) => request(`/api/admin/jobs/${id}/restore`, { method: 'POST' }),
+    permanentDelete: (id) => request(`/api/admin/jobs/${id}/permanent`, { method: 'DELETE' }),
   },
   notifications: {
     list: () => request('/api/notifications'),
@@ -105,6 +109,7 @@ export const api = {
     approveEmployer: (id) => request(`/api/admin/employers/${id}/approve`, { method: 'PATCH' }),
     suspendEmployer: (id) => request(`/api/admin/employers/${id}/suspend`, { method: 'PATCH' }),
     activateEmployer: (id) => request(`/api/admin/employers/${id}/activate`, { method: 'PATCH' }),
+    updateEmployer: (id, data) => request(`/api/admin/employers/${id}`, { method: 'PATCH', body: JSON.stringify(data) }),
     deleteEmployer: (id) => request(`/api/admin/employers/${id}`, { method: 'DELETE' }),
     rejectEmployer: (id) => request(`/api/admin/employers/${id}/reject`, { method: 'PATCH' }),
     qr: () => request('/api/admin/qr'),

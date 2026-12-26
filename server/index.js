@@ -1,3 +1,4 @@
+try{process.loadEnvFile(new URL('../.env',import.meta.url));console.log('ENV_OK: GMAIL_USER=',process.env.GMAIL_USER,'HAS_PASS==',!!process.env.GMAIL_APP_PASSWORD);}catch(e){console.warn('ENV_LOAD_ERR:',e.message);}
 import express from 'express'
 import PDFDocument from 'pdfkit'
 import {
@@ -1440,6 +1441,11 @@ app.patch('/api/admin/jobs/:id/reject', (request, response) => {
   saveDb()
   response.json({ job })
 })
+
+app.patch('/api/admin/jobs/:id',(req,res)=>{const j=db.jobs.find(x=>x.id===Number(req.params.id));if(!j)return res.status(404).json({message:'Job not found'});const b=req.body||{};['title','employer','location','type','salary','description'].forEach(k=>{if(b[k]!==undefined)j[k]=String(b[k]).trim()});if(b.vacancies!==undefined){const n=Number(b.vacancies);j.vacancies=Number.isFinite(n)&&n>0?n:1}j.updated_at=new Date().toISOString();saveDb();upsertJobsToSupabase(j);res.json({job:j})});
+app.delete('/api/admin/jobs/:id',(req,res)=>{const j=db.jobs.find(x=>x.id===Number(req.params.id));if(!j)return res.status(404).json({message:'Job not found'});j.deletedAt=new Date().toISOString();j.active=false;saveDb();res.json({ok:true,job:j})});
+app.post('/api/admin/jobs/:id/restore',(req,res)=>{const j=db.jobs.find(x=>x.id===Number(req.params.id));if(!j)return res.status(404).json({message:'Job not found'});delete j.deletedAt;if(j.status==='approved')j.active=true;saveDb();res.json({ok:true,job:j})});
+app.delete('/api/admin/jobs/:id/permanent',(req,res)=>{const i=db.jobs.findIndex(x=>x.id===Number(req.params.id));if(i===-1)return res.status(404).json({message:'Job not found'});db.jobs.splice(i,1);saveDb();res.json({ok:true})});
 const pendingRegistrationOtps=new Map();
 function getRegMailer(){const u=String(process.env.GMAIL_USER?process.env.GMAIL_USER:"").trim(),p=String(process.env.GMAIL_APP_PASSWORD?process.env.GMAIL_APP_PASSWORD:"").replace(/\s+/g,"");return u?p?nodemailer.createTransport({service:"gmail",auth:{user:u,pass:p}}):null:null}
 const pendingForgotOtps = new Map();
@@ -2500,6 +2506,17 @@ app.get('/api/admin/reports', (request, response) => {
     programs: db.programs,
   })
 })
+
+app.get('/api/public/peso-profile',(req,res)=>{const o=db.settings?db.settings.office||{}:{};return res.json({name:o.name?''+o.name:'PESO Agoo',address:o.address?''+o.address:'Municipal Hall Compound, Agoo, La Union',email:o.email?''+o.email:'',phone:o.phone?''+o.phone:'',hours:o.hours?''+o.hours:'Monday to Friday, 8:00 AM - 5:00 PM'});});
+app.patch('/api/admin/settings/general', (request, response) => {
+  if (!db.settings) db.settings = {}
+  const { office } = request.body || {}
+  if (office && typeof office === 'object') {
+    db.settings.office = { ...(db.settings.office || {}), ...office }
+  }
+  if (typeof saveDb === 'function') saveDb()
+  return response.json({ ok: true, settings: db.settings })
+})
 app.get('/api/admin/settings', (request, response) =>
   response.json({
     programs: db.programs,
@@ -2509,6 +2526,7 @@ app.get('/api/admin/settings', (request, response) =>
       return safeUser
     }),
     logs: db.logs,
+    settings: db.settings || {},
   }),
 )
 app.patch('/api/admin/employers/:id/approve', async (request, response) => {
@@ -2628,6 +2646,18 @@ app.patch('/api/admin/employers/:id/activate', async (request, response) => {
   response.json({ user: { ...employer, password: undefined }, emailSent })
 })
 
+app.patch('/api/admin/employers/:id', (request, response) => {
+  const id = String(request.params.id);
+  const existing = (db.users || []).find((u) => String(u.id) === id);
+  if (!existing) return response.status(404).json({ error: 'Employer not found' });
+  const fields = ['company', 'contact_person_name', 'position', 'contact_number', 'email', 'address', 'agency_type'];
+  const body = request.body || {};
+  fields.forEach((f) => { if (body[f] !== undefined) existing[f] = body[f]; });
+  saveDb();
+  if (typeof upsertUsersToSupabase === 'function') { upsertUsersToSupabase([existing]).catch((e) => console.error('Supabase upsert failed:', e)); }
+  return response.json({ user: existing });
+});
+
 app.delete('/api/admin/employers/:id', (request, response) => {
   const idx = db.users.findIndex((user) => String(user.id) === String(request.params.id) && user.role === 'employer')
   if (idx === -1) return response.status(404).json({ message: 'Employer account not found' })
@@ -2636,12 +2666,55 @@ app.delete('/api/admin/employers/:id', (request, response) => {
   response.json({ ok: true })
 })
 
+app.patch('/api/admin/settings/security', (request, response) => {
+  const { currentEmail, currentPassword, newEmail, newPassword } = request.body || {}
+  const target = (db.users || []).find(
+    (u) =>
+      (currentEmail && String(u.email || '').toLowerCase() === String(currentEmail).toLowerCase()) ||
+      ['super_admin', 'admin'].includes(u.role),
+  )
+  if (!target) {
+    return response.status(404).json({ error: 'Admin account not found.' })
+  }
+  if (currentPassword && target.password) { const st = String(target.password), gv = String(currentPassword); let ok = st === gv; if (st.startsWith('scrypt$')) { const pt = st.split('$'); ok = pt.length === 3 && crypto.scryptSync(gv, pt[1], 64).toString('hex') === pt[2]; } if (!ok) {
+    return response.status(400).json({ error: 'Current password is incorrect.' })
+  } }
+  if (newEmail && String(newEmail).trim()) target.email = String(newEmail).trim()
+  if (newPassword && String(newPassword).trim()) target.password = hashPassword(String(newPassword))
+  saveDb()
+  if (typeof upsertUsersToSupabase === 'function') {
+    upsertUsersToSupabase([target]).catch((e) => console.error('Supabase upsert failed:', e))
+  }
+  return response.json({
+    ok: true,
+    user: { id: target.id, email: target.email, role: target.role },
+  })
+})
+
 app.post('/api/admin/settings/users', (request, response) => {
   const user = { ...request.body, id: nextId(db.users) }
   db.users.push(user)
   saveDb()
   response.status(201).json({ ...user, password: undefined })
 })
+app.patch('/api/admin/settings/users/:id', (request, response) => {
+  const key = decodeURIComponent(request.params.id);
+  const idx = db.users.findIndex((u) => String(u.id) === key || String(u.email) === key);
+  if (idx === -1) return response.status(404).json({ error: 'User not found.' });
+  const existing = db.users[idx];
+  const { password, ...rest } = request.body || {};
+  db.users[idx] = { ...existing, ...rest, id: existing.id, password: existing.password };
+  saveDb();
+  response.json({ ...db.users[idx], password: undefined });
+});
+app.delete('/api/admin/settings/users/:id', (request, response) => {
+  const key = decodeURIComponent(request.params.id);
+  const idx = db.users.findIndex((u) => String(u.id) === key || String(u.email) === key);
+  if (idx === -1) return response.status(404).json({ error: 'User not found.' });
+  const [removed] = db.users.splice(idx, 1);
+  saveDb();
+  response.json({ deleted: true, id: removed.id });
+});
 app.get('/api/admin/qr', (request, response) =>
   response.json({
     registrationUrl: `${request.protocol}://${request.get('host')}/applicant/register`,
@@ -2948,5 +3021,3 @@ app.listen(port, () => {
   console.log(`PESO fullstack server running at http://127.0.0.1:${port}`)
   console.log(`Database mode: ${mode === 'supabase' ? 'Supabase' : 'Local JSON fallback'}`)
 })
-
-

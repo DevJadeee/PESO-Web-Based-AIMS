@@ -132,7 +132,11 @@
       "password": "scrypt$772f44c9aa3503a18ab1444edaa0f362$7bb53aa6e1f088e77627493ce358384cff0c68fb3465e6c535c88eb6c554b6c6d949e18af1baf88e7db1129c4f17ebf2587da4d5efb075330394136b08208fc1",
       "role": "employer",
       "contact_number": "0912345678",
-      "created_at": "2026-12-23T13:49:26.107+00:00"
+      "created_at": "2026-12-23T13:49:26.107+00:00",
+      "company": "Jade Company",
+      "position": "OIC",
+      "address": "",
+      "agency_type": "Overseas"
     }
   ],
   "programs": [
@@ -165,7 +169,7 @@
     {
       "id": 12,
       "applicant_code": "AG-2026-0012",
-      "full_name": "Jade Patrick Ramos",
+      "full_name": "JADE PATRICK A. RAMOS",
       "email": "pesoagoosystem@gmail.com",
       "raw_data": {
         "program_type": "Job Seeker",
@@ -332,10 +336,10 @@
       "contact_number": "0912345678",
       "present_barangay_name": "Consolacion",
       "address": "Purok 6, Francia West, Tubao, La Union",
-      "education": "College",
-      "educational_attainment": "College",
+      "education": "",
+      "educational_attainment": "",
       "skills": [],
-      "course_or_major": "BSCS",
+      "course_or_major": "",
       "headline": "",
       "career_summary": "",
       "availability": "Immediately available",
@@ -377,7 +381,8 @@
       "applications": [],
       "barangay": "Francia West",
       "emergency_contact_name": "N/A",
-      "emergency_contact_number": "N/A"
+      "emergency_contact_number": "N/A",
+      "employment_preference": "full-time"
     }
   ],
   "applications": [],
@@ -578,7 +583,7 @@
       "type": "Full-time",
       "category": "Administration",
       "workMode": "On-site",
-      "vacancies": 3,
+      "vacancies": 4,
       "salary": "PHP 16,500 / month",
       "salaryRate": "month",
       "skills": [
@@ -824,12 +829,12 @@
       "suffix": "",
       "email": "pesoagoosystem@gmail.com",
       "skills": [],
-      "education": "College",
+      "education": "",
       "experience": "",
       "certifications": [],
       "projects": [],
       "description": "",
-      "course_or_major": "BSCS",
+      "course_or_major": "",
       "qualifications": "",
       "contact_number": "0912345678",
       "address": "Purok 6, Francia West, Tubao, La Union",
@@ -866,7 +871,8 @@
         "activelyLooking": true,
         "defaultEmploymentType": "all",
         "preferredLocation": "all"
-      }
+      },
+      "employment_preference": "full-time"
     }
   ],
   "resumes": [
@@ -964,5 +970,15 @@
       "read": true,
       "created_at": "2026-12-23T13:49:26.112Z"
     }
-  ]
+  ],
+  "settings": {
+    "office": {
+      "name": "PESO Agoo",
+      "address": "Barangay Sta. Barbara, Agoo, La Union, Philippines",
+      "email": "admin@pesoagoo.gov.ph",
+      "phone": "091234567899",
+      "hours": "Mon-Thu, 8:00 AM - 5:00 PM",
+      "logo": ""
+    }
+  }
 }

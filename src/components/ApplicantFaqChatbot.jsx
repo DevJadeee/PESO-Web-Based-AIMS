@@ -82,6 +82,8 @@ function matchFaq(input) {
 }
 
 export default function ApplicantFaqChatbot() {
+  const [pesoOffice, setPesoOffice] = useState(null);
+  useEffect(() => { fetch('/api/public/peso-profile').then((r) => (r.ok ? r.json() : null)).then((d) => { if (d) setPesoOffice(d) }).catch(() => {}) }, []);
   const [open, setOpen] = useState(false);
   const [pos, setPos] = useState(() => ({
     x: typeof window !== "undefined" ? Math.max(16, window.innerWidth - 404) : 24,
@@ -266,7 +268,20 @@ export default function ApplicantFaqChatbot() {
         }
       }
 
+      if (/contact|email|phone|number|call|reach|telephone|mobile|hotline/i.test(t) && pesoOffice) {
+        const parts = [];
+        if (pesoOffice.email) parts.push('email us at ' + pesoOffice.email);
+        if (pesoOffice.phone) parts.push('call ' + pesoOffice.phone);
+        const reply = parts.length ? 'You can reach ' + (pesoOffice.name || 'PESO Agoo') + ': ' + parts.join(' or ') + '. You can also visit our Facebook page: https://web.facebook.com/peso.agoo' : 'You can visit ' + (pesoOffice.name || 'PESO Agoo') + ' at ' + (pesoOffice.address || 'Municipal Hall Compound, Agoo, La Union') + '.';
+        setMessages((p) => [...p, { id: 'b-' + (Date.now() + 1), sender: 'bot', time: formatTime(), text: reply }]);
+        return;
+      }
+      if (/facebook|\bfb\b|social media|messenger|fb page|page/i.test(t)) {
+        setMessages((p) => [...p, { id: 'b-' + (Date.now() + 1), sender: 'bot', time: formatTime(), text: 'You can follow and message PESO Agoo on Facebook: https://web.facebook.com/peso.agoo' }]);
+        return;
+      }
       const m = matchFaq(t);
+      if (m && /hours|schedule|open|located|location|address|where|place|walk-in|office/i.test(t) && pesoOffice) { m.a = (pesoOffice.name || 'PESO Agoo') + ' is located at ' + (pesoOffice.address || 'Municipal Hall Compound, Agoo, La Union') + '. Walk-in assistance is available ' + (pesoOffice.hours || 'Monday to Friday, 8:00 AM - 5:00 PM') + '.'; }
       if (m) {
         setMessages((p) => [...p, { id: "b-" + (Date.now() + 1), sender: "bot", time: formatTime(), text: m.a }]);
         return;
@@ -522,7 +537,7 @@ export default function ApplicantFaqChatbot() {
                   border: isUser ? "none" : "1px solid #e2e8f0",
                 }}
               >
-                {m.text}
+                {String(m.text || '').split(/(https?:\/\/[^\s]+)/g).map((part, idx) => (/^https?:\/\//.test(part) ? <a key={idx} href={part} target="_blank" rel="noopener noreferrer" style={{ color: "#2563eb", textDecoration: "underline", wordBreak: "break-all" }}>{part}</a> : part))}
               </div>
               {m.time && (
                 <span style={{ fontSize: "10.5px", color: "#94a3b8", marginTop: "4px", padding: "0 4px" }}>

@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { api, SERVER_WEB_URL } from '../../services/api'
 import DatePicker from '../../components/common/DatePicker'
 import './Reports.css'
+import { exportActiveReportToSheet } from './exportToSheets'
+import { PesFormA, PesFormB, PesFormC, PesFormD } from './PesoForms'
 
 const statuses = ['Approved', 'Pending', 'Under Review', 'Completed', 'Rejected']
 
@@ -37,6 +39,7 @@ export default function Reports() {
     programs: [],
   })
   const [error, setError] = useState('')
+  const [activeForm, setActiveForm] = useState('summary')
   const load = async () => {
     setError('')
     try {
@@ -63,78 +66,23 @@ export default function Reports() {
           <h3>
             <span className="report-icon">☷</span>Report Filter Options
           </h3>
-          <div className="report-header-actions">
-            <button className="btn secondary" onClick={() => window.open(previewUrl, '_blank')}>
-              View PDF Preview
-            </button>
-            <a className="btn secondary" href={pdfUrl}>
-              Save as PDF
-            </a>
-            <button className="btn primary" onClick={() => window.open(printUrl, '_blank')}>
-              ⎙ Print Official Report
-            </button>
-          </div>
         </div>
-        <div className="report-filter-form">
+        <div className="report-filter-form" style={{ display: "flex", flexDirection: "row", alignItems: "flex-end", justifyContent: "space-between", gap: "12px", flexWrap: "nowrap", width: "100%" }}>
           <DatePicker name="date_from" label="Date From" value={filters.date_from} onChange={update} compact />
           <DatePicker name="date_to" label="Date To" value={filters.date_to} onChange={update} compact />
-          <div className="report-field">
-            <label>Program Module</label>
-            <select name="program_id" value={filters.program_id} onChange={update}>
-              <option value="">-- All Programs --</option>
-              {data.programs.map((program) => (
-                <option key={program.id} value={program.id}>
-                  {program.code} - {program.name}
-                </option>
-              ))}
-            </select>
+          <div className="report-header-actions" style={{ display: "flex", gap: "8px", flexShrink: 0, whiteSpace: "nowrap" }}>
+            <button className="btn secondary" onClick={reset}>
+              Reset Filters
+            </button>
+            <button className="btn primary" onClick={load}>
+              ⌕ Generate Report
+            </button>
           </div>
-          <div className="report-field">
-            <label>Application Status</label>
-            <select name="status" value={filters.status} onChange={update}>
-              <option value="">-- All Statuses --</option>
-              {statuses.map((status) => (
-                <option key={status}>{status}</option>
-              ))}
-            </select>
-          </div>
-        </div>
-        <div className="report-filter-actions">
-          <button className="btn secondary" onClick={reset}>
-            Reset Filters
-          </button>
-          <button className="btn primary" onClick={load}>
-            ⌕ Generate Report
-          </button>
         </div>
       </section>
       {error && <div className="form-error">{error}</div>}
-      <div className="metrics-grid report-metrics">
-        <MetricCard
-          title="Filtered Total"
-          value={data.metrics.total}
-          note="Applications Recorded"
-        />
-        <MetricCard
-          title="GIP Applications"
-          value={data.metrics.gip}
-          note="Govt Internship"
-          tone="stat-gip"
-        />
-        <MetricCard
-          title="Job Placement"
-          value={data.metrics.job}
-          note="Job Referrals"
-          tone="stat-job"
-        />
-        <MetricCard
-          title="SPES Students"
-          value={data.metrics.spes}
-          note="Student Employment"
-          tone="stat-spes"
-        />
-      </div>
-      <section className="panel report-details">
+      
+      <div className="peso-form-tabs"><button className={"peso-tab "+(activeForm==="summary"?"active":"")} onClick={()=>setActiveForm("summary")}>Summary Report</button><button className={"peso-tab "+(activeForm==="A"?"active":"")} onClick={()=>setActiveForm("A")}>PES Form A (Referrals)</button><button className={"peso-tab "+(activeForm==="B"?"active":"")} onClick={()=>setActiveForm("B")}>PES Form B (Placement)</button><button className={"peso-tab "+(activeForm==="C"?"active":"")} onClick={()=>setActiveForm("C")}>PES Form C (Registration)</button><button className={"peso-tab "+(activeForm==="D"?"active":"")} onClick={()=>setActiveForm("D")}>PES Form D (Employers)</button><div style={{marginLeft:'auto',display:'flex',gap:'8px'}}><button className="btn secondary" title="Export to Excel (.xlsx)" aria-label="Export to Excel (.xlsx)" style={{padding:"5px 10px",fontSize:"12.5px",lineHeight:1.2,display:"inline-flex",alignItems:"center",gap:"5px"}} onClick={()=>exportActiveReportToSheet(activeForm,data.applications,data.dateFrom)}>📊 Export</button>{activeForm!=='summary'&&<button className="btn primary" title={"Print Form "+activeForm} aria-label={"Print Form "+activeForm} style={{padding:"5px 10px",fontSize:"12.5px",lineHeight:1.2,display:"inline-flex",alignItems:"center",gap:"5px"}} onClick={()=>window.print()}>⎙ Print</button>}</div></div>{activeForm==="A"&&<PesFormA applications={data.applications} dateFrom={data.dateFrom}/>}{activeForm==="B"&&<PesFormB applications={data.applications} dateFrom={data.dateFrom}/>}{activeForm==="C"&&<PesFormC applications={data.applications} dateFrom={data.dateFrom}/>}{activeForm==="D"&&<PesFormD applications={data.applications} dateFrom={data.dateFrom}/>}{activeForm==="summary"&&<section className="panel report-details">
         <div className="panel-header">
           <h3>
             <span className="report-icon">▦</span>Report Details Summary Data
@@ -199,7 +147,7 @@ export default function Reports() {
             </tbody>
           </table>
         </div>
-      </section>
+      </section>}
     </>
   )
 }
