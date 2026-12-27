@@ -1547,3 +1547,22 @@
     padding: 7px 8px;
   }
 }
+
+/* Keep Admin sidebar beside Employer content with zero overlap */
+.employer-shell {
+  display: flex !important;
+  align-items: stretch;
+}
+.employer-shell .sidebar.peso-neu-sidebar {
+  position: sticky !important;
+  top: 0 !important;
+  left: auto !important;
+  height: 100vh !important;
+  flex: 0 0 236px !important;
+  z-index: 30;
+}
+.employer-shell .employer-main {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  margin-left: 0 !important;
+}

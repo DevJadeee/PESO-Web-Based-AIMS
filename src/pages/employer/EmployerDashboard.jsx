@@ -1,159 +1,30 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { api } from '../../services/api'
-
-const metrics = [
-  ['Total vacancies', 'total', 'Across all statuses', 'teal'],
-  ['Published', 'active', 'Visible to applicants', 'green'],
-  ['Under review', 'pending', 'Awaiting PESO review', 'orange'],
-  ['Applications', 'applicants', 'For your vacancies', 'blue'],
-]
-
-// 1. ADD THIS NEW COMPONENT ABOVE YOUR MAIN DASHBOARD COMPONENT
+import './EmployerDashboard.css'
+const metrics = [['Total Vacancies','total','Across all statuses','blue'],['Published Jobs','active','Live to applicants','green'],['Under Review','pending','Awaiting PESO approval','orange'],['Total Applications','applicants','Candidates received','indigo']]
 function JobTopMatches({ jobId }) {
   const [applicants, setApplicants] = useState([])
   const [loading, setLoading] = useState(true)
-
-  useEffect(() => {
-    fetch(`/api/employer/jobs/${jobId}/top-applicants`)
-      .then(res => res.json())
-      .then(data => {
-        setApplicants(data.topApplicants || [])
-        setLoading(false)
-      })
-      .catch(err => {
-        console.error(err)
-        setLoading(false)
-      })
-  }, [jobId])
-
-  if (loading) return <small style={{ color: '#6b7280', display: 'block', marginTop: '8px' }}>Scanning for matches...</small>
-  if (applicants.length === 0) return null
-
-  return (
-    <div style={{ marginTop: '12px', padding: '10px', backgroundColor: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '6px' }}>
-      <strong style={{ fontSize: '12px', color: '#166534', display: 'block', marginBottom: '6px' }}>
-        ✨ Top AI Matches
-      </strong>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-        {applicants.map(app => (
-          <div key={app.id} style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px' }}>
-            <span style={{ color: '#374151' }}>{app.name}</span>
-            <span style={{ fontWeight: 'bold', color: '#10b981' }}>{app.matchScore}%</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  )
+  useEffect(() => { fetch('/api/employer/jobs/'+jobId+'/top-applicants').then(r=>r.json()).then(d=>{setApplicants(d.topApplicants||[]);setLoading(false)}).catch(()=>setLoading(false)) }, [jobId])
+  if (loading) return <small style={{color:'#64748b',display:'block',marginTop:8}}>Scanning matches...</small>
+  if (!applicants.length) return null
+  return (<div style={{marginTop:10,padding:'9px 10px',background:'#f0fdf4',border:'1px solid #bbf7d0',borderRadius:8}}><strong style={{fontSize:11,color:'#166534',display:'block',marginBottom:4}}>Top AI Matches</strong>{applicants.map(a=>(<div key={a.id} style={{display:'flex',justifyContent:'space-between',fontSize:12}}><span style={{color:'#334155'}}>{a.name}</span><span style={{fontWeight:700,color:'#059669'}}>{a.matchScore}%</span></div>))}</div>)
 }
-
+function TrendLineChart({ series }) {
+  const W=620,H=220,padL=36,padR=16,padT=16,padB=34,maxVal=Math.max(4,...series.flatMap(d=>[d.apps,d.jobs])),xStep=(W-padL-padR)/Math.max(1,series.length-1),yOf=v=>padT+(H-padT-padB)*(1-v/maxVal)
+  const pts=k=>series.map((d,i)=>(padL+i*xStep)+','+yOf(d[k])).join(' ')
+  const area=k=>'M '+padL+','+(H-padB)+' L '+series.map((d,i)=>(padL+i*xStep)+','+yOf(d[k])).join(' L ')+' L '+(padL+(series.length-1)*xStep)+','+(H-padB)+' Z'
+  const ticks=[0,0.25,0.5,0.75,1].map(t=>Math.round(maxVal*t))
+  return (<div className="emp-chart-wrap"><svg viewBox={'0 0 '+W+' '+H} role="img" aria-label="Monthly applications and vacancies line chart"><defs><linearGradient id="empAppsFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#2563eb" stopOpacity="0.24" /><stop offset="100%" stopColor="#2563eb" stopOpacity="0.01" /></linearGradient></defs>{ticks.map((t,idx)=>(<g key={idx}><line x1={padL} y1={yOf(t)} x2={W-padR} y2={yOf(t)} stroke="#e2e8f0" strokeDasharray="3 3" /><text x={padL-8} y={yOf(t)+4} textAnchor="end" fontSize="11" fill="#94a3b8">{t}</text></g>))}<path d={area('apps')} fill="url(#empAppsFill)" /><polyline fill="none" stroke="#2563eb" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" points={pts('apps')} /><polyline fill="none" stroke="#10b981" strokeWidth="2.5" strokeDasharray="5 4" strokeLinecap="round" strokeLinejoin="round" points={pts('jobs')} />{series.map((d,i)=>(<g key={d.label}><circle cx={padL+i*xStep} cy={yOf(d.apps)} r="4.5" fill="#fff" stroke="#2563eb" strokeWidth="2.5"><title>{d.label+': '+d.apps+' applications'}</title></circle><circle cx={padL+i*xStep} cy={yOf(d.jobs)} r="3.5" fill="#10b981"><title>{d.label+': '+d.jobs+' jobs posted'}</title></circle><text x={padL+i*xStep} y={H-10} textAnchor="middle" fontSize="11" fill="#64748b" fontWeight="600">{d.label}</text></g>))}</svg></div>)
+}
 export default function EmployerDashboard({ setPage, isApproved = true, employerProfile }) {
-  const [jobs, setJobs] = useState([])
-  const [candidates, setCandidates] = useState([])
-  const [loading, setLoading] = useState(true)
-  const [loadError, setLoadError] = useState('')
-  const today = new Intl.DateTimeFormat('en-US', {
-    weekday: 'long',
-    month: 'long',
-    day: 'numeric',
-    year: 'numeric',
-  }).format(new Date())
-
-  useEffect(() => {
-    let active = true
-
-    Promise.all([api.employer.jobs(), api.employer.candidates()])
-      .then(([jobResults, candidateResults]) => {
-        if (!active) return
-        setJobs(jobResults)
-        setCandidates(candidateResults.candidates || [])
-      })
-      .catch((error) => {
-        if (active) setLoadError(error.message || 'Unable to load your employer overview.')
-      })
-      .finally(() => {
-        if (active) setLoading(false)
-      })
-
-    return () => { active = false }
-  }, [])
-
-  const counts = {
-    total: jobs.length,
-    active: jobs.filter((job) => job.status === 'approved' && job.active !== false).length,
-    pending: jobs.filter((job) => job.status === 'pending').length,
-    applicants: candidates.length,
-  }
-  const recentJobs = [...jobs]
-    .sort((left, right) => new Date(right.created_at || 0) - new Date(left.created_at || 0))
-    .slice(0, 3)
-  const recentCandidates = candidates.slice(0, 3)
-  const pipelineStages = [
-    ['New', ['submitted', 'new', 'pending']],
-    ['Reviewing', ['under review', 'for review']],
-    ['Interview', ['interview', 'interview scheduled']],
-    ['Decision', ['approved', 'rejected', 'completed', 'hired']],
-  ].map(([label, statuses]) => ({
-    label,
-    count: candidates.filter((candidate) => statuses.includes(String(candidate.applicationStatus).toLowerCase())).length,
-  }))
-  const maxStageCount = Math.max(1, ...pipelineStages.map((stage) => stage.count))
-
-  return (
-    <>
-      <section className="employer-welcome">
-        <div>
-          <span className="employer-eyebrow">{today}</span>
-          <h2>Welcome back, {employerProfile?.name || 'employer'}.</h2>
-          <p>Your hiring activity and vacancy status at a glance.</p>
-        </div>
-      </section>
-      {loadError && <div className="employer-data-error" role="alert">{loadError}</div>}
-      <section className="employer-metrics" aria-label="Hiring overview">
-        {metrics.map(([label, key, note, tone]) => (
-          <article className={`employer-metric ${tone}`} key={label}>
-            <span>{label}</span><strong>{loading ? '—' : counts[key]}</strong><small>{note}</small>
-          </article>
-        ))}
-      </section>
-      <div className="employer-dashboard-grid">
-        <section className="employer-panel response-panel">
-          <div className="employer-panel-heading"><div><span className="employer-eyebrow">Recent activity</span><h3>Latest applicants</h3></div><button className="employer-text-button" onClick={() => setPage('employer-candidates')}>View candidates</button></div>
-          <div className="response-list">
-            {loading ? <p className="employer-dashboard-empty">Loading applicant activity…</p> : recentCandidates.length ? recentCandidates.map((candidate) => (
-              <div className="response-item" key={candidate.applicationId}>
-                <span className="response-dot" />
-                <div><strong>{candidate.name}</strong><small>{candidate.jobTitle}</small></div>
-                <em>{candidate.applicationStatus}</em>
-              </div>
-            )) : <p className="employer-dashboard-empty">No applications have been submitted to your vacancies yet.</p>}
-          </div>
-        </section>
-        <section className="employer-panel">
-          <div className="employer-panel-heading"><div><span className="employer-eyebrow">Application pipeline</span><h3>Hiring progress</h3></div></div>
-          <div className="pipeline-bars">
-            {pipelineStages.map((stage) => <div key={stage.label}><span>{stage.label}<b>{loading ? '—' : stage.count}</b></span><i><em style={{ width: `${stage.count / maxStageCount * 100}%` }} /></i></div>)}
-          </div>
-          <button className="employer-outline-button" onClick={() => setPage('employer-candidates')}>Review candidates</button>
-        </section>
-      </div>
-      <section className="employer-panel employer-list-panel">
-        <div className="employer-panel-heading"><div><span className="employer-eyebrow">Vacancy activity</span><h3>Recent job postings</h3></div><button className="employer-text-button" onClick={() => setPage('employer-jobs')}>Manage vacancies</button></div>
-        <div className="employer-jobs-preview">
-          {loading ? <p className="employer-dashboard-empty">Loading your vacancies…</p> : recentJobs.length ? recentJobs.map((job) => (
-            <div key={job.id}>
-            <span className={`job-status ${job.status === 'approved' ? 'active' : 'review'}`}>{job.status === 'approved' ? 'Published' : job.status}</span>
-            <strong>{job.title}</strong>
-            <small>{job.type || 'Full-time'} · {job.location || 'Location not set'}</small>
-            <small>{candidates.filter((candidate) => Number(candidate.jobId) === Number(job.id)).length} applications</small>
-            
-            {/* 2. PASTE THE NEW TAG RIGHT HERE */}
-            <JobTopMatches jobId={job.id} />
-            
-          </div>
-          )) : <p className="employer-dashboard-empty">You have not posted a vacancy yet.</p>}
-        </div>
-        
-      </section>
-    </>
-  )
+  const [jobs, setJobs] = useState([]), [candidates, setCandidates] = useState([]), [loading, setLoading] = useState(true), [loadError, setLoadError] = useState('')
+  const today = new Intl.DateTimeFormat('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'}).format(new Date())
+  useEffect(()=>{let active=true;Promise.all([api.employer.jobs(),api.employer.candidates()]).then(([j,c])=>{if(!active)return;setJobs(j||[]);setCandidates(c?.candidates||[])}).catch(e=>{if(active)setLoadError(e.message||'Unable to load your employer overview.')}).finally(()=>{if(active)setLoading(false)});return()=>{active=false}},[])
+  const counts={total:jobs.length,active:jobs.filter(j=>j.status==='approved'&&j.active!==false).length,pending:jobs.filter(j=>j.status==='pending').length,applicants:candidates.length}
+  const trendSeries=useMemo(()=>{const now=new Date(),months=Array.from({length:6},(_,i)=>{const d=new Date(now.getFullYear(),now.getMonth()-(5-i),1);return{key:d.getFullYear()+'-'+d.getMonth(),label:d.toLocaleString('en-US',{month:'short'}),apps:0,jobs:0}});jobs.forEach(j=>{const d=j.created_at?new Date(j.created_at):now,m=months.find(x=>x.key===d.getFullYear()+'-'+d.getMonth());if(m)m.jobs+=1});candidates.forEach(c=>{const r=c.appliedAt||c.created_at||c.createdAt,d=r?new Date(r):now,m=months.find(x=>x.key===d.getFullYear()+'-'+d.getMonth());if(m)m.apps+=1});return months},[jobs,candidates])
+  const pipelineStages=[['New',['submitted','new','pending'],'#2563eb'],['Reviewing',['under review','for review'],'#f59e0b'],['Interview',['interview','interview scheduled'],'#6366f1'],['Decision',['approved','rejected','completed','hired'],'#10b981']].map(([label,statuses,color])=>({label,color,count:candidates.filter(c=>statuses.includes(String(c.applicationStatus).toLowerCase())).length}))
+  const maxStage=Math.max(1,...pipelineStages.map(s=>s.count)),recentJobs=[...jobs].sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0)).slice(0,3),recentCandidates=candidates.slice(0,4)
+  const initials=(n='')=>n.split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase()||'A'
+  return (<div className="emp-dash"><section className="emp-hero"><div><span className="emp-hero-eyebrow">{today}</span><h2>Welcome back, {employerProfile?.name||'employer'}.</h2><p>Real-time hiring analytics, applicant trends, and vacancy performance at a glance.</p></div><div className="emp-hero-actions"></div></section>{loadError&&<div className="employer-data-error" role="alert">{loadError}</div>}<section className="emp-kpi-grid">{metrics.map(([label,key,note,tone])=>(<article className={'emp-kpi '+tone} key={label}><div className="emp-kpi-top"><span className="emp-kpi-label">{label}</span><span className="emp-kpi-icon" aria-hidden="true">{key==='total'?'#':key==='active'?'OK':key==='pending'?'...':'*'}</span></div><strong className="emp-kpi-val">{loading?'-':counts[key]}</strong><span className="emp-kpi-note">{note}</span></article>))}</section><div className="emp-charts-grid"><section className="emp-card"><div className="emp-card-head"><div><span>Statistical trend</span><h3>Hiring Activity (Last 6 Months)</h3></div><div className="emp-legend"><span><i style={{background:'#2563eb'}} />Applications</span><span><i style={{background:'#10b981'}} />Jobs Posted</span></div></div><TrendLineChart series={trendSeries} /></section><section className="emp-card"><div className="emp-card-head"><div><span>Application pipeline</span><h3>Hiring Progress</h3></div><button type="button" className="emp-link" onClick={()=>setPage('employer-candidates')}>Review all</button></div><div className="emp-pipeline">{pipelineStages.map(s=>(<div className="emp-pipe-row" key={s.label}><div className="emp-pipe-label"><span>{s.label}</span><span>{loading?'-':s.count}</span></div><div className="emp-pipe-track"><div className="emp-pipe-fill" style={{width:(s.count/maxStage)*100+'%',background:s.color}} /></div></div>))}</div></section></div><div className="emp-bottom-grid"><section className="emp-card"><div className="emp-card-head"><div><span>Recent activity</span><h3>Latest Applicants</h3></div><button type="button" className="emp-link" onClick={()=>setPage('employer-candidates')}>View all</button></div><div className="emp-app-list">{loading?<p className="emp-empty">Loading...</p>:recentCandidates.length?recentCandidates.map(c=>(<div className="emp-app-item" key={c.applicationId}><span className="emp-avatar">{initials(c.name)}</span><div className="emp-app-info"><strong>{c.name}</strong><small>{c.jobTitle}</small></div><span className="emp-pill">{c.applicationStatus}</span></div>)):<p className="emp-empty">No applications submitted yet.</p>}</div></section><section className="emp-card"><div className="emp-card-head"><div><span>Vacancy activity</span><h3>Recent Job Postings</h3></div><button type="button" className="emp-link" onClick={()=>setPage('employer-jobs')}>Manage</button></div><div className="emp-jobs-grid">{loading?<p className="emp-empty">Loading...</p>:recentJobs.length?recentJobs.map(j=>(<div className="emp-job-card" key={j.id}><span className={'job-status '+(j.status==='approved'?'active':'review')}>{j.status==='approved'?'Published':j.status}</span><strong>{j.title}</strong><small>{j.type||'Full-time'} - {j.location||'Location not set'}</small><small>{candidates.filter(c=>Number(c.jobId)===Number(j.id)).length} applications</small><JobTopMatches jobId={j.id} /></div>)):<p className="emp-empty">You have not posted a vacancy yet.</p>}</div></section></div></div>)
 }

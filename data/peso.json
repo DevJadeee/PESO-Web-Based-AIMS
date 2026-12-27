@@ -907,22 +907,6 @@
       "created_at": "2026-12-23T12:51:32.152Z"
     },
     {
-      "id": 2,
-      "recipient_id": 2,
-      "recipient_role": "employer",
-      "recipient_email": "employer@obrakonek.local",
-      "sender_id": 1,
-      "sender_role": "super_admin",
-      "type": "employer_rejected",
-      "title": "Employer Account Update",
-      "message": "Your employer account has not been approved. Please review the account status and details.",
-      "related_type": "employer",
-      "related_id": 2,
-      "action_url": "/employer/verification",
-      "read": true,
-      "created_at": "2026-12-23T13:12:46.787Z"
-    },
-    {
       "id": 3,
       "recipient_id": 21,
       "recipient_role": "employer",

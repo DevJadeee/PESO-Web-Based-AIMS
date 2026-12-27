@@ -1,3 +1,4 @@
+import './EmployerJobs.css'
 import { useEffect, useState } from 'react'
 import { api } from '../../services/api'
 
@@ -21,10 +22,22 @@ const BENEFIT_OPTIONS = [
 ]
 
 export default function EmployerJobs({ newJob = false, setPage, isApproved = true }) {
+  const isSchoolReady = (j) => { if (!j) return false; if (j.schoolReady) return true; const exp = String(j.experience_level || j.experienceLevel || j.experience || '').toLowerCase(); const type = String(j.employment_type || j.employmentType || j.type || '').toLowerCase(); const ben = Array.isArray(j.benefits) ? j.benefits.join(' ').toLowerCase() : String(j.benefits || '').toLowerCase(); const title = String(j.title || '').toLowerCase(); return exp.includes('no experience') || exp.includes('fresh graduate') || exp.includes('entry') || type.includes('ojt') || type.includes('intern') || ben.includes('ojt') || ben.includes('training allowance') || title.includes('ojt') || title.includes('intern'); };
   const [jobs, setJobs] = useState([])
   const [selectedJob, setSelectedJob] = useState(null)
+  const [selectedApplicant, setSelectedApplicant] = useState(null)
   const [search, setSearch] = useState('')
   const [statusFilter, setStatusFilter] = useState('all')
+  const [typeFilter, setTypeFilter] = useState('all')
+  const [sortBy, setSortBy] = useState('newest')
+  const [appliedFilters, setAppliedFilters] = useState({ search: '', status: 'all', type: 'all', from: '', to: '', sort: 'newest' })
+  const applyFilters = () => setAppliedFilters({ search, status: statusFilter, type: typeFilter, from: dateFrom, to: dateTo, sort: sortBy })
+  const resetFilters = () => { setSearch(''); setStatusFilter('all'); setTypeFilter('all'); setDateFrom(''); setDateTo(''); setSortBy('newest'); setAppliedFilters({ search: '', status: 'all', type: 'all', from: '', to: '', sort: 'newest' }); }
+  const [dateFrom, setDateFrom] = useState('')
+  const [dateTo, setDateTo] = useState('')
+  const [activeMatchJob, setActiveMatchJob] = useState(null)
+  const [topMatches, setTopMatches] = useState([])
+  const [matchLoading, setMatchLoading] = useState(false)
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState('')
 
@@ -47,16 +60,20 @@ export default function EmployerJobs({ newJob = false, setPage, isApproved = tru
   if (newJob) return <VacancyForm setPage={setPage} isApproved={isApproved} onCreated={loadJobs} />
 
   const filtered = jobs.filter((job) => {
-    const q = search.toLowerCase()
-    const matchSearch = !q || job.title?.toLowerCase().includes(q) || job.location?.toLowerCase().includes(q)
-    const matchStatus =
-      statusFilter === 'all' ? true :
-        statusFilter === 'approved' ? job.status === 'approved' :
-          statusFilter === 'pending' ? job.status !== 'approved' :
-            statusFilter === 'PESO Verified' ? !!job.schoolReady : true
-    return matchSearch && matchStatus
+    const q = (appliedFilters.search || "").trim().toLowerCase()
+    const matchSearch = !q || String(job.title || "").toLowerCase().includes(q)
+    const matchStatus = appliedFilters.status === "all" ? true : appliedFilters.status === "approved" ? job.status === "approved" : appliedFilters.status === "pending" ? job.status !== "approved" : appliedFilters.status === "PESO Verified" ? isSchoolReady(job) : true
+    const jobType = String(job.employment_type || job.employmentType || job.type || "").toLowerCase()
+    const ft = (appliedFilters.type || "all").toLowerCase()
+    const matchType = ft === "all" || jobType.includes(ft)
+    const rawDate = job.created_at || job.postedAt || job.createdAt
+    const jd = rawDate ? new Date(rawDate) : null
+    const matchFrom = !appliedFilters.from || (jd && jd >= new Date(appliedFilters.from + "T00:00:00"))
+    const matchTo = !appliedFilters.to || (jd && jd <= new Date(appliedFilters.to + "T23:59:59"))
+    return matchSearch && matchStatus && matchType && matchFrom && matchTo
   })
 
+  const loadTopMatches = (job) => { setActiveMatchJob(job); setMatchLoading(true); setTopMatches([]); fetch('/api/employer/jobs/' + job.id + '/top-applicants').then(r => r.json()).then(d => { setTopMatches(d.topApplicants || []); setMatchLoading(false) }).catch(() => setMatchLoading(false)) }
   const counts = {
     total: jobs.length,
     active: jobs.filter((j) => j.status === 'approved').length,
@@ -67,13 +84,12 @@ export default function EmployerJobs({ newJob = false, setPage, isApproved = tru
   return (
     <section className="employer-page-section">
       {/* Page heading */}
-      <div className="employer-page-heading">
+      <div className="ej-header-card"><div className="employer-page-heading">
         <div>
           <span className="employer-eyebrow">Vacancy Management</span>
           <h2>Job Vacancies</h2>
-          <p>Post opportunities, track PESO review status, and manage your candidate pipeline.</p>
-        </div>
-      </div>
+          <p>Post opportunities, track PESO review status, and manage your candidate pipeline.</p></div><button type="button" className="ej-head-cta" onClick={()=>setPage("employer-jobs-new")}>+ Post New Vacancy</button>
+      </div></div>
 
       {/* Metrics row */}
       <div className="employer-metrics" style={{ marginBottom: '22px' }}>
@@ -101,34 +117,22 @@ export default function EmployerJobs({ newJob = false, setPage, isApproved = tru
 
       {/* Search & Filter bar */}
       <div className="employer-vacancy-toolbar">
-        <input
-          aria-label="Search vacancies by title or location"
+        <div className="ej-search-wrap"><svg className="ej-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input
+          aria-label="Search vacancies by job title"
           type="text"
           className="employer-vacancy-search"
-          placeholder="Search titles or locations"
+          placeholder="Search job title..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-        />
+        /></div>
+        <div className="ej-filter-selects"><select className="ej-select" value={typeFilter} onChange={(e)=>setTypeFilter(e.target.value)}><option value="all">All Types</option><option value="full-time">Full-time</option><option value="part-time">Part-time</option><option value="ojt">OJT / Internship</option><option value="contract">Contract / Project</option></select><div className="ej-toolbar-dates"><label className="ej-date-label">From <input type="date" value={dateFrom} onChange={(e)=>setDateFrom(e.target.value)} /></label><label className="ej-date-label">To <input type="date" value={dateTo} onChange={(e)=>setDateTo(e.target.value)} /></label>{(dateFrom||dateTo)&&<button type="button" className="employer-text-button" onClick={() => { setDateFrom(""); setDateTo(""); setAppliedFilters(f => ({ ...f, from: "", to: "" })) }}>Clear</button>}</div></div>
         <div className="employer-vacancy-filters" role="group" aria-label="Filter vacancies">
-          {[
-            { key: 'all', label: `All (${counts.total})` },
-            { key: 'approved', label: `Active (${counts.active})` },
-            { key: 'pending', label: `Review (${counts.pending})` },
-            { key: 'PESO Verified', label: '🎓 School-Ready' },
-          ].map(({ key, label }) => (
-            <button
-              key={key}
-              type="button"
-              aria-pressed={statusFilter === key}
-              onClick={() => setStatusFilter(key)}
-              className={statusFilter === key ? 'active' : ''}
-            >
-              {label}
-            </button>
-          ))}
+          
+          <div className="ej-toolbar-actions"><button type="button" className="ej-btn-refresh" onClick={loadJobs} title="Refresh jobs">↻ Refresh</button> <button type="button" className="ej-btn-apply" onClick={applyFilters}>Apply Filter</button></div>
         </div>
       </div>
 
+      <div className="ej-split"><div>
       {/* Empty state */}
       {loading ? (
         <div className="employer-panel vacancy-list-message" role="status">Loading your job vacancies…</div>
@@ -140,7 +144,7 @@ export default function EmployerJobs({ newJob = false, setPage, isApproved = tru
         </div>
       ) : filtered.length === 0 && (
         <div className="employer-panel" style={{ textAlign: 'center', padding: '48px 24px' }}>
-          <div style={{ fontSize: '40px', marginBottom: '12px' }}>💼</div>
+          <div className="ej-empty-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></div>
           <h3 style={{ color: '#0f2d28', marginBottom: '8px' }}>No vacancies found</h3>
           <p style={{ color: '#79918c', fontSize: '13px', margin: 0 }}>
             {search ? 'No listings match your search.' : 'You haven\'t posted any job vacancies yet.'}
@@ -151,17 +155,17 @@ export default function EmployerJobs({ newJob = false, setPage, isApproved = tru
       {/* Job cards grid */}
       {!loading && !loadError && filtered.length > 0 && (
         <div className="employer-job-cards">
-          {filtered.map((job) => (
+          {filtered.slice().sort((a,b)=>(new Date(b.created_at||b.postedAt||b.createdAt||0)-new Date(a.created_at||a.postedAt||a.createdAt||0))||((Number(b.id)||0)-(Number(a.id)||0))).map((job)=> (
             <article
-              className="employer-job-card"
+              className={activeMatchJob?.id===job.id?"employer-job-card ej-job-selected":"employer-job-card"}
               key={job.id}
-              onClick={() => setSelectedJob(job)}
+              onClick={() => loadTopMatches(job)}
               style={{ cursor: 'pointer', display: 'flex', flexDirection: 'column' }}
             >
             {/* Card top: status badge + applicant count */}
             <div className="employer-job-card-top">
-              <span className={`job-status ${job.status === 'approved' ? 'active' : 'review'}`}>
-                {job.status === 'approved' ? '● Active' : '◌ Under Review'}
+              <span className={job.status==='approved'?'ej-peso-badge':'job-status review'}>
+                {job.status==='approved'?'PESO Approved':'Under Review'}
               </span>
               <span style={{ fontSize: '11px', color: '#79918c', fontWeight: 700 }}>
                 {Number(job.applicants) || 0} applicants
@@ -169,7 +173,7 @@ export default function EmployerJobs({ newJob = false, setPage, isApproved = tru
             </div>
 
             {/* Title & meta */}
-            <h3>{job.title}</h3>
+            <h3>{job.title}</h3>{job.created_at&&<p className="ej-posted-date">Posted {new Date(job.created_at).toLocaleDateString("en-PH",{month:"short",day:"numeric",year:"numeric"})}</p>}
             <p style={{ marginBottom: '6px' }}>
               {job.type} · {job.location}
             </p>
@@ -188,9 +192,9 @@ export default function EmployerJobs({ newJob = false, setPage, isApproved = tru
                   {job.workMode}
                 </span>
               )}
-              {job.schoolReady && (
-                <span style={{ background: '#fef9e7', color: '#a35b05', padding: '3px 8px', borderRadius: '6px', fontSize: '10px', fontWeight: 700 }}>
-                  🎓 School-Ready
+              {isSchoolReady(job) && (
+                <span className="ej-school-badge" style={{ background: '#fef9e7', color: '#a35b05', padding: '3px 8px', borderRadius: '6px', fontSize: '10px', fontWeight: 700 }}>
+                  School-Ready ({jobs.filter(isSchoolReady).length})
                 </span>
               )}
             </div>
@@ -217,21 +221,20 @@ export default function EmployerJobs({ newJob = false, setPage, isApproved = tru
                 )}
               </span>
               <button
-                className="employer-text-button"
-                type="button"
-                onClick={(e) => { e.stopPropagation(); setSelectedJob(job) }}
+                type="button" className="ej-view-apps-btn" onClick={(e)=>{e.stopPropagation();setPage("employer-candidates")}}
               >
-                View details →
-              </button>
+                View Applicants</button>
             </div>
             </article>
           ))}
         </div>
       )}
 
+      </div><aside className="ej-side-panel"><div className="ej-side-head"><span>Semantic Applicant Matching</span><h3>{activeMatchJob?"Top 5 Matches: "+activeMatchJob.title:"Top 5 Applicant Matches"}</h3><small>{activeMatchJob?"Ranked across all web applicants by resume relevance":"Click any posted job card to view its Top 5 matched applicants."}</small></div>{!activeMatchJob?<div className="ej-idle-preview"><div className="ej-idle-row"><span className="ej-idle-dot">#1</span><div className="ej-idle-bar"/><span className="ej-idle-pill">Match %</span></div><div className="ej-idle-row"><span className="ej-idle-dot">#2</span><div className="ej-idle-bar"/><span className="ej-idle-pill">Match %</span></div><div className="ej-idle-row"><span className="ej-idle-dot">#3</span><div className="ej-idle-bar"/><span className="ej-idle-pill">Match %</span></div><small style={{color:"#64748b",fontSize:11,marginTop:4}}>Select a job on the left to rank all registered jobseekers by resume relevance.</small></div>:matchLoading?<p style={{color:'#64748b',fontSize:13}}>Ranking applicants by resume relevance...</p>:topMatches.length===0?<p style={{color:'#64748b',fontSize:13}}>No matching resumes found yet.</p>:<div className="ej-match-list">{topMatches.map((app,i)=>(<div className="ej-match-card" key={app.id} style={{cursor:"pointer"}} onClick={()=>setSelectedApplicant(app)}><span className="ej-rank">{i+1}</span><div className="ej-match-body"><div className="ej-match-top"><strong>{app.name}</strong><span className="ej-score">{app.matchScore}%</span></div><div className="ej-match-meta">{app.current_title||"Applicant"} - {app.email}</div>{app.matchedTerms?.length>0&&<div className="ej-terms">{app.matchedTerms.slice(0,5).map((t)=><span className="ej-term" key={t}>{t}</span>)}</div>}</div></div>))}</div>}</aside></div>
       {/* Detail Modal */}
       {selectedJob && (
         <JobDetailModal job={selectedJob} onClose={() => setSelectedJob(null)} />
+      
       )}
     </section>
   )
@@ -245,6 +248,8 @@ function VacancyForm({ setPage, isApproved = true, onCreated }) {
   const [activeTemplates, setActiveTemplates] = useState([])
   const [excludedSkills, setExcludedSkills] = useState([])
   const [title, setTitle] = useState('')
+  const [selectedCategory, setSelectedCategory] = useState('Administrative & Clerical')
+  const [customCategory, setCustomCategory] = useState('')
   const [skillInput, setSkillInput] = useState('')
   const [benefits, setBenefits] = useState(['Mandatory Benefits (SSS, PhilHealth, Pag-IBIG)'])
   const [benefitOptions, setBenefitOptions] = useState(BENEFIT_OPTIONS)
@@ -254,6 +259,43 @@ function VacancyForm({ setPage, isApproved = true, onCreated }) {
   const [salaryRate, setSalaryRate] = useState('day')
   const [error, setError] = useState('')
   const [submitting, setSubmitting] = useState(false)
+  const [step, setStep] = useState(1)
+  const validateStep = (targetStep) => {
+    const form = document.querySelector(".employer-form");
+    if (!form) return true;
+    form.querySelectorAll("[data-missing]").forEach((el) => { el.removeAttribute("data-missing"); el.style.borderColor = ""; el.style.boxShadow = ""; });
+    const sections = form.querySelectorAll(".employer-form-section");
+    const maxCheck = Math.min(targetStep - 1, sections.length);
+    const missing = [];
+    let firstStep = null;
+    for (let st = 1; st <= maxCheck; st++) {
+      const sec = sections[st - 1];
+      if (!sec) continue;
+      const controls = sec.querySelectorAll("input:not([type='checkbox']):not([type='radio']):not([type='hidden']):not([type='button']):not([type='submit']), select, textarea");
+      controls.forEach((el) => {
+        if (el.disabled) return;
+        const val = String(el.value || "").trim();
+        if (!val) {
+          const rawLbl = (el.closest("label")?.textContent || el.closest(".wide")?.querySelector("label, .field-label")?.textContent || el.placeholder || el.name || "").replace(/\*/g, "").trim();
+          const lbl = (rawLbl.length <= 3 || /^to$/i.test(rawLbl)) ? (el.placeholder || el.name || "Required field").replace(/^min/i, "Minimum ").replace(/^max/i, "Maximum ").trim() : rawLbl.slice(0, 40);
+          if (!missing.includes(lbl)) missing.push(lbl);
+          if (!firstStep) firstStep = st;
+          el.setAttribute("data-missing", "1");
+          el.style.borderColor = "#dc2626";
+          el.style.boxShadow = "0 0 0 3px rgba(220,38,38,0.15)";
+        }
+      });
+    }
+    if (missing.length > 0) {
+      setError(`⚠️ Please fill out all fields before proceeding: ${missing.join(", ")}.`);
+      if (firstStep && firstStep !== step) setStep(firstStep);
+      return false;
+    }
+    setError("");
+    return true;
+  };
+
+  const totalSteps = 4
 
   const skills = Array.from(new Set([
     ...manualSkills,
@@ -297,7 +339,10 @@ function VacancyForm({ setPage, isApproved = true, onCreated }) {
   const submit = async (e) => {
     e.preventDefault()
     if (!isApproved) { setError('Account pending PESO approval — cannot post vacancies.'); return }
+    if (!validateStep(5)) return;
     const f = new FormData(e.currentTarget)
+    const confirmed = window.confirm('Are you sure you want to submit this job vacancy for PESO approval?')
+    if (!confirmed) return
 
     const minSal = f.get('minSalary')
     const maxSal = f.get('maxSalary')
@@ -315,7 +360,7 @@ function VacancyForm({ setPage, isApproved = true, onCreated }) {
     try {
       await api.employer.createJob({
         title: f.get('title'),
-        category: f.get('category'),
+        category: selectedCategory === 'Others' ? (customCategory.trim() || 'Others') : selectedCategory,
         type: f.get('type'),
         workMode: f.get('workMode'),
         location: f.get('location'),
@@ -330,6 +375,7 @@ function VacancyForm({ setPage, isApproved = true, onCreated }) {
         skills,
         benefits,
       })
+      window.alert('Success! Your job vacancy has been submitted for PESO approval.')
       if (onCreated) onCreated()
       setPage('employer-jobs')
     } catch (err) {
@@ -341,68 +387,45 @@ function VacancyForm({ setPage, isApproved = true, onCreated }) {
 
   // Minimum wage compliance check (Region 1 = ₱455/day)
   const minSalInput = document.querySelector?.('input[name="minSalary"]')?.value
-  const wageOk = isSalaryNeg || salaryRate !== 'day' || !minSalInput || Number(minSalInput) >= 455
+  const wageOk = isSalaryNeg || salaryRate !== 'day' || !minSalInput || Number(minSalInput) >= 505
 
   return (
     <section className="employer-page-section">
-      <div className="employer-page-heading">
-        <div>
-          <span className="employer-eyebrow">Create Opportunity</span>
-          <h2>Post a Job Vacancy</h2>
-          <p>Your posting will appear in the applicant console after PESO approval.</p>
-        </div>
-        <button className="employer-text-button" onClick={() => setPage('employer-jobs')}>
-          ← Cancel
-        </button>
-      </div>
+      <div className="ej-header-card ej-form-header-card"><div className="employer-page-heading"><div><span className="employer-eyebrow">Create Opportunity</span><h2>Post a Job Vacancy</h2><p>Your posting will appear in the applicant console after PESO approval.</p></div></div></div>
 
       {!isApproved && (
         <div className="form-error" style={{ marginBottom: '20px' }}>
           <strong>Action Blocked:</strong> Your employer account is waiting for PESO approval. Posting requires an approved account.
         </div>
       )}
-      {error && <div className="form-error" style={{ marginBottom: '20px' }}>{error}</div>}
+      
+
+      <div style={{ maxWidth: "100%", margin: "0 auto 12px", background: "#fff", border: "1px solid #e2e8f0", borderRadius: "14px", boxShadow: "0 4px 14px rgba(15,23,42,0.05)", padding: "12px 18px" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px", fontSize: "11px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", color: "#111827" }}>
+          <span>Step {step} of {totalSteps}</span>
+          <span>{Math.round((step / totalSteps) * 100)}% Complete</span>
+        </div>
+        <div style={{ width: "100%", height: "8px", background: "#e5e7eb", border: "none", borderRadius: "999px", overflow: "hidden" }}>
+          <div style={{ width: `${(step / totalSteps) * 100}%`, height: "100%", background: "linear-gradient(90deg, #4f46e5, #6366f1)", borderRadius: "999px", transition: "width 0.3s ease" }} />
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "6px", marginTop: "8px" }}>
+          {["01 Role", "02 Compensation", "03 Skills", "04 Description"].map((lbl, idx) => {
+            const num = idx + 1;
+            const active = step === num;
+            const done = step > num;
+            return (
+              <button key={lbl} type="button" onClick={() => { if (num > step && !validateStep(num)) return; setStep(num); }} style={{ all: "unset", boxSizing: "border-box", textAlign: "center", padding: "4px 2px", fontSize: "10px", fontWeight: active || done ? 700 : 500, textTransform: "uppercase", letterSpacing: "0.04em", border: active ? "1px solid #4f46e5" : done ? "1px solid #c7d2fe" : "1px solid #e2e8f0", borderRadius: "8px", background: active ? "#4f46e5" : done ? "#eef2ff" : "#f8fafc", color: active ? "#fff" : done ? "#4338ca" : "#64748b", padding: "6px 4px", cursor: "pointer" }}>
+                {done ? `✓ ${lbl}` : lbl}
+              </button>
+            );
+          })}
+        </div>
+      </div>
 
       <form className="employer-form" onSubmit={submit}>
 
-        {/* ── Quick-start templates ── */}
-        <div className="employer-form-section employer-form-templates">
-          <div className="employer-form-section-heading">
-            <span className="employer-form-step">Start</span>
-            <h3>Quick-start templates</h3>
-          </div>
-          <p style={{ color: '#79918c', fontSize: '12px', marginBottom: '14px', marginTop: '-10px' }}>
-            Click a template to auto-fill common skill sets for that role.
-          </p>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-            {SKILL_PRESETS.map((p) => {
-              const applied = activeTemplates.includes(p.label)
-              return (
-                <button
-                  key={p.label}
-                  type="button"
-                  aria-pressed={applied}
-                  onClick={() => toggleTemplate(p)}
-                  style={{
-                    padding: '7px 14px',
-                    border: `1px solid ${applied ? '#0f766e' : '#b9d2cc'}`,
-                    borderRadius: '8px',
-                    background: applied ? '#eaf7f2' : '#f4fbf8',
-                    color: '#0f6b5e',
-                    fontSize: '11px',
-                    fontWeight: 800,
-                    cursor: 'pointer',
-                  }}
-                >
-                  {applied ? '✓ ' : '+ '}{p.label}
-                </button>
-              )
-            })}
-          </div>
-        </div>
-
         {/* ── Section 2: Role Details ── */}
-        <div className="employer-form-section">
+        <div className="employer-form-section" style={{ display: step === 1 ? "block" : "none" }}>
           <div className="employer-form-section-heading">
             <span className="employer-form-step">01</span>
             <h3>Role information</h3>
@@ -422,7 +445,7 @@ function VacancyForm({ setPage, isApproved = true, onCreated }) {
 
             <label>
               Industry / Category
-              <select name="category" disabled={!isApproved}>
+              <select name="category" value={selectedCategory} onChange={(e) => setSelectedCategory(e.target.value)} disabled={!isApproved}>
                 <option>Administrative &amp; Clerical</option>
                 <option>Information Technology</option>
                 <option>Customer Service &amp; BPO</option>
@@ -433,7 +456,20 @@ function VacancyForm({ setPage, isApproved = true, onCreated }) {
                 <option>Skilled Trades &amp; Maintenance</option>
                 <option>Education &amp; Training</option>
                 <option>Internship &amp; OJT Placement</option>
+                <option value="Others">Others (Please specify)</option>
               </select>
+              {selectedCategory === "Others" && (
+                <input
+                  type="text"
+                  name="customCategory"
+                  value={customCategory}
+                  onChange={(e) => setCustomCategory(e.target.value)}
+                  required
+                  disabled={!isApproved}
+                  placeholder="Type industry or category..."
+                  style={{ marginTop: "8px" }}
+                />
+              )}
             </label>
 
             <label>
@@ -469,7 +505,7 @@ function VacancyForm({ setPage, isApproved = true, onCreated }) {
         </div>
 
         {/* ── Section 3: Compensation & Qualifications ── */}
-        <div className="employer-form-section">
+        <div className="employer-form-section" style={{ display: step === 2 ? "block" : "none" }}>
           <div className="employer-form-section-heading">
             <span className="employer-form-step">02</span>
             <h3>Compensation &amp; qualifications</h3>
@@ -497,7 +533,7 @@ function VacancyForm({ setPage, isApproved = true, onCreated }) {
                   <input
                     name="minSalary"
                     type="number"
-                    placeholder="Min (e.g. 455)"
+                    placeholder="Min (e.g. 505)"
                     disabled={!isApproved}
                     style={{ flex: 1, padding: '11px 12px', border: '1px solid #d5e4df', borderRadius: '8px', background: '#fbfdfc', font: 'inherit', fontSize: '12px' }}
                   />
@@ -534,8 +570,8 @@ function VacancyForm({ setPage, isApproved = true, onCreated }) {
                   color: wageOk ? '#24804f' : '#8c5705',
                 }}>
                   {wageOk
-                    ? '✓ Salary appears compliant with Region 1 minimum wage (₱455/day).'
-                    : '⚠ Salary may be below Region 1 daily minimum wage (₱455). PESO may flag this during review.'}
+                    ? '✓ Salary appears compliant with Region 1 minimum wage (₱505–₱545/day, WO No. RB I-25).'
+                    : '⚠ Salary may be below Region 1 daily minimum wage (₱505–₱545/day, WO No. RB I-25). PESO may flag this during review.'}
                 </div>
               )}
             </div>
@@ -564,15 +600,11 @@ function VacancyForm({ setPage, isApproved = true, onCreated }) {
         </div>
 
         {/* ── Section 4: Skills ── */}
-        <div className="employer-form-section">
+        <div className="employer-form-section" style={{ display: step === 3 ? "block" : "none" }}>
           <div className="employer-form-section-heading">
             <span className="employer-form-step">03</span>
             <h3>Required skills</h3>
           </div>
-          <p style={{ color: '#79918c', fontSize: '12px', marginBottom: '14px', marginTop: '-10px' }}>
-            Add skill tags to match candidates via the PESO AI matching engine.
-          </p>
-
           {/* Active skill chips */}
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '7px', marginBottom: '12px', minHeight: '34px' }}>
             {skills.length === 0 && (
@@ -656,7 +688,7 @@ function VacancyForm({ setPage, isApproved = true, onCreated }) {
         </div>
 
         {/* ── Section 5: Job Description ── */}
-        <div className="employer-form-section">
+        <div className="employer-form-section" style={{ display: step === 4 ? "block" : "none" }}>
           <div className="employer-form-section-heading">
             <span className="employer-form-step">04</span>
             <h3>Role description &amp; duties</h3>
@@ -775,22 +807,23 @@ function VacancyForm({ setPage, isApproved = true, onCreated }) {
         </div>
 
         {/* Actions */}
-        <div className="employer-form-actions" style={{ paddingTop: '8px', gap: '12px' }}>
-          <button
-            type="button"
-            className="employer-outline-button"
-            onClick={() => setPage('employer-jobs')}
-          >
-            Cancel
-          </button>
-          <button
-            className="employer-primary"
-            type="submit"
-            disabled={!isApproved || submitting}
-            style={(!isApproved || submitting) ? { opacity: 0.6, cursor: 'not-allowed' } : {}}
-          >
-            {submitting ? 'Submitting…' : 'Submit for PESO approval'}
-          </button>
+        {error && (
+          <div data-step-warning="1" role="alert" style={{ marginTop: "16px", padding: "10px 14px", borderRadius: "10px", background: "#fef2f2", border: "1px solid #fecaca", color: "#b91c1c", fontSize: "13px", fontWeight: 600, display: "flex", alignItems: "center", gap: "8px" }}>
+            {error}
+          </div>
+        )}
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "8px", paddingTop: "14px", marginTop: "14px", borderTop: "1px solid #f1f5f9", paddingTop: "20px", marginTop: "24px" }}>
+          <button type="button" onClick={() => { if (window.confirm("Are you sure you want to cancel? Your unsaved changes will be lost.")) setPage("employer-jobs"); }} style={{ all: "unset", boxSizing: "border-box", display: "inline-flex", alignItems: "center", justifyContent: "center", height: "36px", padding: "0 16px", fontSize: "13px", fontWeight: 600, borderRadius: "9px", border: "1px solid #cbd5e1", background: "#ffffff", color: "#334155", cursor: "pointer", whiteSpace: "nowrap" }}>Cancel</button>
+          <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+            {step > 1 && (
+              <button type="button" onClick={() => setStep(step - 1)} style={{ all: "unset", boxSizing: "border-box", display: "inline-flex", alignItems: "center", justifyContent: "center", height: "36px", padding: "0 16px", fontSize: "13px", fontWeight: 600, borderRadius: "9px", border: "1px solid #cbd5e1", background: "#ffffff", color: "#334155", cursor: "pointer", whiteSpace: "nowrap" }}>← Back</button>
+            )}
+            {step < totalSteps ? (
+              <button type="button" onClick={() => { if (!validateStep(step + 1)) return; setStep(step + 1); }} style={{ all: "unset", boxSizing: "border-box", display: "inline-flex", alignItems: "center", justifyContent: "center", height: "36px", padding: "0 18px", fontSize: "13px", fontWeight: 600, borderRadius: "9px", border: "1px solid #4f46e5", background: "#4f46e5", color: "#ffffff", boxShadow: "0 2px 6px rgba(79,70,229,0.25)", cursor: "pointer", whiteSpace: "nowrap" }}>Next →</button>
+            ) : (
+              <button type="submit" disabled={!isApproved || submitting} style={{ all: "unset", boxSizing: "border-box", display: "inline-flex", alignItems: "center", justifyContent: "center", height: "36px", padding: "0 18px", fontSize: "13px", fontWeight: 600, borderRadius: "9px", border: "1px solid #4f46e5", background: "#4f46e5", color: "#ffffff", boxShadow: "0 2px 6px rgba(79,70,229,0.25)", cursor: (!isApproved || submitting) ? "not-allowed" : "pointer", opacity: (!isApproved || submitting) ? 0.6 : 1, whiteSpace: "nowrap" }}>{submitting ? "Submitting…" : "Submit for PESO approval"}</button>
+            )}
+          </div>
         </div>
       </form>
     </section>
@@ -868,9 +901,9 @@ function JobDetailModal({ job, onClose, isPreview = false }) {
             <span className={`job-status ${job.status === 'approved' ? 'active' : 'review'}`}>
               {job.status === 'approved' ? '● Active & Verified' : '◌ Under PESO Review'}
             </span>
-            {job.schoolReady && (
-              <span style={{ display: 'inline-flex', padding: '5px 8px', borderRadius: '99px', background: 'rgba(233,185,73,.25)', color: '#f5d67d', fontSize: '9px', fontWeight: 800 }}>
-                🎓 School-Ready OJT
+            {isSchoolReady(job) && (
+              <span className="ej-school-badge" style={{ display: 'inline-flex', padding: '5px 8px', borderRadius: '99px', background: 'rgba(233,185,73,.25)', color: '#f5d67d', fontSize: '9px', fontWeight: 800 }}>
+                School-Ready ({jobs.filter(isSchoolReady).length}) OJT
               </span>
             )}
             {job.workMode && (
