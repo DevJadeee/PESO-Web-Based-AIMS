@@ -65,6 +65,9 @@ export const api = {
   },
   employer: {
     profile: () => request('/api/employer/profile'),
+    updateProfile: (payload) => request('/api/employer/profile', { method: 'PUT', body: JSON.stringify(payload) }),
+    updateSecurity: (payload) => request('/api/employer/settings/security', { method: 'PATCH', body: JSON.stringify(payload) }),
+    publicProfile: ({ email = '', name = '' }) => request('/api/employers/public?email=' + encodeURIComponent(email) + '&name=' + encodeURIComponent(name)),
     register: (payload) => request('/api/employer/register-account', { method: 'POST', body: JSON.stringify(payload) }),
     jobs: () => request('/api/employer/jobs'),
     candidates: () => request('/api/employer/candidates'),

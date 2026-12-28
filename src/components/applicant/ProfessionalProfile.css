@@ -1,8 +1,16 @@
 /* === PESO Agoo Applicant Profile — Executive Dossier Theme === */
+.applicant-portal .applicant-profile-page.pro-dossier-page,
+.applicant-portal .applicant-profile-page.pro-dossier-page,
 .pro-dossier-page {
   display: grid;
   gap: 22px;
   font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding-left: 40px;
+  padding-right: 4px;
+  box-sizing: border-box;
 }
 
 .pro-dossier-topbar {
@@ -231,6 +239,8 @@
 
 /* --- Section Cards --- */
 .pro-section-card {
+  width: 100%;
+  box-sizing: border-box;
   padding: 24px;
   border-radius: 16px;
   border: 1px solid #e2e8f0;
@@ -495,14 +505,15 @@
 }
 
 /* --- Skill Pills --- */
+.applicant-portal .pro-skill-pills span,
 .pro-skill-pills span {
   background: #eff6ff;
   color: #1e3a8a;
   border: 1px solid #bfdbfe;
   font-weight: 600;
-  font-size: 12.5px;
-  padding: 5px 12px;
   border-radius: 999px;
+  font-size: 14px !important;
+  padding: 7px 14px !important;
 }
 
 /* --- Right Rail: Profile Strength & Account --- */
@@ -521,7 +532,7 @@
 }
 
 .pro-strength-bar {
-  width: 100%;
+  width: 100% !important;
   height: 10px;
   background: #e2e8f0;
   border-radius: 999px;
@@ -564,6 +575,9 @@
 .pro-profile-editor {
   display: grid;
   gap: 20px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .pro-editor-card {
@@ -745,3 +759,47 @@
 .pro-dossier-main .pro-code-chip{background:rgba(255,255,255,0.16) !important;color:#ffffff !important;border:1px solid rgba(255,255,255,0.28) !important;}
 .pro-dossier-main .pro-photo-btn{background:#ffffff !important;color:#0f172a !important;border:1px solid #cbd5e1 !important;}
 .pro-dossier-main .pro-photo-remove-btn{color:#fecaca !important;}
+
+/* --- Account Access Card Sizing --- */
+.applicant-portal .pro-dossier-sidebar .applicant-account-panel:not(.pro-strength-card) {
+  padding: 20px !important;
+}
+.applicant-portal .pro-dossier-sidebar .applicant-account-panel:not(.pro-strength-card) .eyebrow {
+  font-size: 11px !important;
+}
+.applicant-portal .pro-dossier-sidebar .applicant-account-panel:not(.pro-strength-card) h3,
+.applicant-portal .pro-dossier-sidebar .applicant-account-panel:not(.pro-strength-card) h4 {
+  font-size: 18px !important;
+  margin: 4px 0 6px !important;
+}
+.applicant-portal .pro-dossier-sidebar .applicant-account-panel:not(.pro-strength-card) > p {
+  font-size: 13.5px !important;
+  line-height: 1.45 !important;
+}
+.applicant-portal .pro-dossier-sidebar .applicant-account-email {
+  padding: 10px 12px !important;
+  font-size: 13.5px !important;
+}
+.applicant-portal .pro-dossier-sidebar .applicant-account-email span {
+  font-size: 11.5px !important;
+}
+.applicant-portal .pro-dossier-sidebar .applicant-account-email strong {
+  font-size: 13.5px !important;
+  word-break: break-word;
+}
+.applicant-portal .pro-dossier-sidebar .applicant-account-panel:not(.pro-strength-card) button {
+  font-size: 13.5px !important;
+  padding: 9px 14px !important;
+}
+
+/* --- Top Header Container --- */
+.applicant-portal .pro-dossier-topbar {
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 16px !important;
+  padding: 20px 24px !important;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04) !important;
+  align-items: center !important;
+  margin-top: 28px !important;
+  margin-bottom: 4px !important;
+}

@@ -1,3 +1,4 @@
+import AgencyProfileModal from '../../components/applicant/AgencyProfileModal'
 import ApplicantFaqChatbot from "../../components/ApplicantFaqChatbot";
 import RevisionResubmittedModal from "../../components/RevisionResubmittedModal";
 import ApplicationSentModal from "../../components/ApplicationSentModal";
@@ -854,6 +855,8 @@ export default function ApplicantDashboard({ mode = 'dashboard', jobId, onNaviga
 
 function JobCard({ job, onOpen, onExplain, showExplain, showMatchScore, rank, isTopFiveMode }) {
   const matchedSkills = Array.isArray(job.matched) ? job.matched : []
+  const [showCardAgency, setShowCardAgency] = useState(false)
+  const [showAgency, setShowAgency] = useState(false)
   const score = Math.max(0, Math.min(100, Number(job.score) || 0))
   const isTopOne = isTopFiveMode && rank === 1
   const tier = score >= 75 ? 'high' : score >= 45 ? 'medium' : 'low'
@@ -872,7 +875,7 @@ function JobCard({ job, onOpen, onExplain, showExplain, showMatchScore, rank, is
         </div>
         <div className="top5-card-body">
           <h4 className="top5-job-title">{job.title}</h4>
-          <p className="top5-job-meta"><strong>{job.employer}</strong> · {job.location}</p>
+          <p className="top5-job-meta"><button type="button" className="agency-inline-link" onClick={(e)=>{e.stopPropagation();setShowCardAgency(true)}}>{job.employer}</button> · {job.location}</p>
           {job.salary && <p className="top5-job-salary">{job.salary}</p>}
           {showMatchScore && (<div className="top5-progress-wrap"><div className="top5-progress-labels"><span>Profile Compatibility</span><span>{matchedSkills.length} of {(job.skills || []).length} key skills matched</span></div><div className="top5-progress-track"><div className={`top5-progress-fill tier-${tier}`} style={{ width: `${score}%` }} /></div></div>)}
           <div className="skill-list top5-skill-list">{(job.skills || []).map((skill) => (<span className={matchedSkills.includes(skill) ? 'matched' : ''} key={skill}>{matchedSkills.includes(skill) && '✓ '}{skill}</span>))}</div>
@@ -882,6 +885,7 @@ function JobCard({ job, onOpen, onExplain, showExplain, showMatchScore, rank, is
           {showMatchScore ? (<button className="text-button" type="button" onClick={onExplain}>{showExplain ? 'Hide match breakdown' : 'Why this match?'}</button>) : <span />}
           <button className="btn primary" type="button" onClick={onOpen}>View & Apply <span>→</span></button>
         </div>
+{showCardAgency ? <AgencyProfileModal email={job.employer_email} name={job.employer} onClose={() => setShowCardAgency(false)} onSelectJob={(clickedJob) => onOpen(clickedJob)} /> : null}
       </article>
     )
   }
@@ -905,7 +909,7 @@ function JobCard({ job, onOpen, onExplain, showExplain, showMatchScore, rank, is
 
         <h4>{job.title}</h4>
         <p className="job-employer">
-          {job.employer} · {job.location}
+          <button type="button" className="agency-inline-link" onClick={(e)=>{e.stopPropagation();setShowCardAgency(true)}}>{job.employer}</button> · {job.location}
         </p>
         <p className="job-salary">{job.salary}</p>
 
@@ -940,6 +944,7 @@ function JobCard({ job, onOpen, onExplain, showExplain, showMatchScore, rank, is
           </button>
         </div>
       </div>
+      {showCardAgency ? <AgencyProfileModal email={job.employer_email} name={job.employer} onClose={() => setShowCardAgency(false)} onSelectJob={(clickedJob) => onOpen(clickedJob)} /> : null}
     </article>
   )
 }

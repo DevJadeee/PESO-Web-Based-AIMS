@@ -49,9 +49,9 @@ export default function ApplicantMessages({ profile = {}, applications = [] }) {
             const last = t.messages[t.messages.length - 1]
             return (
               <button key={t.id} type="button" className={t.id === current?.id ? "peso-thread-btn active" : "peso-thread-btn"} onClick={function(){ setActiveId(t.id) }}>
-                <div className="peso-msg-av"><img src="/peso-logo.svg" alt="PESO" className="peso-av-img" /><span className="peso-msg-online" /></div>
+                <div className="peso-msg-av">{t.threadKey==="employer"||String(t.id||"").startsWith("employer:")?(t.employerLogo||t.logo?<img src={t.employerLogo||t.logo} alt={t.employerName||t.title||"Employer"} className="peso-av-img" />:<span style={{fontWeight:700,fontSize:13}}>{String(t.employerName||t.title||"E").slice(0,2).toUpperCase()}</span>):<img src="/peso-logo.svg" alt="PESO" className="peso-av-img" />}<span className="peso-msg-online" /></div>
                 <div className="peso-thread-meta">
-                  <div className="peso-thread-top"><strong>{t.title}</strong><time>{last ? fmtShort(last.createdAt) : ""}</time></div>
+                  <div className="peso-thread-top"><strong>{(t.threadKey==="employer"||String(t.id||"").startsWith("employer:"))?(t.employerName||t.title||"Employer"):t.title}</strong><time>{last ? fmtShort(last.createdAt) : ""}</time></div>
                   <p className="peso-thread-prev">{last ? last.text : t.subtitle}</p>
                 </div>
               </button>
@@ -62,7 +62,7 @@ export default function ApplicantMessages({ profile = {}, applications = [] }) {
       <div className="peso-msg-main">
         <div className="peso-chat-head">
           <div className="peso-chat-title">
-            <div className="peso-msg-av"><img src="/peso-logo.svg" alt="PESO" className="peso-av-img" /><span className="peso-msg-online" /></div>
+            <div className="peso-msg-av">{current?.threadKey==="employer"||String(current?.id||"").startsWith("employer:")?(current?.employerLogo||current?.logo?<img src={current.employerLogo||current.logo} alt={current.employerName||current.title||"Employer"} className="peso-av-img" />:<span style={{fontWeight:700,fontSize:13}}>{String(current?.employerName||current?.title||"E").slice(0,2).toUpperCase()}</span>):<img src="/peso-logo.svg" alt="PESO" className="peso-av-img" />}<span className="peso-msg-online" /></div>
             <div>
               <h3>{current?.title} <span className="peso-verified">{current?.badge || "PESO Admin"}</span></h3>
               <p className="peso-chat-sub">● Active · Direct line to PESO Agoo Municipal Admin</p>
@@ -80,7 +80,7 @@ export default function ApplicantMessages({ profile = {}, applications = [] }) {
               <div key={m.id} style={{ display: "flex", flexDirection: "column" }}>
                 {showDay && <div className="peso-date-pill">{dayKey}</div>}
                 <div className={isMe ? "peso-bubble-row me" : "peso-bubble-row admin"}>
-                  {!isMe && <div className="peso-mini-av peso-logo-av"><img src="/peso-logo.svg" alt="PESO" className="peso-av-img" /></div>}
+                  {!isMe && <div className="peso-mini-av peso-logo-av">{current?.threadKey==="employer"||String(current?.id||"").startsWith("employer:")?(m.employerLogo||m.senderLogo||current?.employerLogo||current?.logo?<img src={m.employerLogo||m.senderLogo||current?.employerLogo||current?.logo} alt={m.senderName||current?.employerName||"Employer"} className="peso-av-img" />:<span style={{fontWeight:700,fontSize:11}}>{String(m.senderName||current?.employerName||"E").slice(0,2).toUpperCase()}</span>):<img src="/peso-logo.svg" alt="PESO" className="peso-av-img" />}</div>}
                   <div className="peso-bubble-col">
                     {!isMe && <span className="peso-sender-tag">{m.senderName || "PESO Agoo Admin"}</span>}
                     {editingId === m.id ? (<div className='peso-edit-box'><textarea rows={2} value={editDraft} onChange={function(e){ setEditDraft(e.target.value) }} onKeyDown={function(e){ if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); saveEdit(m.id); } else if (e.key === 'Escape') { setEditingId(''); } }} autoFocus /><div className='peso-edit-btns'><button type='button' className='peso-edit-cancel' onClick={function(){ setEditingId(''); }}>Cancel</button><button type='button' className='peso-edit-save' disabled={!editDraft.trim()} onClick={function(){ saveEdit(m.id); }}>Update</button></div></div>) : (<div className='peso-bubble'>{m.text}</div>)}

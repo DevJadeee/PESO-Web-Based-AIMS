@@ -8,7 +8,7 @@ function JobTopMatches({ jobId }) {
   useEffect(() => { fetch('/api/employer/jobs/'+jobId+'/top-applicants').then(r=>r.json()).then(d=>{setApplicants(d.topApplicants||[]);setLoading(false)}).catch(()=>setLoading(false)) }, [jobId])
   if (loading) return <small style={{color:'#64748b',display:'block',marginTop:8}}>Scanning matches...</small>
   if (!applicants.length) return null
-  return (<div style={{marginTop:10,padding:'9px 10px',background:'#f0fdf4',border:'1px solid #bbf7d0',borderRadius:8}}><strong style={{fontSize:11,color:'#166534',display:'block',marginBottom:4}}>Top AI Matches</strong>{applicants.map(a=>(<div key={a.id} style={{display:'flex',justifyContent:'space-between',fontSize:12}}><span style={{color:'#334155'}}>{a.name}</span><span style={{fontWeight:700,color:'#059669'}}>{a.matchScore}%</span></div>))}</div>)
+  return (<div style={{marginTop:10,padding:'9px 10px',background:'#f0fdf4',border:'1px solid #bbf7d0',borderRadius:8}}><strong style={{fontSize:11,color:'#166534',display:'block',marginBottom:4}}>Top Applicant Matches</strong>{applicants.map(a=>(<div key={a.id} style={{display:'flex',justifyContent:'space-between',fontSize:12}}><span style={{color:'#334155'}}>{a.name}</span><span style={{fontWeight:700,color:'#059669'}}>{a.matchScore}%</span></div>))}</div>)
 }
 function TrendLineChart({ series }) {
   const W=620,H=220,padL=36,padR=16,padT=16,padB=34,maxVal=Math.max(4,...series.flatMap(d=>[d.apps,d.jobs])),xStep=(W-padL-padR)/Math.max(1,series.length-1),yOf=v=>padT+(H-padT-padB)*(1-v/maxVal)

@@ -152,9 +152,9 @@ export default function EmployerCandidates() {
               </div>
             )}
 
-            {/* Executive Summary */}
+            {/* Career Objective */}
             <section className="dossier-section">
-              <h4>Executive Summary</h4>
+              <h4>Career Objective</h4>
               <p className="dossier-summary-text">
                 {dossier.careerSummary || 'No executive summary provided yet.'}
               </p>
@@ -168,7 +168,7 @@ export default function EmployerCandidates() {
 
             {/* Work Experience & OJT */}
             <section className="dossier-section">
-              <h4>Work Experience &amp; OJT / Internships</h4>
+              <h4>Work Experience</h4>
               {workExperience.length > 0 ? (
                 <div className="dossier-timeline">
                   {workExperience.map((item, idx) => (
@@ -223,7 +223,7 @@ export default function EmployerCandidates() {
             {/* Licenses & Certifications */}
             {certifications.length > 0 && (
               <section className="dossier-section">
-                <h4>Licenses, TESDA NC &amp; Certifications</h4>
+                <h4>Trainings and Certifications</h4>
                 <div className="dossier-certs-grid">
                   {certifications.map((cert, idx) => {
                     const name = typeof cert === 'string' ? cert : cert.name
@@ -241,7 +241,7 @@ export default function EmployerCandidates() {
 
             {/* Verified Skills */}
             <section className="dossier-section">
-              <h4>Verified Skills &amp; Competencies</h4>
+              <h4>Skills</h4>
               {skills.length > 0 ? (
                 <div className="dossier-skills-list">
                   {skills.map((skill) => (

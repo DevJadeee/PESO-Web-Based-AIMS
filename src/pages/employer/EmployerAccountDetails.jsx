@@ -7,6 +7,15 @@ export default function EmployerAccountDetails() {
   const [profile, setProfile] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [newEmail, setNewEmail] = useState('')
+  const [currentPassword, setCurrentPassword] = useState('')
+  const [newPassword, setNewPassword] = useState('')
+  const [confirmPassword, setConfirmPassword] = useState('')
+  const [showCurrent, setShowCurrent] = useState(false)
+  const [showNew, setShowNew] = useState(false)
+  const [showConfirm, setShowConfirm] = useState(false)
+  const [savingSecurity, setSavingSecurity] = useState(false)
+  const [securityMsg, setSecurityMsg] = useState({ type: '', text: '' })
 
   useEffect(() => {
     let active = true
@@ -36,7 +45,23 @@ export default function EmployerAccountDetails() {
     }
   }
 
-  const contactName = profile?.contact_person_name || [
+  const handleUpdateSecurity = async (e) => {
+    e.preventDefault(); setSecurityMsg({ type: '', text: '' });
+    const em = newEmail.trim();
+    if (!currentPassword) return setSecurityMsg({ type: 'error', text: 'Enter your current password to verify changes.' });
+    if (!em && !newPassword) return setSecurityMsg({ type: 'error', text: 'Enter a new email or a new password.' });
+    if (newPassword && newPassword.length < 8) return setSecurityMsg({ type: 'error', text: 'New password must be at least 8 characters.' });
+    if (newPassword && newPassword !== confirmPassword) return setSecurityMsg({ type: 'error', text: 'Passwords do not match.' });
+    try { setSavingSecurity(true);
+      const r = await api.employer.updateSecurity({ currentPassword, newEmail: em || undefined, newPassword: newPassword || undefined });
+      setSecurityMsg({ type: 'success', text: r?.message || 'Credentials updated.' });
+      if (r?.user?.email) setProfile((pr) => (pr ? { ...pr, email: r.user.email } : pr));
+      setNewEmail(''); setCurrentPassword(''); setNewPassword(''); setConfirmPassword('');
+    } catch (err) { setSecurityMsg({ type: 'error', text: err?.message || 'Failed to update credentials.' }); }
+    finally { setSavingSecurity(false); }
+  }
+
+const contactName = profile?.contact_person_name || [
     profile?.contact_first_name,
     profile?.contact_middle_name,
     profile?.contact_last_name,
@@ -103,6 +128,7 @@ export default function EmployerAccountDetails() {
               </div>
             </section>
           )}
+
         </div>
         <div className="ead-side">
           <EmployerVerification isApproved={isApproved} employerProfile={profile} />

@@ -200,7 +200,7 @@ export default function ApplicantMessagePopover({ onNavigate }) {
                   }}
                 >
                   <div className="peso-msg-head-av">
-                    <img src="/peso-logo.svg" alt="PESO" className="peso-av-img" />
+                    {(t.threadKey==="employer"||String(t.id||"").startsWith("employer:"))?(t.employerLogo||t.logo?<img src={t.employerLogo||t.logo} alt={t.employerName||t.title||"Employer"} className="peso-av-img" />:<span style={{fontWeight:700,fontSize:13}}>{String(t.employerName||t.title||"E").slice(0,2).toUpperCase()}</span>):<img src="/peso-logo.svg" alt="PESO" className="peso-av-img" />}
                     <span className="peso-msg-head-dot" />
                   </div>
                   <div className="peso-msg-drop-copy">
@@ -253,7 +253,7 @@ export default function ApplicantMessagePopover({ onNavigate }) {
           >
             <div className="peso-chat-box-id" style={{ display: "flex", alignItems: "center", gap: "10px" }}>
               <div className="peso-msg-head-av" style={{ width: "36px", height: "36px", fontSize: ".74rem" }}>
-                <img src="/peso-logo.svg" alt="PESO" className="peso-av-img" />
+                {(activeChat?.threadKey==="employer"||String(activeChat?.id||"").startsWith("employer:"))?(activeChat?.employerLogo||activeChat?.logo?<img src={activeChat.employerLogo||activeChat.logo} alt={activeChat.employerName||activeChat.title||"Employer"} className="peso-av-img" />:<span style={{fontWeight:700,fontSize:11}}>{String(activeChat?.employerName||activeChat?.title||"E").slice(0,2).toUpperCase()}</span>):<img src="/peso-logo.svg" alt="PESO" className="peso-av-img" />}
                 <span className="peso-msg-head-dot" />
               </div>
               <div>

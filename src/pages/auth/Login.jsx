@@ -66,8 +66,8 @@ export default function Login({ onLogin, initialMode = 'signin' }) {
     try {
       const r = await authService.login({ email: String(f.get('email') || '').trim(), password: f.get('password'), verification_code: signupOtpCode.trim(), accepted_terms: true })
       onLogin(r.user)
-    } catch {
-      setError('The provided credentials do not match our records.')
+    } catch (err) {
+      setError(err?.message || 'The provided credentials do not match our records.')
     } finally {
       setLoading(false)
     }

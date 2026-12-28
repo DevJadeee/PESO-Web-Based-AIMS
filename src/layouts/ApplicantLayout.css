@@ -1,19 +1,19 @@
 .applicant-portal {
   min-height: 100vh;
-  padding: 24px clamp(12px, 3vw, 40px) 18px;
+  padding: 0;
   background: #eef2f6;
 }
 
 .applicant-card {
-  width: min(100%, 1320px);
+  width: 100%;
   overflow: hidden;
   border: 1px solid #cbd5e1;
-  border-radius: 12px;
+  border-radius: 0;
   box-shadow: 0 8px 28px rgba(23, 54, 49, 0.055);
 }
 
 .applicant-portal .applicant-card {
-  max-width: 1320px;
+  max-width: none;
 }
 
 .applicant-header {

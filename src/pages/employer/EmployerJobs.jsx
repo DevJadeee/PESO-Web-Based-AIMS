@@ -1,3 +1,4 @@
+import PesoResumeSheet from '../../components/PesoResumeSheet';
 import './EmployerJobs.css'
 import { useEffect, useState } from 'react'
 import { api } from '../../services/api'
@@ -38,6 +39,10 @@ export default function EmployerJobs({ newJob = false, setPage, isApproved = tru
   const [activeMatchJob, setActiveMatchJob] = useState(null)
   const [topMatches, setTopMatches] = useState([])
   const [matchLoading, setMatchLoading] = useState(false)
+  const [showMsgBox, setShowMsgBox] = useState(false)
+  const [msgText, setMsgText] = useState('')
+  const [msgSending, setMsgSending] = useState(false)
+  const [msgStatus, setMsgStatus] = useState('')
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState('')
 
@@ -73,7 +78,7 @@ export default function EmployerJobs({ newJob = false, setPage, isApproved = tru
     return matchSearch && matchStatus && matchType && matchFrom && matchTo
   })
 
-  const loadTopMatches = (job) => { setActiveMatchJob(job); setMatchLoading(true); setTopMatches([]); fetch('/api/employer/jobs/' + job.id + '/top-applicants').then(r => r.json()).then(d => { setTopMatches(d.topApplicants || []); setMatchLoading(false) }).catch(() => setMatchLoading(false)) }
+  const loadTopMatches = (job) => { setActiveMatchJob(job); if(job.status!==String.fromCharCode(97,112,112,114,111,118,101,100)){setMatchLoading(false);return;}setMatchLoading(true); setTopMatches([]); fetch('/api/employer/jobs/' + job.id + '/top-applicants').then(r => r.json()).then(d => { setTopMatches(d.topApplicants || []); setMatchLoading(false) }).catch(() => setMatchLoading(false)) }
   const counts = {
     total: jobs.length,
     active: jobs.filter((j) => j.status === 'approved').length,
@@ -88,8 +93,7 @@ export default function EmployerJobs({ newJob = false, setPage, isApproved = tru
         <div>
           <span className="employer-eyebrow">Vacancy Management</span>
           <h2>Job Vacancies</h2>
-          <p>Post opportunities, track PESO review status, and manage your candidate pipeline.</p></div><button type="button" className="ej-head-cta" onClick={()=>setPage("employer-jobs-new")}>+ Post New Vacancy</button>
-      </div></div>
+          <p>Post opportunities, track PESO review status, and manage your candidate pipeline.</p></div><button type="button" className="ej-head-cta" onClick={()=>setPage("employer-jobs-new")}>+ Post New Vacancy</button></div></div>
 
       {/* Metrics row */}
       <div className="employer-metrics" style={{ marginBottom: '22px' }}>
@@ -215,7 +219,7 @@ export default function EmployerJobs({ newJob = false, setPage, isApproved = tru
             <div className="employer-job-card-bottom" style={{ marginTop: 'auto' }}>
               <span style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
                 {job.verified ? (
-                  <span style={{ color: '#24804f', fontSize: '11px', fontWeight: 700 }}>✓ PESO Verified</span>
+                  <span style={{ color: '#24804f', fontSize: '11px', fontWeight: 700 }}>✓ PESO Verified Applicant</span>
                 ) : (
                   <span style={{ color: '#a35b05', fontSize: '11px' }}>⏳ Awaiting verification</span>
                 )}
@@ -230,19 +234,107 @@ export default function EmployerJobs({ newJob = false, setPage, isApproved = tru
         </div>
       )}
 
-      </div><aside className="ej-side-panel"><div className="ej-side-head"><span>Semantic Applicant Matching</span><h3>{activeMatchJob?"Top 5 Matches: "+activeMatchJob.title:"Top 5 Applicant Matches"}</h3><small>{activeMatchJob?"Ranked across all web applicants by resume relevance":"Click any posted job card to view its Top 5 matched applicants."}</small></div>{!activeMatchJob?<div className="ej-idle-preview"><div className="ej-idle-row"><span className="ej-idle-dot">#1</span><div className="ej-idle-bar"/><span className="ej-idle-pill">Match %</span></div><div className="ej-idle-row"><span className="ej-idle-dot">#2</span><div className="ej-idle-bar"/><span className="ej-idle-pill">Match %</span></div><div className="ej-idle-row"><span className="ej-idle-dot">#3</span><div className="ej-idle-bar"/><span className="ej-idle-pill">Match %</span></div><small style={{color:"#64748b",fontSize:11,marginTop:4}}>Select a job on the left to rank all registered jobseekers by resume relevance.</small></div>:matchLoading?<p style={{color:'#64748b',fontSize:13}}>Ranking applicants by resume relevance...</p>:topMatches.length===0?<p style={{color:'#64748b',fontSize:13}}>No matching resumes found yet.</p>:<div className="ej-match-list">{topMatches.map((app,i)=>(<div className="ej-match-card" key={app.id} style={{cursor:"pointer"}} onClick={()=>setSelectedApplicant(app)}><span className="ej-rank">{i+1}</span><div className="ej-match-body"><div className="ej-match-top"><strong>{app.name}</strong><span className="ej-score">{app.matchScore}%</span></div><div className="ej-match-meta">{app.current_title||"Applicant"} - {app.email}</div>{app.matchedTerms?.length>0&&<div className="ej-terms">{app.matchedTerms.slice(0,5).map((t)=><span className="ej-term" key={t}>{t}</span>)}</div>}</div></div>))}</div>}</aside></div>
+      </div><aside className="ej-side-panel"><div className="ej-side-head"><span>Semantic Applicant Matching</span><h3>{activeMatchJob?"Top 5 Matches: "+activeMatchJob.title:"Top 5 Applicant Matches"}</h3><small>{activeMatchJob?"Ranked across all web applicants by resume relevance":"Click any posted job card to view its Top 5 matched applicants."}</small></div>{!activeMatchJob?<div className="ej-idle-preview"><div className="ej-idle-row"><span className="ej-idle-dot">#1</span><div className="ej-idle-bar"/><span className="ej-idle-pill">Match %</span></div><div className="ej-idle-row"><span className="ej-idle-dot">#2</span><div className="ej-idle-bar"/><span className="ej-idle-pill">Match %</span></div><div className="ej-idle-row"><span className="ej-idle-dot">#3</span><div className="ej-idle-bar"/><span className="ej-idle-pill">Match %</span></div><small style={{color:"#64748b",fontSize:11,marginTop:4}}>Select a job on the left to rank all registered jobseekers by resume relevance.</small></div>:activeMatchJob.status!=='approved'?<p style={{color:'#b45309',background:'#fef3c7',padding:'10px 12px',borderRadius:8,fontSize:13,margin:0}}>Applicant matching is locked while this job is Under Review. It will activate once approved by the PESO Admin.</p>:matchLoading?<p style={{color:'#64748b',fontSize:13}}>Ranking applicants by resume relevance...</p>:topMatches.length===0?<p style={{color:'#64748b',fontSize:13}}>No matching resumes found yet.</p>:<div className="ej-match-list">{topMatches.map((app,i)=>(<div className="ej-match-card" key={app.id} style={{cursor:"pointer"}} onClick={()=>setSelectedApplicant(app)}><span className="ej-rank">{i+1}</span><div className="ej-match-body"><div className="ej-match-top"><strong>{app.name}</strong><span className="ej-score">{app.matchScore}%</span></div><div className="ej-match-meta">{app.current_title||"Applicant"} - {app.email}</div>{app.matchedTerms?.length>0&&<div className="ej-terms">{app.matchedTerms.slice(0,5).map((t)=><span className="ej-term" key={t}>{t}</span>)}</div>}</div></div>))}</div>}</aside></div>
       {/* Detail Modal */}
       {selectedJob && (
         <JobDetailModal job={selectedJob} onClose={() => setSelectedJob(null)} />
       
       )}
+      {selectedApplicant && (() => {
+        const a = selectedApplicant;
+        const safeText = (v) => {
+          if (!v) return '';
+          if (typeof v === 'string') return v;
+          if (typeof v === 'object') return v.title || v.name || v.label || v.course || v.degree || '';
+          return String(v);
+        };
+        const rpObj=(a.resume_profile&&typeof a.resume_profile==='object')?a.resume_profile:{};
+        const rpSkills=(rpObj.skills&&typeof rpObj.skills==='object')?rpObj.skills:{};
+        const careerObjective=(rpObj.careerObjective||rpObj.career_objective||rpObj.objective||a.career_summary||a.career_objective||a.objective||(a.description&&!String(a.description).includes('PRESCRIBED APPLICANT RESUME FORMAT')?a.description:''));
+        const rawEdu=(Array.isArray(rpObj.education)&&rpObj.education.length)?rpObj.education.map(e=>({year:e.yearOrDate||e.year||String.fromCharCode(),degree:e.degreeOrCourse||e.degree||e.course||String.fromCharCode(),school:e.school||e.institution||String.fromCharCode(),address:e.details||String.fromCharCode()})):(Array.isArray(a.education_list)?a.education_list:(Array.isArray(a.education)?a.education:[]));
+        const parseEduStr=(str)=>String(str||String.fromCharCode()).split(/(?<=(?:19|20)d{2})s+/).map((chunk)=>{const m=chunk.trim().match(/^(.*?)s*-s*((?:19|20)d{2})$/);if(!m)return{year:String.fromCharCode(),degree:chunk.trim(),school:String.fromCharCode()};const parts=m[1].split(/s+-s+/);return{year:m[2],degree:(parts[0]||String.fromCharCode()).trim(),school:parts.slice(1).join(String.fromCharCode(32,45,32)).trim()};}).filter((e)=>e.degree||e.year);
+        const eduList=(rawEdu.length?rawEdu:((typeof a.education===String.fromCharCode(115,116,114,105,110,103)&&a.education.trim())?parseEduStr(a.education):((a.course_or_major||a.school_name)?[{year:a.graduation_year||String.fromCharCode(),degree:a.course_or_major||String.fromCharCode(),school:a.school_name||String.fromCharCode(),address:a.honors||String.fromCharCode()}]:[]))).slice(0,1);
+        const expList=(Array.isArray(rpObj.workExperience)&&rpObj.workExperience.length)?rpObj.workExperience.map(w=>({period:w.duration||w.period||String.fromCharCode(),title:w.position||w.role||w.title||String.fromCharCode(),company:w.company||String.fromCharCode(),summary:w.jobDescription||w.summary||String.fromCharCode()})):(Array.isArray(a.work_experience)&&a.work_experience.length?a.work_experience:((typeof a.work_experience===String.fromCharCode(115,116,114,105,110,103)&&a.work_experience.trim())?[{title:a.work_experience.trim()}]:(Array.isArray(a.experience_list)?a.experience_list:[])));
+        const certs=(Array.isArray(rpObj.trainingsAndCertifications)&&rpObj.trainingsAndCertifications.length)?rpObj.trainingsAndCertifications.map(t=>[t.trainingName||t.certification,t.issuingOrganization,t.date].filter(Boolean).join(String.fromCharCode(32,8212,32))):(Array.isArray(a.certifications)?a.certifications:(a.certifications?[a.certifications]:[]));
+        const techSkills=(Array.isArray(rpSkills.technicalSkills)&&rpSkills.technicalSkills.length)?rpSkills.technicalSkills:(Array.isArray(a.skills)?a.skills:(Array.isArray(a.technical_skills)?a.technical_skills:(typeof a.skills===String.fromCharCode(115,116,114,105,110,103)?a.skills.split(String.fromCharCode(44)).map(s=>s.trim()).filter(Boolean):[])));
+        const coreSkills=(Array.isArray(rpSkills.otherRelevantSkills)&&rpSkills.otherRelevantSkills.length)?rpSkills.otherRelevantSkills:((Array.isArray(rpSkills.listedSkills)&&rpSkills.listedSkills.length)?rpSkills.listedSkills:(Array.isArray(a.core_competencies)?a.core_competencies:[]));
+        const langs=Array.isArray(a.languages)?a.languages:(typeof a.languages===String.fromCharCode(115,116,114,105,110,103)?a.languages.split(String.fromCharCode(44)).map(s=>s.trim()).filter(Boolean):[]);
+        const rowStyle = { display: 'grid', gridTemplateColumns: '125px 1fr', gap: 12, padding: '8px 0', borderBottom: '1px solid #f1f5f9', fontSize: 13, color: '#1e293b' };
+        const sectionHeading = { margin: '0 0 8px', fontSize: 11, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#0f172a', borderBottom: '2px solid #059669', paddingBottom: 4 };
+        return (
+          <div className="ej-modal-overlay" onClick={() => setSelectedApplicant(null)} style={{ position: 'fixed', inset: 0, background: 'rgba(15,23,42,0.6)', backdropFilter: 'blur(4px)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 9999, padding: 20 }}>
+            <div onClick={(ev) => ev.stopPropagation()} style={{ background: '#ffffff', borderRadius: 16, width: '100%', maxWidth: 820, maxHeight: '90vh', overflowY: 'auto', boxShadow: '0 24px 60px rgba(15,23,42,0.28)', position: 'relative' }}>
+              <button type="button" onClick={() => setSelectedApplicant(null)} aria-label="Close" style={{ position: 'absolute', top: 16, right: 16, border: 'none', background: '#f1f5f9', borderRadius: '50%', width: 34, height: 34, cursor: 'pointer', fontSize: 18, color: '#475569', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 2 }}>×</button>
+              <div style={{ padding: '24px 28px 18px', borderBottom: '1px solid #e2e8f0', background: 'linear-gradient(135deg, #f8fafc 0%, #f0fdf4 100%)', borderTopLeftRadius: 16, borderTopRightRadius: 16, display: 'flex', alignItems: 'center', gap: 18, paddingRight: 56 }}>
+                {(a.photo_url || a.photo) ? (
+                  <img src={(a.photo_url || a.photo)} alt={a.name || 'Applicant'} style={{ width: 74, height: 74, borderRadius: '50%', objectFit: 'cover', border: '3px solid #86efac', flexShrink: 0 }} />
+                ) : (
+                  <div style={{ width: 74, height: 74, borderRadius: '50%', background: '#dcfce7', color: '#166534', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: 28, flexShrink: 0, border: '3px solid #86efac' }}>{(a.name || 'A').charAt(0).toUpperCase()}</div>
+                )}
+                <div style={{ minWidth: 0, flex: 1 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                    <h3 style={{ margin: 0, fontSize: 22, fontWeight: 800, color: '#0f172a' }}>{a.name}</h3>
+                    {a.verified && <span style={{ background: '#dcfce7', color: '#15803d', fontSize: 11, fontWeight: 700, padding: '2px 9px', borderRadius: 999, border: '1px solid #86efac' }}>✓ PESO Verified</span>}
+                    {(a.applicant_code || a.peso_id) && <span style={{ background: '#eff6ff', color: '#1d4ed8', fontSize: 11, fontWeight: 700, padding: '2px 9px', borderRadius: 999, border: '1px solid #bfdbfe' }}>ID: {(a.applicant_code || a.peso_id)}</span>}{a.resume_verified !== false && <span style={{ background: "#f0fdf4", color: "#166534", fontSize: 11, fontWeight: 700, padding: "2px 9px", borderRadius: 999, border: "1px solid #bbf7d0" }}>Resume Verified</span>}
+                  </div>
+                  <div style={{ fontSize: 13, color: '#475569', marginTop: 4, display: 'flex', flexWrap: 'wrap', gap: '4px 14px' }}>
+                    <span>{a.email || '—'}</span>
+                    {(a.contact_number || a.phone) && <span>{(a.contact_number || a.phone)}</span>}
+                    {a.location && <span>{a.location}</span>}
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginTop: 8, flexWrap: 'wrap' }}>
+                    <span style={{ background: '#059669', color: '#ffffff', padding: '3px 11px', borderRadius: 999, fontSize: 12, fontWeight: 700 }}>{a.matchScore}% Match</span>
+                    {activeMatchJob && <span style={{ fontSize: 12, color: '#64748b' }}>for <strong>{activeMatchJob.title}</strong></span>}
+                  </div>
+                </div>
+              </div>
+              <div style={{ padding: '22px 28px 28px', display: 'grid', gap: 18 }}>
+                {(() => {
+                  const resumeUrl = a.resume_url || a.resumeFileUrl || a.resume_file_url || (a.resume && (a.resume.file_url || a.resume.url || a.resume.file_path)) || '';
+                  const resumeText = String(a.resume_text || a.cleaned_text || a.raw_text || (a.resume && (a.resume.cleaned_text || a.resume.raw_text || a.resume.text)) || '').trim();
+                  const isPdf = /\.pdf($|\?)/i.test(String(resumeUrl));
+                  const isImg = /\.(png|jpe?g|webp|gif)($|\?)/i.test(String(resumeUrl));
+                  if (!resumeUrl && !resumeText) {
+                    return <div style={{ padding: 24, borderRadius: 12, background: '#f8fafc', border: '1px dashed #cbd5e1', textAlign: 'center', color: '#64748b', fontSize: 13 }}>No uploaded resume file found for this applicant.</div>;
+                  }
+                  return (
+                    <div style={{ display: 'grid', gap: 14 }}>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
+                        <h4 style={sectionHeading}>Uploaded Resume</h4>
+                        {resumeUrl && <a href={resumeUrl} target="_blank" rel="noreferrer" style={{ fontSize: 12, fontWeight: 700, color: '#059669', textDecoration: 'none' }}>Open / Download Resume</a>}
+                      </div>
+                      {resumeUrl && isPdf && <iframe src={resumeUrl} title="Uploaded Resume" style={{ width: '100%', height: 520, border: '1px solid #e2e8f0', borderRadius: 10 }} />}
+                      {resumeUrl && isImg && <img src={resumeUrl} alt="Uploaded Resume" style={{ width: '100%', maxHeight: 560, objectFit: 'contain', border: '1px solid #e2e8f0', borderRadius: 10 }} />}
+                      {resumeText && <PesoResumeSheet text={resumeText} fallbackName={a.name} />}
+                    </div>
+                  );
+                })()}
+              </div>
+              <div style={{ position: 'sticky', bottom: 0, display: 'flex', justifyContent: 'flex-end', gap: 10, padding: '14px 28px', borderTop: '1px solid #e2e8f0', background: '#ffffff', borderBottomLeftRadius: 16, borderBottomRightRadius: 16 }}>
+                <button type="button" onClick={() => { setShowMsgBox(true); setMsgStatus(''); }} style={{ background: '#059669', color: '#ffffff', border: 0, borderRadius: 10, padding: '10px 18px', fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>Send Message</button>
+              </div>
+            </div>
+            {showMsgBox && (
+              <div onClick={ev => ev.stopPropagation()} style={{ position: 'fixed', right: 24, bottom: 24, width: 340, maxWidth: 'calc(100vw - 32px)', background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: 14, boxShadow: '0 18px 40px rgba(15,23,42,0.28)', zIndex: 10001, overflow: 'hidden' }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 14px', background: '#059669', color: '#ffffff' }}>
+                  <strong style={{ fontSize: 13 }}>Message {a.name || 'Applicant'}</strong>
+                  <button type="button" onClick={() => setShowMsgBox(false)} aria-label="Close message" style={{ border: 0, background: 'transparent', color: '#ffffff', fontSize: 18, cursor: 'pointer', lineHeight: 1 }}>x</button>
+                </div>
+                <div style={{ padding: 12, display: 'grid', gap: 8 }}>
+                  <textarea value={msgText} onChange={e => setMsgText(e.target.value)} rows={4} placeholder={'Write your message to ' + (a.name || 'applicant')} style={{ width: '100%', padding: 10, borderRadius: 8, border: '1px solid #cbd5e1', fontSize: 13, resize: 'none', boxSizing: 'border-box' }} />
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                    <span style={{ fontSize: 12, color: '#059669' }}>{msgStatus}</span>
+                    <button type="button" disabled={msgSending} onClick={() => { if (!msgText.trim()) return; setMsgSending(true); setMsgStatus(''); fetch('/api/employer/messages/send', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ applicantEmail: a.email, applicantName: a.name, text: msgText.trim(), senderName: 'Employer' }) }).then(r => r.json()).then(d => { setMsgSending(false); if (d.ok) { setMsgText(''); setMsgStatus('Message sent!'); } else setMsgStatus(d.message || 'Failed to send.'); }).catch(() => { setMsgSending(false); setMsgStatus('Failed to send.'); }); }} style={{ background: '#059669', color: '#ffffff', border: 0, borderRadius: 8, padding: '8px 16px', fontSize: 12, fontWeight: 700, cursor: 'pointer' }}>{msgSending ? 'Sending...' : 'Send'}</button>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        );
+      })()}
     </section>
   )
 }
-
-/* ========================================================
-   VACANCY FORM — Professional multi-step form
-   ======================================================== */
 function VacancyForm({ setPage, isApproved = true, onCreated }) {
   const [manualSkills, setManualSkills] = useState([])
   const [activeTemplates, setActiveTemplates] = useState([])
@@ -390,35 +482,10 @@ function VacancyForm({ setPage, isApproved = true, onCreated }) {
   const wageOk = isSalaryNeg || salaryRate !== 'day' || !minSalInput || Number(minSalInput) >= 505
 
   return (
-    <section className="employer-page-section">
-      <div className="ej-header-card ej-form-header-card"><div className="employer-page-heading"><div><span className="employer-eyebrow">Create Opportunity</span><h2>Post a Job Vacancy</h2><p>Your posting will appear in the applicant console after PESO approval.</p></div></div></div>
-
-      {!isApproved && (
-        <div className="form-error" style={{ marginBottom: '20px' }}>
-          <strong>Action Blocked:</strong> Your employer account is waiting for PESO approval. Posting requires an approved account.
-        </div>
-      )}
-      
-
-      <div style={{ maxWidth: "100%", margin: "0 auto 12px", background: "#fff", border: "1px solid #e2e8f0", borderRadius: "14px", boxShadow: "0 4px 14px rgba(15,23,42,0.05)", padding: "12px 18px" }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px", fontSize: "11px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", color: "#111827" }}>
-          <span>Step {step} of {totalSteps}</span>
-          <span>{Math.round((step / totalSteps) * 100)}% Complete</span>
-        </div>
-        <div style={{ width: "100%", height: "8px", background: "#e5e7eb", border: "none", borderRadius: "999px", overflow: "hidden" }}>
-          <div style={{ width: `${(step / totalSteps) * 100}%`, height: "100%", background: "linear-gradient(90deg, #4f46e5, #6366f1)", borderRadius: "999px", transition: "width 0.3s ease" }} />
-        </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "6px", marginTop: "8px" }}>
-          {["01 Role", "02 Compensation", "03 Skills", "04 Description"].map((lbl, idx) => {
-            const num = idx + 1;
-            const active = step === num;
-            const done = step > num;
-            return (
-              <button key={lbl} type="button" onClick={() => { if (num > step && !validateStep(num)) return; setStep(num); }} style={{ all: "unset", boxSizing: "border-box", textAlign: "center", padding: "4px 2px", fontSize: "10px", fontWeight: active || done ? 700 : 500, textTransform: "uppercase", letterSpacing: "0.04em", border: active ? "1px solid #4f46e5" : done ? "1px solid #c7d2fe" : "1px solid #e2e8f0", borderRadius: "8px", background: active ? "#4f46e5" : done ? "#eef2ff" : "#f8fafc", color: active ? "#fff" : done ? "#4338ca" : "#64748b", padding: "6px 4px", cursor: "pointer" }}>
-                {done ? `✓ ${lbl}` : lbl}
-              </button>
-            );
-          })}
+    <section className="employer-form-page">
+      <div className="employer-form-head">
+        <div>
+          <h2>Post a new vacancy</h2>
         </div>
       </div>
 

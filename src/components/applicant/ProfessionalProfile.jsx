@@ -49,13 +49,30 @@ export default function ProfessionalProfile({ profile = {}, loading, error, onLo
   }
 
   const normalizeCerts = (raw) => {
-    if (!Array.isArray(raw)) return []
-    return raw
-      .map((item) =>
-        typeof item === 'string'
-          ? { name: item, issuer: '', year: '' }
-          : { name: item?.name || '', issuer: item?.issuer || '', year: item?.year || '' }
-      )
+    let list = raw
+    if (typeof raw === 'string') {
+      try { list = JSON.parse(raw) } catch { list = raw.split(/[,\n]/).map((s) => s.trim()).filter(Boolean) }
+    }
+    if (!Array.isArray(list)) return []
+    const toStr = (v) => {
+      if (v == null) return ''
+      if (typeof v === 'string') return v.trim() === '[object Object]' ? '' : v.trim()
+      if (typeof v === 'number') return String(v)
+      if (typeof v === 'object') {
+        const inner = v.name ?? v.title ?? v.label ?? v.certificate ?? v.value ?? ''
+        return typeof inner === 'string' ? (inner.trim() === '[object Object]' ? '' : inner.trim()) : ''
+      }
+      return ''
+    }
+    return list
+      .map((item) => {
+        if (typeof item === 'string') return { name: toStr(item), issuer: '', year: '' }
+        return {
+          name: toStr(item?.name ?? item?.title ?? item?.certificate ?? item?.label),
+          issuer: toStr(item?.issuer ?? item?.organization ?? item?.provider),
+          year: toStr(item?.year ?? item?.date ?? item?.issued),
+        }
+      })
       .filter((item) => item.name)
   }
 
@@ -388,7 +405,7 @@ export default function ProfessionalProfile({ profile = {}, loading, error, onLo
 
           <div className="pro-editor-card">
             <div className="pro-editor-section-head">
-              <h3>3. Education &amp; Academic Credentials</h3>
+              <h3>3. Education</h3>
               <p>Highlight your degree, institution, and academic distinctions.</p>
             </div>
             <div className="pro-editor-grid">
@@ -417,7 +434,7 @@ export default function ProfessionalProfile({ profile = {}, loading, error, onLo
                 <span>School / University</span>
                 <input
                   type="text"
-                  placeholder="e.g., DMMMSU - SLUC, Holy Angel University"
+                  placeholder="DMMMSU-SLUC"
                   value={formState.school_name}
                   onChange={(e) => updateField('school_name', e.target.value)}
                 />
@@ -446,7 +463,7 @@ export default function ProfessionalProfile({ profile = {}, loading, error, onLo
           <div className="pro-editor-card">
             <div className="pro-editor-section-head pro-row-head">
               <div>
-                <h3>4. Work Experience &amp; OJT / Internships</h3>
+                <h3>4. Work Experience</h3>
                 <p>Include full-time roles, part-time work, or practicum / OJT placements.</p>
               </div>
               <button type="button" className="btn secondary" onClick={addExperienceRow}>+ Add Experience</button>
@@ -516,7 +533,7 @@ export default function ProfessionalProfile({ profile = {}, loading, error, onLo
           <div className="pro-editor-card">
             <div className="pro-editor-section-head pro-row-head">
               <div>
-                <h3>5. Licenses, TESDA NC &amp; Certifications</h3>
+                <h3>5. Trainings and Certifications</h3>
                 <p>Add TESDA National Certificates, PRC licenses, Civil Service Eligibility, or verified trainings.</p>
               </div>
               <button type="button" className="btn secondary" onClick={addCertRow}>+ Add Credential</button>
@@ -621,7 +638,6 @@ export default function ProfessionalProfile({ profile = {}, loading, error, onLo
                     {profile.headline || profile.preferred_role || profile.course_or_major || 'Add a professional headline to stand out to employers'}
                   </p>
                   <div className="pro-meta-inline">
-                    <span>📍 {locationLabel || 'Agoo, La Union'}</span>
                     <span>✉️ {profile.email || 'Email not provided'}</span>
                     {profile.contact_number && <span>📞 {profile.contact_number}</span>}
                   </div>
@@ -629,10 +645,10 @@ export default function ProfessionalProfile({ profile = {}, loading, error, onLo
               </div>
             </section>
 
-            {/* Executive Summary */}
+            {/* Career Objective */}
             <section className="applicant-profile-card pro-section-card">
               <div className="pro-section-title-row">
-                <h4>Executive Summary</h4>
+                <h4>Career Objective</h4>
                 {(profile.portfolio_url || profile.linkedin_url) && (
                   <div className="pro-external-links">
                     {profile.portfolio_url && (
@@ -652,12 +668,29 @@ export default function ProfessionalProfile({ profile = {}, loading, error, onLo
                 <p className="pro-summary-body">{profile.career_summary}</p>
               ) : (
                 <div className="pro-empty-callout">
-                  <p>No executive summary added yet. Employers spend their first 10 seconds reading your summary.</p>
+                  <p>No career objective added yet. Employers spend their first 10 seconds reading your summary.</p>
                   <button type="button" className="text-button" onClick={() => setIsEditing(true)}>
-                    + Add an executive summary
+                    + Add a career objective
                   </button>
                 </div>
               )}
+              <div style={{ display: 'grid', gridTemplateColumns: 'auto auto minmax(0, 1fr)', gap: '10px 40px', alignItems: 'start', margin: '14px 0', padding: 12, background: '#f8fafc', borderRadius: 10, border: '1px solid #e2e8f0', fontSize: 13 }}>
+                {(profile.target_role || profile.desired_position) && (
+                  <div><span style={{ display: 'block', fontSize: 11, textTransform: 'uppercase', color: '#64748b', fontWeight: 700 }}>Target Role</span><strong style={{ color: '#0f172a' }}>{profile.target_role || profile.desired_position}</strong></div>
+                )}
+                {profile.expected_salary && (
+                  <div><span style={{ display: 'block', fontSize: 11, textTransform: 'uppercase', color: '#64748b', fontWeight: 700 }}>Expected Salary</span><strong style={{ color: '#0f172a' }}>{profile.expected_salary}</strong></div>
+                )}
+                {profile.availability && profile.availability !== 'Not specified' && (
+                  <div><span style={{ display: 'block', fontSize: 11, textTransform: 'uppercase', color: '#64748b', fontWeight: 700 }}>Availability</span><strong style={{ color: '#0f172a' }}>{profile.availability}</strong></div>
+                )}
+                {profile.work_setup && profile.work_setup !== 'Not specified' && (
+                  <div><span style={{ display: 'block', fontSize: 11, textTransform: 'uppercase', color: '#64748b', fontWeight: 700 }}>Preferred Work Setup</span><strong style={{ color: '#0f172a' }}>{profile.work_setup}</strong></div>
+                )}
+                {(profile.barangay || profile.address || profile.street_address) && (
+                  <div style={{ minWidth: 0 }}><span style={{ display: 'block', fontSize: 11, textTransform: 'uppercase', color: '#64748b', fontWeight: 700 }}>Address</span><strong style={{ color: '#0f172a' }}>{[profile.address || profile.street_address, profile.barangay].filter(Boolean).join(', ')}</strong></div>
+                )}
+              </div>
               <div className="pro-language-bar">
                 <span className="pro-sub-label">Languages:</span>
                 {languages.map((lang) => (
@@ -669,7 +702,7 @@ export default function ProfessionalProfile({ profile = {}, loading, error, onLo
             {/* Work Experience & OJT */}
             <section className="applicant-profile-card pro-section-card">
               <div className="pro-section-title-row">
-                <h4>Work Experience &amp; OJT / Internships</h4>
+                <h4>Work Experience</h4>
                 <button type="button" className="text-button" onClick={() => setIsEditing(true)}>+ Update</button>
               </div>
               {workExperience.length > 0 ? (
@@ -700,7 +733,7 @@ export default function ProfessionalProfile({ profile = {}, loading, error, onLo
             {/* Education & Capstone Spotlight */}
             <section className="applicant-profile-card pro-section-card">
               <div className="pro-section-title-row">
-                <h4>Education &amp; Academic Credentials</h4>
+                <h4>Highest Educational Attainment</h4>
                 <button type="button" className="text-button" onClick={() => setIsEditing(true)}>+ Update</button>
               </div>
               <div className="pro-edu-block">
@@ -710,9 +743,6 @@ export default function ProfessionalProfile({ profile = {}, loading, error, onLo
                     {profile.school_name || (profile.course_or_major ? 'Institution not specified' : '')}
                     {profile.graduation_year ? ` · Class of ${profile.graduation_year}` : ''}
                   </p>
-                  {profile.education && profile.course_or_major && (
-                    <span className="pro-edu-level">{profile.education}</span>
-                  )}
                 </div>
                 {profile.honors && (
                   <span className="pro-honor-badge">🏅 {profile.honors}</span>
@@ -736,7 +766,7 @@ export default function ProfessionalProfile({ profile = {}, loading, error, onLo
             {/* Licenses & Certifications */}
             <section className="applicant-profile-card pro-section-card">
               <div className="pro-section-title-row">
-                <h4>Licenses, TESDA NC &amp; Certifications</h4>
+                <h4>Trainings and Certifications</h4>
                 <button type="button" className="text-button" onClick={() => setIsEditing(true)}>+ Add</button>
               </div>
               {certifications.length > 0 ? (
@@ -758,7 +788,7 @@ export default function ProfessionalProfile({ profile = {}, loading, error, onLo
             {/* Core Skills */}
             <section className="applicant-profile-card pro-section-card">
               <div className="pro-section-title-row">
-                <h4>Verified Skills &amp; Competencies</h4>
+                <h4>Skills</h4>
                 <button type="button" className="text-button" onClick={() => setIsEditing(true)}>+ Edit skills</button>
               </div>
               {skills.length ? (

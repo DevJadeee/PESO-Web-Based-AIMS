@@ -964,9 +964,10 @@ app.post('/login', (request, response) => {
   const user = db.users.find((item) => {
     const userEmail = String(item.email || '').trim().toLowerCase()
     const username = String(item.username || '').trim().toLowerCase()
-    return (userEmail === inputEmail || username === inputEmail) && verifyPassword(inputPassword, item.password)
+    return userEmail === inputEmail || username === inputEmail
   })
-  if (!user) return response.status(422).json({ message: 'Invalid credentials' })
+  if (!user) return response.status(422).json({ message: 'Incorrect email address.' })
+  if (!verifyPassword(inputPassword, user.password)) return response.status(422).json({ message: 'Incorrect password.' })
   if (user.role === 'employer' && user.status !== 'approved') return response.status(403).json({ message: user.status === 'rejected' ? 'Your employer registration was rejected by PESO Admin. You may register again.' : 'Your employer account is pending PESO Admin approval. Please wait for approval before logging in.' })
   // Security and correctness: retain the authenticated user so each role receives its own data.
   const session = crypto.randomBytes(24).toString('hex')
@@ -1219,6 +1220,41 @@ app.post('/api/notifications/delete-bulk', (request, response) => {
   saveDb()
   response.json({ ok: true })
 })
+app.put('/api/employer/profile', (request, response) => {
+  const session = getSessionUser(request)
+  if (!session || session.role !== 'employer') return response.status(401).json({ message: 'Employer login required' })
+  const user = (db.users || []).find(u => u.id === session.id || String(u.email || '').toLowerCase() === String(session.email || '').toLowerCase())
+  const b = request.body || {}
+  const fields = ['name','company_name','tagline','industry','company_type','company_size','founded_year','registration_no','office_hours','alt_contact','description','mission','vision','benefits','contact','phone','address','website','logo','cover_image']
+  if (user) {
+    fields.forEach(k => { if (b[k] !== undefined) user[k] = typeof b[k] === 'string' ? b[k].trim() : b[k] })
+    if (b.name !== undefined && !b.company_name) user.company_name = user.name
+    if (b.contact !== undefined && !b.phone) user.phone = user.contact
+    if (b.email !== undefined && String(b.email).trim()) user.contact_email = String(b.email).trim()
+    user.updated_at = new Date().toISOString()
+    saveDb()
+    const safe = { ...user }; delete safe.password
+    return response.json({ ok: true, profile: safe })
+  }
+  const safe = { ...session }
+  fields.forEach(k => { if (b[k] !== undefined) safe[k] = typeof b[k] === 'string' ? b[k].trim() : b[k] })
+  delete safe.password
+  return response.json({ ok: true, profile: safe })
+})
+
+app.get('/api/employers/public', (request, response) => {
+  const email = String(request.query.email || '').trim().toLowerCase()
+  const name = String(request.query.name || '').trim().toLowerCase()
+  const user = (db.users || []).find(u => u.role === 'employer' && ((email && String(u.email || '').toLowerCase() === email) || (name && (String(u.name || '').toLowerCase() === name || String(u.company_name || '').toLowerCase() === name))))
+  const jobs = (db.jobs || []).filter(j => {
+    if (j.status && String(j.status).toLowerCase() === 'deleted') return false
+    if (email && String(j.employer_email || '').toLowerCase() === email) return true
+    if (name && String(j.employer || '').toLowerCase() === name) return true
+    return false
+  })
+  const profile = user ? { id: user.id, name: user.company_name || user.name || 'Agency', email: user.contact_email || user.email || '', contact: user.contact || user.phone || '', address: user.address || '', website: user.website || '', tagline: user.tagline || '', industry: user.industry || '', company_type: user.company_type || '', company_size: user.company_size || '', founded_year: user.founded_year || '', registration_no: user.registration_no || '', office_hours: user.office_hours || '', alt_contact: user.alt_contact || '', mission: user.mission || '', vision: user.vision || '', benefits: user.benefits || '', cover_image: user.cover_image || '', description: user.description || '', logo: user.logo || '', status: user.status || 'approved' } : { name: request.query.name || 'Agency', email: request.query.email || '', contact: '', address: '', website: '', description: '', logo: '', status: 'approved' }
+  response.json({ profile, jobs })
+})
 app.get('/api/employer/profile', (request, response) => {
   const session = getSessionUser(request)
   if (!session || session.role !== 'employer') return response.status(401).json({ message: 'Employer login required' })
@@ -1253,7 +1289,7 @@ app.get('/api/employer/jobs/:id/top-applicants', (request, response) => {
   // 1. Loop through all jobseekers and score them against THIS specific job
   const scoredApplicants = db.jobseekers.map((jobseeker) => {
     // Find their latest resume (OCR data)
-    const resume = [...db.resumes].reverse().find((r) => Number(r.jobseeker_id) === Number(jobseeker.id))
+    const resume = [...db.resumes].reverse().find((r) => Number(r.jobseeker_id) === Number(jobseeker.id)) || (() => { const __resumeByEmail = (db.jobseekers||[]).filter((j)=>String(j.email||String()).trim().toLowerCase()===String(jobseeker.email||String()).trim().toLowerCase()).map((j)=>Number(j.id)); return [...db.resumes].reverse().find((r)=>__resumeByEmail.includes(Number(r.jobseeker_id))); })() || [...db.resumes].reverse().find((r) => { const owner = (db.jobseekers || []).find((js) => Number(js.id) === Number(r.jobseeker_id)); if (owner === undefined) return false; const e1 = String(owner.email || '').trim().toLowerCase(), e2 = String(jobseeker.email || '').trim().toLowerCase(); const n1 = String(owner.name || '').trim().toLowerCase(), n2 = String(jobseeker.name || '').trim().toLowerCase(); return (e1 && e2 && e1 === e2) || (n1 && n2 && n1 === n2); })
     
     // Build their profile using the OCR data
     const profile = {
@@ -1270,21 +1306,69 @@ app.get('/api/employer/jobs/:id/top-applicants', (request, response) => {
     // 2. Use YOUR EXISTING ranking function (from ranking.js)
     const match = rankJobsForApplicant(profile, [job], { threshold: 0 })[0]
 
+    const normName = (v) => String(v || "").trim().toLowerCase().replace(/\s+/g, " ");
+    const matchedUser = (db.users || []).find(function(u){return String(u.email||"").trim().toLowerCase()===String(jobseeker.email||"").trim().toLowerCase()}) || {};
+    const matchedApplicant = (db.applicants || []).find(function(ap){
+      const apEmail = String(ap.email || "").trim().toLowerCase();
+      const jsEmail = String(jobseeker.email || "").trim().toLowerCase();
+      const rpEmail = String(ap.resume_profile?.personalInformation?.emailAddress || "").trim().toLowerCase();
+      if (jsEmail && (apEmail === jsEmail || rpEmail === jsEmail)) return true;
+      return normName(ap.full_name || ap.name) && normName(ap.full_name || ap.name) === normName(jobseeker.name);
+    }) || {};
+    const liveWorkExp = Array.isArray(matchedApplicant.work_experience) && matchedApplicant.work_experience.length ? matchedApplicant.work_experience : (Array.isArray(jobseeker.work_experience) && jobseeker.work_experience.length ? jobseeker.work_experience : []);
+    const liveSkills = Array.isArray(matchedApplicant.skills) && matchedApplicant.skills.length ? matchedApplicant.skills : (Array.isArray(jobseeker.skills) ? jobseeker.skills : []);
+    const liveCerts = Array.isArray(matchedApplicant.certifications) && matchedApplicant.certifications.length ? matchedApplicant.certifications : (Array.isArray(jobseeker.certifications) ? jobseeker.certifications : (Array.isArray(jobseeker.trainings) ? jobseeker.trainings : []));
     return {
+      ...jobseeker,
+      ...matchedApplicant,
       id: jobseeker.id,
-      name: jobseeker.name,
-      email: jobseeker.email,
-      current_title: jobseeker.title || 'Applicant',
-      matchScore: match?.score || 0, // This is your percentage!
+      applicant_id: matchedApplicant.id || null,
+      applicant_code: matchedApplicant.applicant_code || jobseeker.applicant_code || jobseeker.peso_id || jobseeker.id_code || null,
+      peso_id: matchedApplicant.applicant_code || jobseeker.applicant_code || jobseeker.peso_id || jobseeker.id_code || null,
+      name: matchedApplicant.full_name || jobseeker.name,
+      email: matchedApplicant.email || jobseeker.email,
+      current_title: jobseeker.title || jobseeker.headline || matchedApplicant.raw_data?.position_title || 'Applicant',
+      photo_url: matchedApplicant.photo_url || jobseeker.photo_url || jobseeker.photo || matchedUser.photo_url || null,
+      photo: matchedApplicant.photo_url || jobseeker.photo_url || jobseeker.photo || jobseeker.avatar || matchedUser.photo_url || null,
+      verified: Boolean(jobseeker.verified || jobseeker.resume_verified || resume),
+      contact_number: matchedApplicant.contact_number || jobseeker.contact_number || jobseeker.phone || null,
+      phone: matchedApplicant.contact_number || jobseeker.contact_number || jobseeker.phone || null,
+      address: matchedApplicant.address || jobseeker.address || jobseeker.location || null,
+      location: matchedApplicant.address || jobseeker.address || jobseeker.location || null,
+      career_summary: matchedApplicant.career_summary ?? jobseeker.career_summary ?? jobseeker.bio ?? '',
+      description: matchedApplicant.career_summary ?? jobseeker.career_summary ?? jobseeker.description ?? '',
+      availability: matchedApplicant.availability || jobseeker.availability || null,
+      work_setup: matchedApplicant.work_setup || jobseeker.work_setup || null,
+      course_or_major: matchedApplicant.course_or_major || jobseeker.course_or_major || null,
+      school_name: matchedApplicant.school_name || jobseeker.school_name || null,
+      graduation_year: matchedApplicant.graduation_year || jobseeker.graduation_year || null,
+      education: matchedApplicant.education || jobseeker.education || null,
+      skills: liveSkills,
+      languages: matchedApplicant.languages || jobseeker.languages || [],
+      certifications: liveCerts,
+      work_experience: liveWorkExp,
+      experience: liveWorkExp.length ? null : (jobseeker.experience || null),
+      resume_id: resume?.id || null,
+      resume_url: resume?.file_url || resume?.url || resume?.file_path || jobseeker.resume_url || null,
+      resume_filename: resume?.filename || null,
+      resume_text: resume?.cleaned_text || resume?.raw_text || null,
+      cleaned_text: resume?.cleaned_text || null,
+      raw_text: resume?.raw_text || null,
+      matchScore: match?.score || 0,
       matchedTerms: match?.matchedTerms || []
     }
   })
 
   // 3. Sort by highest percentage and take the Top 5
-  const topApplicants = scoredApplicants
-    .filter((app) => app.matchScore > 0) // Optional: hide 0% matches
-    .sort((a, b) => b.matchScore - a.matchScore)
-    .slice(0, 5)
+  const deduped = [];
+  const seenKeys = new Set();
+  for (const row of [...scoredApplicants].sort((a, b) => (b.matchScore - a.matchScore) || ((b.resume_text ? 1 : 0) - (a.resume_text ? 1 : 0)))) {
+    const key = String(row.email || "").trim().toLowerCase() || String(row.name || "").trim().toLowerCase().replace(/\s+/g, " ");
+    if (key && seenKeys.has(key)) continue;
+    if (key) seenKeys.add(key);
+    deduped.push(row);
+  }
+  const topApplicants = deduped.filter((app) => app.matchScore > 0).slice(0, 5)
 
   response.json({
     jobTitle: job.title,
@@ -1358,7 +1442,7 @@ app.get('/api/employer/candidates', (request, response) => {
   })
 })
 
-app.post('/api/employer/jobs', (request, response) => {
+app.post('/api/employer/jobs', async (request, response) => {
   const session = getSessionUser(request)
   if (!session || session.role !== 'employer') return response.status(401).json({ message: 'Employer login required' })
   if (session.status !== 'approved') return response.status(403).json({ message: 'Employer account is waiting for PESO approval.' })
@@ -1400,6 +1484,7 @@ app.post('/api/employer/jobs', (request, response) => {
     actionUrl: '/admin/vacancies',
   })
   saveDb()
+  try { await upsertJobsToSupabase([job]) } catch (err) { console.error("Supabase job save error:", err) }
   response.status(201).json({ job })
 })
 app.get('/api/admin/jobs', (request, response) => response.json(db.jobs))
@@ -2690,6 +2775,33 @@ app.patch('/api/admin/settings/security', (request, response) => {
     user: { id: target.id, email: target.email, role: target.role },
   })
 })
+
+app.patch('/api/employer/settings/security', (request, response) => {
+  const sessionUser = getSessionUser(request);
+  if (!sessionUser || sessionUser.role !== 'employer') return response.status(401).json({ error: 'Employer login required.' });
+  const { currentPassword, newEmail, newPassword } = request.body || {};
+  
+  const target = (db.users || []).find((u) => String(u.id) === String(sessionUser.id) || String(u.email || '').toLowerCase() === String(sessionUser.email || '').toLowerCase());
+  if (!target) return response.status(404).json({ error: 'Employer account not found.' });
+  if (currentPassword && target.password && !verifyPassword(currentPassword, target.password)) return response.status(400).json({ error: 'Current password is incorrect.' });
+  const trimmedEmail = String(newEmail || '').trim().toLowerCase();
+  
+  if (trimmedEmail && trimmedEmail !== String(target.email || '').toLowerCase()) {
+    const dup = (db.users || []).find((u) => String(u.id) !== String(target.id) && String(u.email || '').toLowerCase() === trimmedEmail);
+    if (dup) return response.status(409).json({ error: 'That email address is already in use.' });
+    target.email = trimmedEmail;
+    sessionUser.email = trimmedEmail;
+  }
+  if (newPassword && String(newPassword).trim()) {
+    if (String(newPassword).length < 8) return response.status(400).json({ error: 'New password must be at least 8 characters.' });
+    target.password = hashPassword(String(newPassword));
+    sessionUser.password = target.password;
+  }
+  saveDb();
+  saveSessions();
+  if (typeof upsertUsersToSupabase === 'function') upsertUsersToSupabase([target]).catch((e) => console.error('Supabase upsert failed:', e));
+  return response.json({ ok: true, message: 'Credentials updated successfully.', user: { id: target.id, email: target.email, role: target.role } });
+});
 
 app.post('/api/admin/settings/users', (request, response) => {
   const user = { ...request.body, id: nextId(db.users) }

@@ -22,6 +22,9 @@ import EmployerJobsPage from './pages/employer/EmployerJobs'
 import EmployerCandidatesPage from './pages/employer/EmployerCandidates'
 import EmployerVerificationPage from './pages/employer/EmployerVerification'
 import EmployerAccountDetailsPage from './pages/employer/EmployerAccountDetails'
+import EmployerMessagesPage from './pages/employer/EmployerMessages'
+import EmployerAgencyProfilePage from './pages/employer/EmployerAgencyProfile'
+import EmployerSettingsPage from './pages/employer/EmployerSettings'
 import ApplicantDashboardPage from './pages/applicant/ApplicantDashboard'
 import ApplicantFaqChatbot from './components/ApplicantFaqChatbot'
 import { api } from './services/api'
@@ -111,6 +114,9 @@ function App() {
         {page === 'employer-candidates' ? <EmployerCandidatesPage /> : null}
         {page === 'employer-verification' ? <EmployerVerificationPage /> : null}
         {page === 'employer-details' ? <EmployerAccountDetailsPage /> : null}
+        {page === 'employer-messages' ? <EmployerMessagesPage /> : null}
+        {page === 'employer-profile' ? <EmployerAgencyProfilePage /> : null}
+        {page === 'employer-settings' ? <EmployerSettingsPage /> : null}
       </EmployerLayout>
     )
   if (page === 'login') return <LoginPage initialMode="signin" onLogin={handleLogin} />
