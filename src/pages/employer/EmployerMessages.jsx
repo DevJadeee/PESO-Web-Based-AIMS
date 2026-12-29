@@ -121,6 +121,7 @@ export default function EmployerMessages() {
 
     // Sort unread first, then by latest message date descending
     return list.slice().sort(function (a, b) {
+      const pa = (a.pinned || a.id === "employer:peso-admin") ? 1 : 0; const pb = (b.pinned || b.id === "employer:peso-admin") ? 1 : 0; if (pa !== pb) return pb - pa;
       const ua = (a.unreadCount || 0) > 0 ? 1 : 0;
       const ub = (b.unreadCount || 0) > 0 ? 1 : 0;
       if (ua !== ub) return ub - ua;
@@ -722,14 +723,14 @@ export default function EmployerMessages() {
                 className={'hd-item' + (isActive ? ' active' : '') + (isUnread ? ' unread' : '')}
                 onClick={function () { setActiveId(t.id); }}
               >
-                <input type="checkbox" className="hd-row-chk" checked={selectedIds.includes(t.id)} onClick={function (e) { e.stopPropagation(); }} onChange={function () { toggleSelect(t.id); }} /><div className="hd-av">
+                {(t.pinned || t.id === "employer:peso-admin") ? <span title="Pinned" style={{ fontSize: 12, marginTop: 11, flexShrink: 0 }}>📌</span> : <input type="checkbox" className="hd-row-chk" checked={selectedIds.includes(t.id)} onClick={function (e) { e.stopPropagation(); }} onChange={function () { toggleSelect(t.id); }} />}<div className="hd-av">
                   {t.applicantPhoto
                     ? <img src={t.applicantPhoto} alt="" />
                     : getInitials(t.applicantName, t.applicantEmail)}
                 </div>
                 <div className="hd-meta">
                   <div className="hd-row-top">
-                    <span className="hd-name">{t.applicantName || t.applicantEmail}</span>
+                    <span className="hd-name">{t.applicantName || t.applicantEmail}{(t.pinned || t.id === "employer:peso-admin") && <span style={{ marginLeft: 6, fontSize: 10, fontWeight: 700, color: "#1d4ed8", background: "#eff6ff", border: "1px solid #bfdbfe", padding: "1px 6px", borderRadius: 999 }}>Pinned</span>}</span>
                     <span className="hd-time">{last ? fmtListTime(last.createdAt) : ''}</span>
                   </div>
                   <div className="hd-row-bot">
