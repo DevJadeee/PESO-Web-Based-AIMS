@@ -1532,25 +1532,7 @@ app.delete('/api/admin/jobs/:id',(req,res)=>{const j=db.jobs.find(x=>x.id===Numb
 app.post('/api/admin/jobs/:id/restore',(req,res)=>{const j=db.jobs.find(x=>x.id===Number(req.params.id));if(!j)return res.status(404).json({message:'Job not found'});delete j.deletedAt;if(j.status==='approved')j.active=true;saveDb();res.json({ok:true,job:j})});
 app.delete('/api/admin/jobs/:id/permanent',(req,res)=>{const i=db.jobs.findIndex(x=>x.id===Number(req.params.id));if(i===-1)return res.status(404).json({message:'Job not found'});db.jobs.splice(i,1);saveDb();res.json({ok:true})});
 const pendingRegistrationOtps=new Map();
-function getRegMailer() {
-  const resendKey = String(process.env.RESEND_API_KEY || '').trim();
-  if (resendKey) {
-    return {
-      async sendMail({ to, subject, text, html }) {
-        const res = await fetch('https://api.resend.com/emails', {
-          method: 'POST',
-          headers: { Authorization: 'Bearer ' + resendKey, 'Content-Type': 'application/json' },
-          body: JSON.stringify({ from: process.env.RESEND_FROM || 'PESO Agoo <onboarding@resend.dev>', to: Array.isArray(to) ? to : [to], subject, text, html })
-        });
-        if (!res.ok) throw new Error('Resend API error (' + res.status + '): ' + await res.text());
-        return res.json();
-      }
-    };
-  }
-  const u = String(process.env.GMAIL_USER || '').trim();
-  const p = String(process.env.GMAIL_APP_PASSWORD || '').replace(/\s+/g, '');
-  return u && p ? nodemailer.createTransport({ service: 'gmail', auth: { user: u, pass: p } }) : null;
-}
+function getRegMailer(){const u=String(process.env.GMAIL_USER?process.env.GMAIL_USER:"").trim(),p=String(process.env.GMAIL_APP_PASSWORD?process.env.GMAIL_APP_PASSWORD:"").replace(/\s+/g,"");return u?p?nodemailer.createTransport({service:"gmail",auth:{user:u,pass:p}}):null:null}
 const pendingForgotOtps = new Map();
 app.post("/api/auth/forgot-password/request", async function(req, res) {
   const em = String(req.body.email || "").trim().toLowerCase();
