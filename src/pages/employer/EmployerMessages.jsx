@@ -82,7 +82,7 @@ export default function EmployerMessages() {
   useEffect(function () {
     if (!current?.id) return;
     if ((current.unreadCount || 0) > 0) {
-      fetch('/api/admin/messages/' + encodeURIComponent(current.id) + '/seen', {
+      fetch('/api/employer/messages/seen', {
         method: 'POST',
         credentials: 'include',
       })
@@ -723,7 +723,7 @@ export default function EmployerMessages() {
                 className={'hd-item' + (isActive ? ' active' : '') + (isUnread ? ' unread' : '')}
                 onClick={function () { setActiveId(t.id); }}
               >
-                {(t.pinned || t.id === "employer:peso-admin") ? <span title="Pinned" style={{ fontSize: 12, marginTop: 11, flexShrink: 0 }}>📌</span> : <input type="checkbox" className="hd-row-chk" checked={selectedIds.includes(t.id)} onClick={function (e) { e.stopPropagation(); }} onChange={function () { toggleSelect(t.id); }} />}<div className="hd-av">
+                {(t.pinned || t.id === "employer:peso-admin") ? <span title="Pinned" style={{ fontSize: 11, fontWeight: 700, color: "#1d4ed8", marginTop: 11, flexShrink: 0 }}>PIN</span> : <input type="checkbox" className="hd-row-chk" checked={selectedIds.includes(t.id)} onClick={function (e) { e.stopPropagation(); }} onChange={function () { toggleSelect(t.id); }} />}<div className="hd-av">
                   {t.applicantPhoto
                     ? <img src={t.applicantPhoto} alt="" />
                     : getInitials(t.applicantName, t.applicantEmail)}
@@ -780,7 +780,7 @@ export default function EmployerMessages() {
                 const dayKey = fmtDate(m.createdAt);
                 const showDay = dayKey && dayKey !== lastDay;
                 if (showDay) lastDay = dayKey;
-                const isAdmin = m.sender === 'admin';
+                const isAdmin = m.sender === 'admin' && !(current.id === 'employer:peso-admin' && m.senderName && /PESO.*Admin/i.test(m.senderName));
                 return (
                   <div key={m.id} style={{ display: 'flex', flexDirection: 'column' }}>
                     {showDay && <div className="hd-day">{dayKey}</div>}

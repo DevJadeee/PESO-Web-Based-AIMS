@@ -27,6 +27,7 @@ const navIcons = {
 export default function EmployerLayout({ page, setPage, onLogout, children, approved = true }) {
   const [isApproved, setIsApproved] = useState(approved)
   const [profile, setProfile] = useState(null)
+  const [unreadMessages, setUnreadMessages] = useState(0)
 
   useEffect(() => {
     setIsApproved(approved)
@@ -64,6 +65,8 @@ export default function EmployerLayout({ page, setPage, onLogout, children, appr
     }
   }, [])
 
+  useEffect(() => { let alive = true; const loadUnread = () => { if (page === "employer-messages") { setUnreadMessages(0); return; } fetch("/api/employer/messages", { credentials: "include" }).then(r => r.json()).then(d => { if (!alive) return; const total = (d.threads || []).reduce((sum, t) => sum + (Number(t.unreadCount) || 0), 0); setUnreadMessages(total); }).catch(() => {}); }; loadUnread(); const timer = setInterval(loadUnread, 15000); const onSeen = () => setUnreadMessages(0); window.addEventListener("focus", loadUnread); window.addEventListener("employer-messages-seen", onSeen); if (page === "employer-messages") { fetch("/api/employer/messages/seen", { method: "POST", credentials: "include" }).then(() => setUnreadMessages(0)).catch(() => {}); } return () => { alive = false; clearInterval(timer); window.removeEventListener("focus", loadUnread); window.removeEventListener("employer-messages-seen", onSeen); }; }, [page]);
+
   const employerName = profile?.name || 'Employer account'
   const initials = employerName
     .split(/\s+/)
@@ -83,7 +86,7 @@ export default function EmployerLayout({ page, setPage, onLogout, children, appr
         <nav className="peso-neu-nav">
           {navigation.map(([id, label]) => (
             <button key={id} type="button" className={page === id ? 'active' : ''} aria-current={page === id ? 'page' : undefined} disabled={id === 'employer-jobs-new' && !isApproved} title={id === 'employer-jobs-new' && !isApproved ? 'Account pending PESO approval' : undefined} onClick={() => setPage(id)}>
-              <span className="peso-nav-icon" aria-hidden="true">{navIcons[id]}</span>{label}
+              <span className="peso-nav-icon" aria-hidden="true">{navIcons[id]}</span><span style={{flex:1,textAlign:"left"}}>{label}</span>
             </button>
           ))}
         </nav>

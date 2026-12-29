@@ -224,10 +224,6 @@ export default function EmployerJobs({ newJob = false, setPage, isApproved = tru
                   <span style={{ color: '#a35b05', fontSize: '11px' }}>⏳ Awaiting verification</span>
                 )}
               </span>
-              <button
-                type="button" className="ej-view-apps-btn" onClick={(e)=>{e.stopPropagation();setPage("employer-candidates")}}
-              >
-                View Applicants</button>
             </div>
             </article>
           ))}

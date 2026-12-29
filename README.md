@@ -66,7 +66,7 @@ http://127.0.0.1:8000
 
 ### Admin account
 
-- Email: `admin@pesoagoo.gov.ph`
+- Email: `pesoagoosystem@gmail.com`
 - Password: `password123`
 
 Use this account to access the admin console and manage records.

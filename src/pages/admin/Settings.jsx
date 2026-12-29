@@ -41,7 +41,7 @@ function authHeaders(extra={}){const h={...extra};try{const t=localStorage.getIt
 export default function Settings() {
   const [data, setData] = useState({ programs: [], users: [], logs: [] })
   const [tab, setTab] = useState('profile')
-  const [pesoProfile, setPesoProfile] = useState({ name: 'PESO Agoo', address: 'Agoo, La Union', email: 'admin@pesoagoo.gov.ph', phone: '', hours: 'Mon-Fri, 8:00 AM - 5:00 PM', logo: '' })
+  const [pesoProfile, setPesoProfile] = useState({ name: 'PESO Agoo', address: 'Agoo, La Union', email: 'pesoagoosystem@gmail.com', phone: '', hours: 'Mon-Fri, 8:00 AM - 5:00 PM', logo: '' })
   const [profileMsg, setProfileMsg] = useState({ type: '', text: '' })
     // LOAD_PESO_PROFILE
   useEffect(() => {
@@ -375,7 +375,7 @@ export default function Settings() {
                       <input
                         type="email"
                         name="currentEmail"
-                        placeholder="admin@peso.gov.ph"
+                        placeholder="pesoagoosystem@gmail.com"
                         value={securityForm.currentEmail}
                         onChange={handleSecurityChange}
                       />

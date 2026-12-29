@@ -420,7 +420,7 @@ const seed = {
       id: 1,
       name: 'Administrator',
       username: 'admin',
-      email: 'admin@pesoagoo.gov.ph',
+      email: 'pesoagoosystem@gmail.com',
       password: 'password123',
       role: 'super_admin',
       contact_number: '',
@@ -1488,7 +1488,7 @@ app.post('/api/employer/jobs', async (request, response) => {
   response.status(201).json({ job })
 })
 app.get('/api/admin/jobs', (request, response) => response.json(db.jobs))
-app.patch('/api/admin/jobs/:id/approve', (request, response) => {
+app.patch('/api/admin/jobs/:id/approve', async (request, response) => {
   const job = db.jobs.find((item) => item.id === Number(request.params.id))
   if (!job) return response.status(404).json({ message: 'Job not found' })
   job.status = 'approved'
@@ -1505,9 +1505,9 @@ app.patch('/api/admin/jobs/:id/approve', (request, response) => {
     actionUrl: '/employer/jobs',
   })
   saveDb()
-  response.json({ job })
-})
-app.patch('/api/admin/jobs/:id/reject', (request, response) => {
+  try { await upsertJobsToSupabase([job]) } catch (err) { console.error('Supabase job sync error:', err) }
+  response.json({ job })})
+app.patch('/api/admin/jobs/:id/reject', async (request, response) => {
   const job = db.jobs.find((item) => item.id === Number(request.params.id))
   if (!job) return response.status(404).json({ message: 'Job not found' })
   job.status = 'rejected'
@@ -1524,8 +1524,8 @@ app.patch('/api/admin/jobs/:id/reject', (request, response) => {
     actionUrl: '/employer/jobs',
   })
   saveDb()
-  response.json({ job })
-})
+  try { await upsertJobsToSupabase([job]) } catch (err) { console.error('Supabase job sync error:', err) }
+  response.json({ job })})
 
 app.patch('/api/admin/jobs/:id',(req,res)=>{const j=db.jobs.find(x=>x.id===Number(req.params.id));if(!j)return res.status(404).json({message:'Job not found'});const b=req.body||{};['title','employer','location','type','salary','description'].forEach(k=>{if(b[k]!==undefined)j[k]=String(b[k]).trim()});if(b.vacancies!==undefined){const n=Number(b.vacancies);j.vacancies=Number.isFinite(n)&&n>0?n:1}j.updated_at=new Date().toISOString();saveDb();upsertJobsToSupabase(j);res.json({job:j})});
 app.delete('/api/admin/jobs/:id',(req,res)=>{const j=db.jobs.find(x=>x.id===Number(req.params.id));if(!j)return res.status(404).json({message:'Job not found'});j.deletedAt=new Date().toISOString();j.active=false;saveDb();res.json({ok:true,job:j})});
@@ -1569,7 +1569,7 @@ app.post("/api/auth/forgot-password/reset", function(req, res) {
   saveDb();
   res.json({ ok: true, message: "Password updated! You can now sign in with your new password." });
 });
-app.post("/api/auth/register/send-code",async function(req,res){const em=String(req.body.email?req.body.email:"").trim().toLowerCase(),role=req.body.role==="employer"?"employer":"applicant",nm=String(req.body.name?req.body.name:"PESO Agoo User").trim();if(!isGmailAddress(em))return res.status(422).json({message:"Please use an email address ending in @gmail.com."});const code=String(crypto.randomInt(100000,999999));pendingRegistrationOtps.set(em,{code:code,exp:Date.now()+600000});const tr=getRegMailer();if(!tr)return res.status(503).json({message:"Gmail verification service is not configured in .env."});try{await tr.sendMail({from:process.env.GMAIL_USER,to:em,subject:"PESO Agoo Account Verification Code",text:"Hello "+nm+",\n\nYour PESO Agoo "+role+" verification code is: "+code+"\n\nThis code expires in 10 minutes."});res.json({ok:true,message:"6-digit verification code sent to "+em+"."})}catch(e){res.status(500).json({message:"Failed to send verification email. Please check your Gmail address."})}});
+app.post("/api/auth/register/send-code",async function(req,res){const em=String(req.body.email?req.body.email:"").trim().toLowerCase(),role=req.body.role==="employer"?"employer":"applicant",nm=String(req.body.name?req.body.name:"PESO Agoo User").trim();if(!isGmailAddress(em))return res.status(422).json({message:"Please use an email address ending in @gmail.com or @student.dmmmsu.edu.ph."});const code=String(crypto.randomInt(100000,999999));pendingRegistrationOtps.set(em,{code:code,exp:Date.now()+600000});const tr=getRegMailer();if(!tr)return res.status(503).json({message:"Gmail verification service is not configured in .env."});try{await tr.sendMail({from:process.env.GMAIL_USER,to:em,subject:"PESO Agoo Account Verification Code",text:"Hello "+nm+",\n\nYour PESO Agoo "+role+" verification code is: "+code+"\n\nThis code expires in 10 minutes."});res.json({ok:true,message:"6-digit verification code sent to "+em+"."})}catch(e){console.error("[SMTP ERROR]",e);res.status(500).json({message:"Failed to send verification email. Please check your Gmail address."})}});
 function checkRegOtp(em,code,terms){if(!terms)return"You must read and agree to the Terms and Conditions before creating an account.";const k=String(em?em:"").trim().toLowerCase(),r=pendingRegistrationOtps.get(k);if(!r)return"Please request a 6-digit Gmail verification code first.";if(Math.sign(Date.now()-r.exp)===1){pendingRegistrationOtps.delete(k);return"Your 6-digit verification code has expired. Please request a new code."}if(String(code?code:"").trim()!==r.code)return"Invalid 6-digit Gmail verification code. Please check your inbox and try again.";pendingRegistrationOtps.delete(k);return null;}
 app.post('/api/employer/register-account', (request, response) => {
   const { name, email, password, contact_number } = request.body
@@ -1582,7 +1582,7 @@ app.post('/api/employer/register-account', (request, response) => {
   if (!contactFirstName || !contactLastName)
     return response.status(422).json({ message: 'Primary contact first name and last name are required.' })
   const normalizedEmail = String(email).trim()
-  if (!isGmailAddress(normalizedEmail)) return response.status(422).json({ message: 'Please use an email address ending in @gmail.com.' })
+  if (!isGmailAddress(normalizedEmail)) return response.status(422).json({ message: 'Please use an email address ending in @gmail.com or @student.dmmmsu.edu.ph.' })
   if (!isStrongPassword(String(password))) {
     return response.status(422).json({ message: 'Password must be at least 8 characters and include uppercase, lowercase, a number, and a symbol.' })
   }
@@ -1626,7 +1626,7 @@ app.post('/api/applicant/register-account', (request, response) => {
   if (!firstName || !lastName || !email || !password)
     return response.status(422).json({ message: 'First name, last name, email, and password are required.' })
   const normalizedEmail = String(email).trim()
-  if (!isGmailAddress(normalizedEmail)) return response.status(422).json({ message: 'Please use an email address ending in @gmail.com.' })
+  if (!isGmailAddress(normalizedEmail)) return response.status(422).json({ message: 'Please use an email address ending in @gmail.com or @student.dmmmsu.edu.ph.' })
   if (!isStrongPassword(String(password))) {
     return response.status(422).json({ message: 'Password must be at least 8 characters and include uppercase, lowercase, a number, and a symbol.' })
   }

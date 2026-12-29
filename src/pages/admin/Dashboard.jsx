@@ -11,6 +11,7 @@ export default function Dashboard({ setPage }) {
   const [loading, setLoading] = useState(false)
   const [hoveredMonth, setHoveredMonth] = useState(null)
   const [programFilter, setProgramFilter] = useState('ALL')
+  const [employerCount, setEmployerCount] = useState(0)
 
   const loadDashboard = useCallback(() => {
     setLoading(true)
@@ -20,6 +21,7 @@ export default function Dashboard({ setPage }) {
       .then((res) => setData(res))
       .catch(() => setError('Unable to connect to the PESO server.'))
       .finally(() => setLoading(false))
+    api.admin.settings().then((res) => { const list = Array.isArray(res) ? res : (res && res.users || []); setEmployerCount(list.filter((a) => String(a.role || '').toLowerCase() === 'employer').length); }).catch(() => {})
   }, [])
 
   useEffect(() => {
@@ -85,17 +87,14 @@ export default function Dashboard({ setPage }) {
       ),
     },
     {
-      label: 'GIP Applications',
-      value: metrics.gip,
-      note: 'Government Internship',
-      pill: `${share(metrics.gip)}% share`,
+      label: 'Total Employers Registered',
+      value: employerCount,
+      note: 'Registered employer accounts',
+      pill: 'View all',
       accent: '#0284c7',
-      onClick: () => setPage('applicants'),
+      onClick: () => setPage('admin-employer-approvals'),
       icon: (
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
-          <path d="M6 12v5c3 3 9 3 12 0v-5" />
-        </svg>
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 21h18" /><path d="M5 21V7l8-4v18" /><path d="M19 21V11l-6-4" /><path d="M9 9h1" /><path d="M9 13h1" /><path d="M9 17h1" /></svg>
       ),
     },
     {
@@ -104,25 +103,11 @@ export default function Dashboard({ setPage }) {
       note: 'Referral & placement',
       pill: `${share(metrics.job)}% share`,
       accent: '#059669',
-      onClick: () => setPage('applicants'),
+      onClick: () => setPage('assessment'),
       icon: (
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <rect x="2" y="7" width="20" height="14" rx="2" />
           <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
-        </svg>
-      ),
-    },
-    {
-      label: 'SPES Applications',
-      value: metrics.spes,
-      note: 'Student employment',
-      pill: `${share(metrics.spes)}% share`,
-      accent: '#d97706',
-      onClick: () => setPage('applicants'),
-      icon: (
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <circle cx="12" cy="12" r="10" />
-          <path d="M12 6v6l4 2" />
         </svg>
       ),
     },
@@ -137,8 +122,6 @@ export default function Dashboard({ setPage }) {
 
   const programBars = [
     { label: 'Job Referral & Placement', count: metrics.job || 0, color: 'linear-gradient(90deg, #059669, #10b981)' },
-    { label: 'GIP — Government Internship', count: metrics.gip || 0, color: 'linear-gradient(90deg, #0284c7, #38bdf8)' },
-    { label: 'SPES — Student Employment', count: metrics.spes || 0, color: 'linear-gradient(90deg, #d97706, #fbbf24)' },
   ]
 
   return (
@@ -329,11 +312,12 @@ export default function Dashboard({ setPage }) {
           </div>
         </section>
 
+        <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
         <section className="admin-panel">
           <div className="admin-panel-head">
             <div>
-              <h3>Program Distribution</h3>
-              <small>Click a program to view its applicant records</small>
+              <h3>Placement Program</h3>
+              <small>Click to view applicant records</small>
             </div>
           </div>
           <div className="admin-dist-list">
@@ -364,10 +348,35 @@ export default function Dashboard({ setPage }) {
             <strong>{totalApps}</strong>
           </div>
         </section>
+
+        <section className="admin-panel">
+          <div className="admin-panel-head">
+            <div>
+              <h3>
+                System Activity Log
+                <span className="admin-count-badge">{(data?.recentActivity || []).length}</span>
+              </h3>
+              <small>Recent administrative events</small>
+            </div>
+          </div>
+          <div className="admin-activity-list">
+            {(data?.recentActivity || []).length === 0 ? (
+              <p className="admin-empty-state">No recent activity recorded yet.</p>
+            ) : (
+              (data?.recentActivity || []).map((item) => (
+                <div className="admin-activity-item" key={item.id}>
+                  <strong>{item.action}</strong>
+                  <span>{item.description}</span>
+                </div>
+              ))
+            )}
+          </div>
+        </section>
+        </div>
       </div>
 
       {/* Bottom Grid: Recent Submissions + System Activity Log */}
-      <div className="admin-bottom-grid">
+      <div className="admin-bottom-grid-single">
         <section className="admin-panel">
           <div className="admin-panel-head">
             <div>
@@ -407,29 +416,6 @@ export default function Dashboard({ setPage }) {
           )}
         </section>
 
-        <section className="admin-panel">
-          <div className="admin-panel-head">
-            <div>
-              <h3>
-                System Activity Log
-                <span className="admin-count-badge">{(data?.recentActivity || []).length}</span>
-              </h3>
-              <small>Recent administrative events</small>
-            </div>
-          </div>
-          <div className="admin-activity-list">
-            {(data?.recentActivity || []).length === 0 ? (
-              <p className="admin-empty-state">No recent activity recorded yet.</p>
-            ) : (
-              (data?.recentActivity || []).map((item) => (
-                <div className="admin-activity-item" key={item.id}>
-                  <strong>{item.action}</strong>
-                  <span>{item.description}</span>
-                </div>
-              ))
-            )}
-          </div>
-        </section>
       </div>
     </div>
   )

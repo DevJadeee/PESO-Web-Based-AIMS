@@ -1,3 +1,4 @@
 export function isGmailAddress(email) {
-  return typeof email === 'string' && /^[^\s@]+@gmail\.com$/i.test(email.trim())
+  const e = String(email || "").trim().toLowerCase();
+  return e.endsWith("@gmail.com") || e.endsWith("@student.dmmmsu.edu.ph");
 }

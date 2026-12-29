@@ -776,7 +776,7 @@ export default function AdminHelpDesk() {
                 const dayKey = fmtDate(m.createdAt);
                 const showDay = dayKey && dayKey !== lastDay;
                 if (showDay) lastDay = dayKey;
-                const isAdmin = m.sender === 'admin';
+                const isAdmin = m.sender === 'admin' && !(current.id === 'employer:peso-admin' && m.senderName && !/PESO.*Admin/i.test(m.senderName));
                 return (
                   <div key={m.id} style={{ display: 'flex', flexDirection: 'column' }}>
                     {showDay && <div className="hd-day">{dayKey}</div>}
